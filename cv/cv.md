@@ -1,21 +1,24 @@
 ---
 title: Shalom Bhooshi
 pagetitle: Shalom Bhooshi — Curriculum Vitae
-author: "[shalomb.id](https://shalomb.id/) ◦ [s.bhooshi@gmail.com](mailto:s.bhooshi@gmail.com)"
+author: "[shalomb.id](https://shalomb.id/) ◦ [github.com/shalomb](https://github.com/shalomb) ◦ [s.bhooshi@gmail.com](mailto:s.bhooshi@gmail.com)"
 abstract: >
-  I build the platforms other engineers deploy on. After 20 years in
-  infrastructure (test clouds at Citrix, OpenStack at Deutsche Telekom, AWS at
-  Takeda) I have a firm view: speed and quality come together or not at all.
-  Fast feedback is how you get quality. I like tools that are easy to learn,
-  hard to misuse, and documented well enough that nobody has to ask me.
+  I build the engineering foundations other teams ship on. After 20 years in
+  infrastructure and platform engineering (test clouds at Citrix, OpenStack at
+  Deutsche Telekom, regulated AWS at Takeda), I hold one firm view: speed,
+  quality, and compliance come together or not at all. Fast, verifiable
+  feedback is what makes organisations antifragile. I like curated building
+  blocks, clear standards, and tools that are easy to learn, hard to misuse,
+  and well-defined enough for both engineers and coding agents to amplify
+  safely.
 ---
 
 ### What I do
 
-- Platform engineering: Terraform modules, pipelines and guard rails that product teams deploy on.
-- Developer experience: documentation and small tools, so engineers can get on with their own work.
-- Security: policy as code, secrets in Vault, and checks that run in the pipeline.
-- Delivery: small changes and short feedback loops. DevOps, Scrum and SAFe.
+- Engineering foundations: curated building blocks, reference patterns, executable tests, and continuous compliance gates for human- and agent-authored code.
+- Software and platform engineering: Go providers, Python SDKs, code generators, and small CLI tools that cut boilerplate and prevent drift.
+- Supply chain and security: component curation, dependency hygiene, policy as code, secrets in Vault, and automated checks in CI.
+- Culture and delivery: mentoring distributed teams, lean human-first architecture decisions, Git-backed knowledge, and communities of practice.
 
 ### Professional Experience
 
@@ -29,35 +32,37 @@ Bratislava, Slovakia ◦ Pharmaceuticals
 
 *Jun 2025 → Present*
 
-- Design the AWS platform that about 300 product teams use in Global Manufacturing & Supply and Global Quality. It has over 160 modules. Environments that took weeks now take hours.
-- Write Terraform Building Blocks, with automated checks on every pull request.
-- Run policy-as-code checks (Sentinel) on 1,514 Terraform Cloud workspaces. Credentials live in HashiCorp Vault.
-- Build CI/CD pipelines in GitHub Actions and Harness IDP/CD.
-- Write small command-line tools (`ghostship`, `inji`, `octo`) and bring uv, mypy and ruff to our Python projects.
-- Help DevOps teams with Takeda cloud patterns and platform workflows.
+- Turned a shared AWS Building Block catalogue (160+ reusable Terraform modules) into self-service IaC foundations that cut environment delivery from weeks to hours and absorb security, encryption, IAM, and compliance boilerplate by default, with 86% of consuming repositories owned directly by product squads outside central delivery.
+- Own automated pull-request quality gates and central maintenance tooling across the module catalogue so security, testing, and documentation stay current without manual drift.
+- Built a custom Go Terraform provider and evolved it into a centralised, CMDB-backed governance engine tested across 1,000+ applications, eliminating tagging drift without exposing credentials to product workspaces.
+- Led the migration of legacy CloudFormation estates onto standardised Terraform modules using a Python discovery and code-generation approach, bringing 744 live AWS resources across 19 regulated applications under modern IaC with zero unintended destroys.
+- Shape bounded agentic engineering workflows: contribution contracts and automated validation so peers across teams can author trusted internal agent skills, conversational intake handing typed specifications to deterministic delivery pipelines, read-only governance context (MCP), and Git-backed troubleshooting knowledge usable by engineers and coding agents alike.
+- Drive human-first architecture governance and continuous compliance: lean RFC/ADR workflows that keep human judgment legible as AI scales, deterministic pull-request automation for regulated compliance artefacts, and closed-loop FinOps rightsizing turning cloud telemetry directly into reviewable pull requests.
+- Run policy-as-code compliance (Sentinel) and Vault-backed credential governance across 1,500+ Terraform Cloud workspaces, partnering with central platform teams on golden-path vending in GitHub Actions and Harness IDP/CD.
+- Seed reusable frameworks and repositories (100+ repos now independently maintained by 75+ peers); mentor engineers across regions on cloud patterns, Go, and modern Python (`uv`, `mypy`, `ruff`, `pytest`).
 
-*Skills:* Terraform Cloud, AWS (EKS), Docker, Harness, GitHub Actions, JFrog Artifactory, HashiCorp Vault, Sentinel, Python (uv, mypy, ruff, pytest), AI-assisted coding, SAFe/Scrum
+*Skills:* Engineering Standards, Platform Engineering, Go, Python (`uv`, `mypy`, `ruff`, `pytest`), Terraform Cloud, AWS (EKS, Bedrock), Agentic Coding & Harnesses, Harness IDP/CD, GitHub Actions, HashiCorp Vault, Sentinel, BDD/ADRs, Docker, JFrog Artifactory
 
 ##### Cloud DevOps Lead Engineer, DevSecOps
 
 *Apr 2025 → Jun 2025*
 
-- Built [harness.io](https://www.harness.io/products/continuous-delivery) IDP/CD capabilities and PR validation for Terraform Building Blocks.
-- Advised product teams on deployment, onboarding, DevSecOps practice and what to build first.
+- Built [harness.io](https://www.harness.io/products/continuous-delivery) IDP/CD capabilities and automated PR validation for Terraform Building Blocks.
+- Advised product teams on deployment patterns, onboarding, DevSecOps practice, and sequencing platform adoption.
 
-*Skills:* SAFe/ScrumXP, DevSecOps, harness.io, EKS/Kubernetes, Docker, Python, Bash, Terraform Cloud, JFrog Artifactory, GitHub Enterprise
+*Skills:* DevSecOps, harness.io, EKS/Kubernetes, Docker, Python, Bash, Terraform Cloud, JFrog Artifactory, GitHub Enterprise, SAFe/ScrumXP
 
 ##### Cloud DevOps Lead Engineer, Cloud Solutions Engineering
 
 *Jun 2022 → Apr 2025*
 
-- Built the Solution Build System and project build tools. Team onboarding dropped from weeks to days. About 300 product teams used them, for applications such as Veeva Vault, Benchling and BigID.
-- Led the DevOps team that designed AWS solutions for product teams.
-- Wrote Terraform Building Blocks, build and release pipelines, and cloud governance rules.
-- Set up testing and quality gates for our code (pytest, ruff, mypy).
-- Hired for the cloud chapter and mentored its engineers. I want people to feel safe to ask questions and admit mistakes.
+- Standardised cloud delivery across 50+ solution repositories and built the Solution Build System, cutting regulated infrastructure turnaround from three months to under three weeks and team onboarding from weeks to days across ~300 product teams (including Veeva Vault, Benchling, and BigID).
+- Led the DevOps team designing AWS solutions for product teams across manufacturing, quality, R&D, and enterprise business units.
+- Authored foundational Terraform Building Blocks, build and release pipelines, and cloud governance rules.
+- Introduced automated testing and quality gates (`pytest`, `ruff`, `mypy`) across team repositories.
+- Hired for the cloud chapter and mentored its engineers, building a culture where people feel safe to ask questions and admit mistakes.
 
-*Skills:* Amazon AWS EC2/EKS/Serverless, Kubernetes, Terraform Cloud, Python, Golang, Bash, GitHub Actions, JFrog Artifactory, SAFe/Scrumban
+*Skills:* Amazon AWS (EC2, EKS, Serverless), Kubernetes, Terraform Cloud, Python, Go, Bash, GitHub Actions, JFrog Artifactory, SAFe/Scrumban
 
 #### [Accenture Technology Solutions Slovakia](https://www.accenture.com/sk-en)
 
@@ -161,19 +166,15 @@ Greater London Area, United Kingdom ◦ Various
 
 #### Cloud and infrastructure
 
-AWS (EKS, RDS PostgreSQL, Lambda, Neptune, KMS, S3, EC2), Kubernetes (EKS cluster management, version upgrades to 1.29), Docker, podman. Legacy: OpenStack, CloudStack.
+AWS (EKS, RDS PostgreSQL, Lambda, Neptune, KMS, S3, EC2, Bedrock), Kubernetes (EKS cluster operations and lifecycle upgrades), Docker, podman. Legacy: OpenStack, CloudStack.
 
-#### Development and CI/CD
+#### Software engineering, SDKs and CI/CD
 
-Python (uv, mypy, ruff, pytest, poetry, Jinja templating), Go, Bash and shell scripting, Terraform Cloud, Ansible, Harness IDP/CD, GitHub Actions, JFrog Artifactory. CLI tools: custom productivity tools, text processing, configuration management.
+Go (custom Terraform providers, CLI tools, safe agent orchestrators), Python (`uv`, `mypy`, `ruff`, `pytest`, strongly-typed SDKs, HCL generators, Jinja templating), Bash, Terraform Cloud, Ansible, Harness IDP/CD, GitHub Actions, JFrog Artifactory, Sentinel, HashiCorp Vault, Dependabot and automated security checks. Open-source CLI tools and harnesses: `terrapyne`, `gum`, `csync`, `inji`, `ghostship`, `axon`, `agent-skills`.
 
-#### Architecture and design
+#### Agentic engineering, architecture and standards
 
-[Microservices](https://microservices.io/),
-[Cloud-Native](https://www.cncf.io/about/),
-[API Design](https://aws.amazon.com/what-is/restful-api/),
-[Service Mesh](https://istio.io) essentials,
-[12-Factor Apps](https://12factor.net/)
+Agentic coding harnesses (narrow tool and context curation, mechanical guardrails-as-code, sandboxing, human-in-the-loop review, empirical falsification), BDD and executable specifications, Architecture Decision Records (ADRs), Diátaxis documentation-as-code, [Microservices](https://microservices.io/), [Cloud-Native](https://www.cncf.io/about/), [API Design](https://aws.amazon.com/what-is/restful-api/), [Service Mesh](https://istio.io) essentials, [12-Factor Apps](https://12factor.net/).
 
 #### Agile and delivery
 
@@ -191,7 +192,6 @@ Also see my [Pluralsight](https://app.pluralsight.com/profile/shalom-bhooshi) pr
 #### Cloud and infrastructure
 
 - [Advanced Architecting on AWS](https://aws.amazon.com/training/classroom/advanced-architecting-aws/), Jun 2025
-- [HashiCorp Certified: Terraform Associate](https://www.hashicorp.com/certification/terraform-associate), _currently certifying_
 - [Certified Kubernetes Administrator](https://training.linuxfoundation.org/cka-program-changes-2020/), Sep 2021
 - [Docker + Kubernetes Administration](https://www.componentsoft.io/educationalservices/openstack-docker-puppet-xen-and-kvm/kbs-105-docker-kubernetes-administration-accelerated-training/), May 2018
 - [OpenStack Deployment and Advanced Administration](https://www.componentsoft.io/educationalservices/openstack-docker-puppet-xen-and-kvm/ost-204-openstack-advanced-administration-extended/), Feb 2018
@@ -238,7 +238,7 @@ Also see my [Pluralsight](https://app.pluralsight.com/profile/shalom-bhooshi) pr
 
 ### Hobbies and Interests
 
-I write small command-line tools that nobody asked for ([github.com/shalomb](https://github.com/shalomb)) and have a go at [Advent of Code](https://adventofcode.com/). [🔐](https://shalomb.id/keybase.txt)
+I write small command-line tools that nobody asked for, experiment with governed AI agent harnesses ([github.com/shalomb](https://github.com/shalomb)), and have a go at [Advent of Code](https://adventofcode.com/). [🔐](https://shalomb.id/keybase.txt)
 
 Fatherhood ◦ [Road cycling, mountain biking](https://www.strava.com/athletes/66934418) ◦ Outdoors ◦ Reading ◦ Guitars, music
 
