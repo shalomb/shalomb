@@ -45,9 +45,11 @@ pandoc:
 .PHONY: cv
 cv: typst
 	$(PY) cv/toolkit/cvbuild.py html
-	typst compile --root cv cv/templates/cv.typ cv/cv.pdf --input view=views/public-cv.yaml
+	BUILD_SHA=$$(git rev-parse --short HEAD 2>/dev/null || echo dev); \
+	typst compile --root cv cv/templates/cv.typ cv/cv.pdf --input view=views/public-cv.yaml --input build_id="$$BUILD_SHA"
+	$(PY) cv/toolkit/cvbuild.py checksums
 	$(PY) cv/toolkit/cvbuild.py check
-	ls -l cv/cv.html cv/index.html cv/cv.pdf
+	ls -l cv/cv.html cv/index.html cv/cv.pdf cv/SHA256SUMS
 
 .PHONY: build
 build: deps cv html

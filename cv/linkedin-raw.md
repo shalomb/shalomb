@@ -8,36 +8,34 @@
 
 ## Headline (220 chars max)
 
-Cloud DevOps Principal Engineer · Platform Engineering · Terraform · AWS · Go & Python · Speed, quality, and compliance together
+Principal Platform Engineer & Solutions Architect · AWS · Terraform · Kubernetes · Go & Python · Regulated Cloud & Bounded AI Workflows
 
-<!-- Alt (With signature README hook, 136 chars):
-Cloud DevOps Principal Engineer · Platform Engineering · Terraform · AWS · Go & Python · Fast and good, because I'm too stubborn to pick
+<!-- Alt (With signature README hook, 141 chars):
+Principal Platform Engineer & Solutions Architect · AWS, Terraform, Kubernetes, Go & Python · Fast and good, because I'm too stubborn to pick
 -->
 
-<!-- Alt (Plainer, 99 chars):
-Cloud DevOps Principal Engineer | Platform Engineering, IaC, DevSecOps & Agentic Workflows | Takeda
+<!-- Alt (Plainer, 128 chars):
+Cloud DevOps Principal Engineer | Platform Engineering, Solution Architecture, AWS, Terraform, DevSecOps & AI Workflows | Takeda
 -->
 
 ## About (2,600 chars max)
 
-I build the engineering foundations other teams ship on — paved roads so engineers can move fast without having to read the map first.
+I architect the engineering foundations and cloud platforms other teams ship on, turning security, quality, and compliance into paved roads that teams adopt because they remove friction.
 
-Everyone says pick speed or quality. In regulated enterprise environments they add a third: compliance. I'm too stubborn to pick. Fast, verifiable feedback is what makes organisations antifragile; speed, quality, and compliance arrive together or not at all.
+Everyone says pick speed or quality. In regulated enterprise environments they add a third: compliance. Across 20+ years in platform engineering and technical leadership (private test clouds at Citrix, pan-European OpenStack PaaS at Deutsche Telekom, B2B SaaS SRE, and regulated global AWS platforms at Takeda), my experience is that speed, quality, and compliance arrive together or not at all.
 
-After 20+ years in infrastructure and platform engineering — from private test clouds at Citrix and OpenStack NFVi across European telcos at Deutsche Telekom to regulated enterprise AWS at Takeda — I focus on curated building blocks, clear standards, and tools that are easy to learn, hard to misuse, and well-defined enough for both engineers and coding agents to amplify safely.
+At Takeda today I operate as a Principal Engineer architecting self-service AWS and Terraform foundations (80+ reusable modules across 160+ product repositories, 86% squad-owned), governing Vault and Sentinel policy-as-code across 1,500+ Terraform Cloud workspaces, building Go Terraform providers and Python migration tooling, and designing bounded Amazon Bedrock and coding-agent workflows backed by ADR, BDD, and TDD guardrails.
 
-At Takeda today I architect self-service AWS and Terraform foundations (160+ reusable modules, 86% of consuming repos owned directly by product squads), run policy-as-code and Vault governance across 1,500+ Terraform Cloud workspaces, build Go providers and Python SDKs/code generators, and shape bounded agentic engineering workflows with human-first architecture governance.
+Core focus areas:
+• Platform Architecture & Leadership: multi-team cloud strategy, RFC/ADR governance, executive alignment, hiring, and mentoring distributed engineers
+• Cloud, IaC & DevSecOps: Amazon Web Services (EKS, RDS, Bedrock, IAM, KMS), Terraform/OpenTofu, Terraform Cloud, Harness IDP/CD, GitHub Actions, HashiCorp Vault, Sentinel, and continuous compliance
+• Software Engineering & Tooling: custom Go Terraform providers, typed Python SDKs (uv, mypy, ruff, pytest), HCL code generators, and fleet-wide IssueOps automation
+• Governed AI & Knowledge Systems: deterministic delivery boundaries for LLM intake, versioned internal agent skills, Model Context Protocol (MCP), and Git-backed troubleshooting knowledge bases
 
-What I focus on:
-• Engineering foundations: curated building blocks, reference patterns, executable tests, and continuous compliance gates for human- and agent-authored code
-• Software & platform engineering: Go Terraform providers, Python SDKs (uv, mypy, ruff, pytest), HCL code generators, and small CLI tools that cut boilerplate and prevent drift
-• Supply chain & security: component curation, dependency hygiene, Sentinel policy-as-code, HashiCorp Vault, GitHub Actions, and Harness IDP/CD
-• Culture & delivery: mentoring distributed teams, lean RFC/ADR governance, Git-backed knowledge, and communities of practice
-
-Outside work: small CLI tools nobody asked for and governed AI agent harnesses (github.com/shalomb), Advent of Code, road and mountain biking, guitars, and fatherhood.
+Open source: terrapyne (Python CLI/SDK for Terraform Cloud), agent-skills, inji, and gum at github.com/shalomb.
 
 Full CV: https://shalomb.id/cv/
-Talk to me about platform engineering, Terraform, Go/Python tooling, agentic engineering harnesses, or anything nebulous yet lofty.
+Open to conversations on Principal/Staff Platform Engineering, Solutions Architecture, regulated cloud platforms, and governed AI engineering across DACH, CEE, and Remote EU.
 
 ## Experience
 
@@ -46,35 +44,35 @@ Talk to me about platform engineering, Terraform, Go/Python tooling, agentic eng
 #### Cloud DevOps Principal Engineer, Global Manufacturing - Data and Digital
 Jun 2025 – Present · Bratislava, Slovakia
 
-Architecting enterprise engineering foundations and self-service AWS platforms for Global Manufacturing & Supply and Global Quality.
+Principal engineer architecting self-service AWS platforms, compliance governance, and bounded AI workflows across regulated global enterprise operations.
 
-• Turned a shared AWS Building Block catalogue (160+ Terraform modules) into self-service IaC foundations that cut environment delivery from weeks to hours and bake in security, encryption, IAM, and compliance by default (86% of consuming repos owned by product squads).
-• Own automated PR quality gates and central maintenance tooling across the catalogue so security, testing, and docs stay current without manual drift.
-• Built a custom Go Terraform provider and evolved it into a centralised, CMDB-backed governance engine tested across 1,000+ applications, eliminating tagging drift without exposing credentials to product workspaces.
-• Led legacy CloudFormation-to-Terraform migration via Python discovery and code generation, bringing 744 live AWS resources across 19 regulated apps under standard IaC with zero unintended destroys.
-• Shape bounded agentic engineering workflows: contribution contracts and automated validation for trusted internal agent skills, conversational intake feeding typed specs to deterministic delivery pipelines, read-only MCP governance context, and Git-backed troubleshooting knowledge for engineers and coding agents.
-• Drive human-first architecture governance and continuous compliance: lean RFC/ADR workflows, deterministic PR automation for regulated artefacts, and closed-loop FinOps rightsizing turning cloud telemetry into reviewable PRs.
-• Run Sentinel policy-as-code and Vault credential governance across 1,500+ Terraform Cloud workspaces, partnering on golden-path vending in GitHub Actions and Harness IDP/CD.
-• Seed reusable frameworks and repos (100+ now independently maintained by 75+ peers); mentor engineers across regions on cloud patterns, Go, and modern Python (uv, mypy, ruff, pytest).
+• Architected self-service AWS Infrastructure as Code from 80+ Terraform modules across 160+ product repositories (4,200+ references, 86% squad-owned), cutting environment delivery from weeks to hours.
+• Mentored distributed engineers on cloud architecture, Go, and Python (uv, mypy, ruff, pytest), seeding 100+ reusable repositories now independently maintained by 75+ engineers.
+• Established audit-ready governance via a 775-document CI-validated Docs-as-Code control plane (drift checks, time-boxed ADRs) and a 9-gate release pipeline design with signed evidence manifests.
+• Engineered a Go Terraform provider for CMDB governance and pivoted it, after testing 1,000+ apps, into a sharded control plane giving offline-resilient, credential-free developer plans.
+• Directed a distributed CloudFormation-to-Terraform migration across 19 regulated applications (32 environments), shipping Python discovery/generation CLIs per module and importing 744 live AWS resources with zero destroys.
+• Automated fleet maintenance and zero-secret PR gates across 80+ modules and 300+ workflows, migrating Terratest to native terraform test and automating nightly OIDC AWS RDS upgrades.
+• Designed Amazon Bedrock intake feeding deterministic Terraform/Harness pipelines, 25 internal agent skills, and a 95-article Git KB; ADR/BDD/TDD guardrails cut median PR merge time 26h to 4.5h.
+• Governed Sentinel policy-as-code and HashiCorp Vault credentials across 1,500+ Terraform Cloud workspaces, partnering on Amazon EKS modules and GitHub Actions / Harness IDP vending.
 
-LinkedIn role skills: Platform Engineering · Terraform · Amazon Web Services (AWS) · Go · Python · DevSecOps · Harness · GitHub Actions · HashiCorp Vault · Docker
+LinkedIn role skills: Platform Engineering · Solution Architecture · Terraform · Amazon Web Services (AWS) · Go · Python · Kubernetes · DevSecOps · Harness · HashiCorp Vault
 
 #### Cloud DevOps Lead Engineer, DevSecOps
 Apr 2025 – Jun 2025 · Bratislava, Slovakia
 
-• Built Harness IDP/CD capabilities and automated pull-request validation for Terraform Building Blocks.
-• Advised product teams on deployment patterns, onboarding, DevSecOps practice, and sequencing platform adoption.
+• Delivered Harness IDP/CD on Amazon EKS and 12 Terraform Cloud workspace-vending pipelines with Vault JWT auth, enforcing PR validation across 80+ shared modules.
+• Advised product squads on DevSecOps adoption, deployment architecture, and regulated cloud onboarding sequencing.
 
 LinkedIn role skills: DevSecOps · Harness · Kubernetes · Terraform · Python · GitHub Actions · Docker
 
 #### Cloud DevOps Lead Engineer, Cloud Solutions Engineering
 Jun 2022 – Apr 2025 · Bratislava, Slovakia
 
-• Standardised cloud delivery across 50+ solution repositories and built the Solution Build System, cutting regulated infrastructure turnaround from three months to under three weeks and team onboarding from weeks to days across ~300 product teams (including Veeva Vault, Benchling, and BigID).
-• Led the DevOps team designing AWS solutions for product teams across manufacturing, quality, R&D, and enterprise business units.
-• Authored foundational Terraform Building Blocks, build and release pipelines, and cloud governance rules.
-• Introduced automated testing and quality gates (pytest, ruff, mypy) across team repositories.
-• Hired for the cloud chapter and mentored its engineers, building a culture of psychological safety and technical agility.
+• Standardised AWS delivery across 170+ solution repositories (9 business units) with self-service build tooling, cutting regulated infrastructure lead time 89% (3 months to 19 days) for ~300 teams.
+• Led the DevOps team delivering regulated AWS architectures (EC2, EKS, RDS, Serverless) for enterprise platforms including Veeva Vault, Benchling, and BigID.
+• Authored foundational Terraform modules, GitHub Actions release pipelines, and governance baselines adopted across 170+ enterprise repositories.
+• Introduced pytest, ruff, and mypy CI checks across Python repositories, blocking schema and policy regressions before merge.
+• Recruited cloud engineers and redesigned onboarding, halving new-engineer ramp time (6-8 weeks to 3-4 weeks) while embedding peer review and psychological safety.
 
 LinkedIn role skills: Amazon Web Services (AWS) · Terraform · Kubernetes · Python · Go · GitHub Actions · SAFe
 
@@ -83,84 +81,90 @@ LinkedIn role skills: Amazon Web Services (AWS) · Terraform · Kubernetes · Py
 #### DevOps Lead, Global Travel & Expenses Platform
 Jan 2022 – May 2022 · Bratislava, Slovakia
 
-• Led DevOps within an infrastructure team migrating a global travel and expenses platform from on-premises VMware to Azure; consolidated Infrastructure-as-Code, improved CI/CD pipelines, and built custom automation, monitoring, and reporting.
+• Directed a 6-engineer DevOps team migrating a global travel and expenses platform from VMware/RHEL to Azure, consolidating Ansible IaC, CI/CD, and reporting.
 
-LinkedIn role skills: Infrastructure as Code · Ansible · CI/CD · VMware · Linux · SAFe
+LinkedIn role skills: Microsoft Azure · Infrastructure as Code · Ansible · CI/CD · VMware · Linux
 
 #### DevOps Architect, Image Automation AI/ML Accelerator
 Jul 2021 – Jan 2022 · Bratislava, Slovakia
 
-• Led DevOps for an AI/ML accelerator demonstrating intelligent image automation and infrastructure anomaly detection; owned solution architecture, IaC, CI/CD, cloud security, and cost optimisation across AWS Lambda, RDS, EKS, SageMaker, Kubeflow, and Azure DevOps.
+• Architected AWS and Kubeflow infrastructure (EKS, Lambda, RDS, SageMaker, Terraform, Azure DevOps) within an 11-person product team delivering an anomaly-detection accelerator.
+• Shaped cloud security, FinOps controls, technical backlog priorities, and client architecture proposals on the product steering committee.
 
-LinkedIn role skills: Amazon Web Services (AWS) · Terraform · Python · Kubernetes · DevSecOps · Azure DevOps
+LinkedIn role skills: Solution Architecture · Amazon Web Services (AWS) · Terraform · Python · Kubernetes · DevSecOps · Azure DevOps
 
 ### Deutsche Telekom Pan-Net
 
-#### Cloud Infrastructure Engineer / Technical Lead, IT PaaS
+#### Technical Lead & Cloud Infrastructure Engineer, IT PaaS
 Jun 2019 – May 2021 · Bratislava, Slovakia
 
-• Built and operated PaaS services on OpenStack for NFVi and telco IT teams across European operators (application load balancers, DBaaS, tenant backup, config management, service monitoring), splitting time across technical leadership (architecture, roadmap, design reviews) and hands-on delivery.
+• Owned architecture and delivery across five managed OpenStack PaaS products (DBaaS, LBaaS, Backup, File Archival, APM) serving European national telco operators.
+• Developed Go and Python REST APIs while guiding Kubernetes/Istio adoption, roadmaps, and cross-operator design reviews.
 
-LinkedIn role skills: OpenStack · Kubernetes · Go · Python · GitLab CI · Docker · Solution Architecture
+LinkedIn role skills: Technical Leadership · Solution Architecture · OpenStack · Kubernetes · Go · Python · GitLab CI · Docker
 
 #### Cloud Infrastructure Engineer, NFVi DevOps
 Feb 2018 – May 2019 · Bratislava, Slovakia
 
-• Designed and built distributed CI/CD/CT pipelines to onboard and productionise telco VNFs into national operator NFVi tenancies, implementing GitOps for DevOps platform services (GitLab CI, JFrog Artifactory, Ansible, Terraform, Prometheus, Grafana).
+• Built HA GitLab CI/CD pipelines (Artifactory, Terraform, Ansible, Prometheus, Grafana) onboarding telco VNFs across European clouds and advising teams on GitOps.
 
-LinkedIn role skills: CI/CD · GitLab CI · Terraform · Ansible · OpenStack · Docker · Python
+LinkedIn role skills: CI/CD · GitOps · GitLab CI · Terraform · Ansible · OpenStack · Docker · Python
 
 #### Cloud Infrastructure Engineer, Application Orchestration
 Aug 2017 – Jan 2018 · Bratislava, Slovakia
 
-• Built a custom VNF Manager and Orchestrator (MANO) to manage VNF lifecycle operations on the Pan-Net OpenStack / OpenContrail NFVi cloud (Python, Ansible, OASIS TOSCA).
+• Created a custom VNF lifecycle orchestrator automating instantiation, upgrades, auto-healing, and scaling on OpenStack and OpenContrail (Python, Ansible, TOSCA).
 
 LinkedIn role skills: OpenStack · Python · Ansible · Linux
 
 ### Box+Dice
 
-#### Senior Systems Engineer, Site Reliability Engineering
+#### Lead Site Reliability Engineer / Senior Systems Engineer
 Oct 2015 – Jun 2017 · Bratislava, Slovakia
 
-• Ran DevOps and SRE for the Box+Dice real-estate CRM SaaS platform and its partner integrations — covering SaaS cluster reliability, AWS migrations, cost control, platform security, CI/CD, incident/post-mortem practice, QA governance, and technical backlog ownership.
+• Managed availability and security of a Ruby/PHP CRM SaaS platform serving 250+ ANZ businesses from Central Europe (GMT+1 / GMT+10).
+• Migrated production workloads from XenServer clusters to AWS (Terraform, Ansible, Cloudflare, PostgreSQL, Elasticsearch), improving CI/CD reliability and cost control.
+• Advised the executive committee on systems strategy and budgets while owning hiring, mentoring, QA governance, and L2/L3 post-mortems.
 
 LinkedIn role skills: Site Reliability Engineering · Amazon Web Services (AWS) · Terraform · Ansible · Linux · Python · PostgreSQL
 
 ### Citrix Systems
 
-<!-- Note: Live LinkedIn splits Citrix into 3 progressive titles (Jul 2010–Apr 2012, Apr 2012–Oct 2013, Oct 2013–Aug 2015). Keeping that progression is fine if you put this description on the Senior role, or collapse into one role to match cv.md. -->
+<!-- Note: Live LinkedIn splits Citrix into 3 progressive titles (Jul 2010-Apr 2012, Apr 2012-Oct 2013, Oct 2013-Aug 2015). Keeping that progression is fine if you put this description on the Senior role, or collapse into one role to match cv.md. -->
 
 #### Senior Software Test Engineer, Engineering Productivity
 Jul 2010 – Aug 2015 · Cambridge, United Kingdom
 
-• Built and operated a private-cloud Test-as-a-Service platform (Apache CloudStack, XenServer, OpenStack) for QA of Citrix VDI/DaaS flagship products, enabling self-service dev/test environments, resource scheduling, workload orchestration, and test automation.
+• Operated OneLab, a self-service private IaaS cloud (Apache CloudStack, XenServer) serving 65+ engineering teams for continuous Citrix VDI/DaaS QA.
+• Built an automated VM image factory (vizor) generating 800+ Windows and Enterprise Linux OS combinations across XenServer, CloudStack, VMware, and Hyper-V.
+• Led Perl test automation for Linux/macOS, managed lab datacenter procurement, and delivered European Citrix roadshow demo backends.
 
-LinkedIn role skills: Private Cloud · Linux · Python · Virtualization · Test Automation
+LinkedIn role skills: Private Cloud · Linux · Python · Virtualisation · Test Automation
 
 ### Self-employed
 
 #### IT Freelancer
 Aug 2002 – Dec 2007 · Greater London, United Kingdom
 
-• Designed and implemented SMB office IT and network infrastructure, LAMP web hosting, process automation, and web development for small-to-medium clients (including a short stint reviewing physical networking blueprints for the New Wembley Stadium rebuild).
+• Implemented SMB office networking, firewalls, VPNs, LAMP web hosting, and Perl/shell automation for small-to-medium clients (including reviewing physical network blueprints for the New Wembley Stadium rebuild).
 
 LinkedIn role skills: Linux · Networking · Perl · Shell Scripting
 
 ## Education
 
 ### Sheffield Hallam University
-BSc (Hons) Computer Networks — First-Class Honours (1:1)
+BSc (Hons) Computer Networks, First-Class Honours (1:1)
 Sep 2008 – May 2010
 
 ## Licenses & Certifications
 
-- Advanced Architecting on AWS — Amazon Web Services (AWS) · Jun 2025
 - Certified Kubernetes Administrator (CKA) — Linux Foundation / CNCF · Sep 2021
-- Data Warehousing with Databricks — Databricks · Jul 2025
-- SAFe Practitioner — Scaled Agile, Inc. · Feb 2022
 - DevOps Leader (DOL) — DevOps Institute · Jan 2022
+- SAFe Practitioner — Scaled Agile, Inc. · Feb 2022
 
 <!-- Notable training (Courses):
+  - Data Warehousing with Databricks, Jul 2025
+  - Advanced Architecting on AWS, Jun 2025
   - Generative AI Bootcamp, Oct 2024
   - Design Thinking Immersive Training, Sep 2022
   - Managing Distributed Teams, Nov 2021
@@ -175,18 +179,18 @@ Developing collaboration, trust, psychological safety, well-being, and continuou
 
 Top 3 to pin (replace current live pins: Apache, XenServer, CloudStack):
 1. Platform Engineering
-2. Terraform
+2. Solution Architecture
 3. Amazon Web Services (AWS)
 
 Additional skills to feature:
-Go · Python · Kubernetes · DevSecOps · Infrastructure as Code · CI/CD · GitHub Actions · Harness · HashiCorp Vault · Policy as Code (Sentinel) · Developer Experience · Agentic Engineering · Architecture Decision Records (ADRs) · Docker · Ansible · SAFe
+Terraform · Kubernetes · Go · Python · DevSecOps · Infrastructure as Code · Technical Leadership · CI/CD · GitHub Actions · Harness · HashiCorp Vault · Policy as Code (Sentinel) · Developer Experience · Generative AI & Agentic Workflows · Architecture Decision Records (ADRs) · Docker · Ansible · Site Reliability Engineering · SAFe
 
 ## Projects
 
-- Open-source CLI tools & agentic harnesses (github.com/shalomb)
-  Small, sharp tools in Go and Python: terrapyne (Terraform/OpenTofu & TFC CLI/SDK), agent-skills (governed skills for AI coding agents), inji (Jinja config renderer), ghostship (Go shell prompt manager), gum (frecent navigation), csync, axon, and octo.
-- OneLab (Citrix, 2010–2015)
-  Existing Test-aaS project entry — keep if still on LinkedIn, ordered below the open-source work above.
+- Open-source CLI tools & governed AI workflows (github.com/shalomb)
+  Production-tested tools in Go and Python: terrapyne (Python CLI and Pydantic SDK for Terraform/OpenTofu and Terraform Cloud, 40 BDD specs), agent-skills (117 versioned AI agent skills following agentskills.io), inji (PyPI-published Jinja2 config renderer), and gum (Go + SQLite WAL Git repository discovery CLI).
+- OneLab Private Test Cloud & Vizor Image Factory (Citrix Systems UK, 2010-2015)
+  Self-service Apache CloudStack and XenServer private IaaS test cloud serving 65+ engineering teams, paired with vizor, an automated OS image factory building 800+ Windows and Enterprise Linux combinations at scale.
 
 ## Languages
 
@@ -202,14 +206,14 @@ Go · Python · Kubernetes · DevSecOps · Infrastructure as Code · CI/CD · Gi
 
 ## Live Profile Sync Checklist
 
-- [ ] Headline: Replace 'Cloud/DevOps Lead' with the Headline above
-- [ ] About: Replace the ~2022 Summary (removes 'Well-Architectured' typo and ServiceNow/ITIL rants)
-- [ ] Top Skills: Unpin Apache, XenServer, CloudStack; pin Platform Engineering, Terraform, Amazon Web Services (AWS)
-- [ ] Takeda Experience: Split single 'Cloud Engineering and DevOps Lead (Jun 2022 – Present)' into the 3 roles above and fix old 'hand-on' typo
+- [ ] Headline: Update to Principal Platform Engineer & Solutions Architect headline above
+- [ ] About: Replace the ~2022 Summary with the updated About text above
+- [ ] Top Skills: Unpin Apache, XenServer, CloudStack; pin Platform Engineering, Solution Architecture, Amazon Web Services (AWS)
+- [ ] Takeda Experience: Split single role into the 3 progressive roles above and update audited metrics
 - [ ] Takeda Volunteering: Move ICC Culture & Values paragraph from Experience into Volunteering
-- [ ] Accenture Experience: Replace overlapping Senior Software Engineer / DevOps Tech Lead entries with the 2 clean roles matching cv.md
-- [ ] Pan-Net & Box+Dice: Tighten descriptions to match the concise impact bullets above
-- [ ] Early Experience: Trim 1.5-page 2002–2007 IT Contractor bullet list; decide whether to keep or remove 2001–2002 UCLH Warehouse Operations role
-- [ ] Education: Keep Sheffield Hallam (add First-Class Honours); decide whether to remove pre-degree entries
-- [ ] Contact Info: Remove dead stackoverflow.com/story/shalombhooshi link; review mobile number visibility
-- [ ] UI-only sections (omitted from PDF export): add the 5 Licenses & Certifications, clear stale 2003–2012 courses, add OSS CLI/agentic tooling above OneLab in Projects, remove/end-date 'Microsoft IT Advisory Council, Jan 2008 – Present'
+- [ ] Accenture Experience: Replace overlapping entries with the 2 clean roles matching cv.md
+- [ ] Pan-Net, Box+Dice & Citrix: Update with leadership scope, team sizes, and concrete platform scale
+- [ ] Early Experience: Trim 1.5-page 2002-2007 IT Contractor list
+- [ ] Education: Keep Sheffield Hallam with First-Class Honours (1:1)
+- [ ] Contact Info: Replace dead stackoverflow.com/story/shalombhooshi with https://shalomb.id/story/
+- [ ] Certifications vs Courses: List CKA, DOL, and SAFe under Licenses & Certifications; list AWS/Databricks/GenAI under Courses; add public OSS tools above OneLab in Projects

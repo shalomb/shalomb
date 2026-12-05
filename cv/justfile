@@ -29,14 +29,23 @@ html:
 
 # Fast Typst PDF build directly from canonical YAML -> cv.pdf (~40ms, zero LaTeX/WeasyPrint)
 pdf: ensure-typst
-    typst compile --root . templates/cv.typ cv.pdf --input view=views/public-cv.yaml
+    build_id="$(git rev-parse --short HEAD 2>/dev/null || echo dev)"; \
+    typst compile --root . templates/cv.typ cv.pdf --input view=views/public-cv.yaml --input build_id="${build_id}"
 
-# Run zero-leak, LinkedIn char-limit, bold-budget, and HTML structure gates
+# Emit SHA256SUMS manifest for verifiable artefact provenance
+checksums:
+    {{py}} toolkit/cvbuild.py checksums
+
+# Optional: clearsign SHA256SUMS into SHA256SUMS.asc using local GPG key
+sign: checksums
+    gpg --clearsign --armor --yes --output SHA256SUMS.asc SHA256SUMS
+
+# Run zero-leak, LinkedIn char-limit, bold-budget, HTML, and ATS PDF gates
 check:
     {{py}} toolkit/cvbuild.py check
 
-# Build all public views + fast HTML + Typst PDF + run verification gates
-all: views html pdf check
+# Build all public views + fast HTML + Typst PDF + checksums + run verification gates
+all: views html pdf checksums check
 
 # Build a bespoke application pack: cv-<req> + cover-note-<req> in md, html, and Typst PDF
 app req: ensure-typst

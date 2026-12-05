@@ -1,9 +1,9 @@
 # Canonical public identity, profiles, and zero-leak guardrails.
-# Tracked in git and deployed publicly — never put private/internal-only data here.
+# Tracked in git and deployed publicly - never put private/internal-only data here.
 # Private overrides live in gitignored source/private.local.yaml (see private.example.yaml).
 
 name: Shalom Bhooshi
-pagetitle: Shalom Bhooshi — Curriculum Vitae
+pagetitle: Shalom Bhooshi - Principal Platform Engineer & Solutions Architect
 location: Bratislava, Slovakia
 email: s.bhooshi@gmail.com
 website: https://shalomb.id/
@@ -11,33 +11,38 @@ cv_url: https://shalomb.id/cv/
 github_handle: shalomb
 github_url: https://github.com/shalomb
 linkedin_slug: shalombhooshi
-linkedin_url: https://uk.linkedin.com/in/shalombhooshi
+linkedin_url: https://www.linkedin.com/in/shalombhooshi
 linkedin_recommendations_url: https://www.linkedin.com/in/shalombhooshi/details/recommendations/?detailScreenTabIndex=0
 keybase_url: https://keybase.io/shalomb
 keybase_proof_url: https://shalomb.id/keybase.txt
+identity_url: https://shalomb.id/.well-known/id.json
+security_txt_url: https://shalomb.id/.well-known/security.txt
+pgp_key_url: https://keys.openpgp.org/vks/v1/by-fingerprint/6E58CBDB4D4FFAF09114729738495CCA2D2EF563
 pgp_fingerprint: 6E58 CBDB 4D4F FAF0 9114 7297 3849 5CCA 2D2E F563
 
 header_links:
-  - label: shalomb.id
-    url: https://shalomb.id/
+  - label: shalomb.id/story
+    url: https://shalomb.id/story/
   - label: github.com/shalomb
     url: https://github.com/shalomb
+  - label: linkedin.com/in/shalombhooshi
+    url: https://www.linkedin.com/in/shalombhooshi
   - label: s.bhooshi@gmail.com
     url: mailto:s.bhooshi@gmail.com
 
 profiles:
   - label: shalomb.id
     url: https://shalomb.id/
-  - label: Keybase
-    url: https://keybase.io/shalomb
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/shalombhooshi
   - label: GitHub
     url: https://github.com/shalomb
+  - label: Developer Story
+    url: https://shalomb.id/story/
   - label: GitLab
     url: https://gitlab.com/users/shalomb
-  - label: StackOverflow Developer Story
-    url: https://stackoverflow.com/story/shalombhooshi
-  - label: LinkedIn
-    url: https://uk.linkedin.com/in/shalombhooshi
+  - label: Keybase
+    url: https://keybase.io/shalomb
 
 languages:
   - name: English
@@ -64,6 +69,14 @@ public_leak_guards:
       regex: '(/home/unop|/Users/|file://)'
     - label: internal BU acronym (PDT+GSQ)
       regex: '\bPDT\+GSQ\b'
+    - label: internal BU acronym (GMSGQ)
+      regex: '\bGMSGQ\b'
+    - label: internal platform codename (takOS)
+      regex: '\btakOS\b'
+    - label: internal migration codename (IaCRE/DRYFT)
+      regex: '\b(IaCRE|DRYFT)\b'
+    - label: internal SOP form ID
+      regex: '\bSOP-FORM-\d+'
     - label: internal portal (Takeda.io)
       regex: '\bTakeda\.io\b'
     - label: internal award (WeCelebrate)

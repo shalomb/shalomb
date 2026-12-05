@@ -1,216 +1,223 @@
 ---
 title: Shalom Bhooshi
-pagetitle: Shalom Bhooshi — Curriculum Vitae
-author: "[shalomb.id](https://shalomb.id/) ◦ [github.com/shalomb](https://github.com/shalomb) ◦ [s.bhooshi@gmail.com](mailto:s.bhooshi@gmail.com)"
+pagetitle: Shalom Bhooshi - Principal Platform Engineer & Solutions Architect
+author: "[shalomb.id/story](https://shalomb.id/story/) ◦ [github.com/shalomb](https://github.com/shalomb) ◦ [linkedin.com/in/shalombhooshi](https://www.linkedin.com/in/shalombhooshi) ◦ [s.bhooshi@gmail.com](mailto:s.bhooshi@gmail.com)"
 abstract: >
-  I build the engineering foundations other teams ship on. After 20 years in
-  infrastructure and platform engineering (test clouds at Citrix, OpenStack at
-  Deutsche Telekom, regulated AWS at Takeda), I hold one firm view: speed,
-  quality, and compliance come together or not at all. Fast, verifiable
-  feedback is what makes organisations antifragile. I like curated building
-  blocks, clear standards, and tools that are easy to learn, hard to misuse,
-  and well-defined enough for both engineers and coding agents to amplify
-  safely.
+  Most organisations treat speed, quality, and compliance as a trade-off. I
+  have spent two decades showing they arrive together when the foundations are
+  clear, well-tested, and hard to misuse. Whether aligning architecture with
+  executives, writing tooling alongside product squads, or mentoring engineers
+  across Europe, I focus on outcomes over output: building clear guardrails
+  for collaborative intelligence, where human intent and coding agents
+  compound each other to ship verified results, not just more code.
 ---
 
-### What I do
+# Shalom Bhooshi
 
-- Engineering foundations: curated building blocks, reference patterns, executable tests, and continuous compliance gates for human- and agent-authored code.
-- Software and platform engineering: Go providers, Python SDKs, code generators, and small CLI tools that cut boilerplate and prevent drift.
-- Supply chain and security: component curation, dependency hygiene, policy as code, secrets in Vault, and automated checks in CI.
-- Culture and delivery: mentoring distributed teams, lean human-first architecture decisions, Git-backed knowledge, and communities of practice.
+*Principal Platform Engineer & Solutions Architect*
 
-### Professional Experience
+Bratislava, Slovakia ◦ [shalomb.id/story](https://shalomb.id/story/) ◦ [github.com/shalomb](https://github.com/shalomb) ◦ [linkedin.com/in/shalombhooshi](https://www.linkedin.com/in/shalombhooshi) ◦ [s.bhooshi@gmail.com](mailto:s.bhooshi@gmail.com)
 
-#### [Takeda Innovations Slovakia](https://www.takeda.com/sk-sk/who-we-are/icc/)
+- Impact: 89% faster regulated delivery, 26h to 4.5h PR merges, 50% faster engineer ramp
+- Reach: 1,500+ workspaces, 160+ repos (86% squad-owned), ~300 teams, 75+ peer maintainers
+- Stack & Track: 20+ yrs, AWS, EKS, Terraform, Go, Python, Harness, Vault, Bedrock, BSc (1:1), CKA
 
-Bratislava, Slovakia ◦ Pharmaceuticals
+Most organisations treat speed, quality, and compliance as a trade-off. I have spent two decades showing they arrive together when the foundations are clear, well-tested, and hard to misuse. Whether aligning architecture with executives, writing tooling alongside product squads, or mentoring engineers across Europe, I focus on outcomes over output: building clear guardrails for collaborative intelligence, where human intent and coding agents compound each other to ship verified results, not just more code.
 
-[Takeda Innovation Capability Solutions and Services](https://www.takeda.com/sk-sk/who-we-are/icc/) supports Takeda, a biopharmaceutical company, with data and digital technology.
+## Professional Experience
 
-##### Cloud DevOps Principal Engineer, Global Manufacturing - Data and Digital
+### [Takeda Innovations Slovakia](https://www.takeda.com/sk-sk/who-we-are/icc/)
 
-*Jun 2025 → Present*
+Bratislava, Slovakia ◦ Regulated Enterprise / Biopharma
 
-- Turned a shared AWS Building Block catalogue (160+ reusable Terraform modules) into self-service IaC foundations that cut environment delivery from weeks to hours and absorb security, encryption, IAM, and compliance boilerplate by default, with 86% of consuming repositories owned directly by product squads outside central delivery.
-- Own automated pull-request quality gates and central maintenance tooling across the module catalogue so security, testing, and documentation stay current without manual drift.
-- Built a custom Go Terraform provider and evolved it into a centralised, CMDB-backed governance engine tested across 1,000+ applications, eliminating tagging drift without exposing credentials to product workspaces.
-- Led the migration of legacy CloudFormation estates onto standardised Terraform modules using a Python discovery and code-generation approach, bringing 744 live AWS resources across 19 regulated applications under modern IaC with zero unintended destroys.
-- Shape bounded agentic engineering workflows: contribution contracts and automated validation so peers across teams can author trusted internal agent skills, conversational intake handing typed specifications to deterministic delivery pipelines, read-only governance context (MCP), and Git-backed troubleshooting knowledge usable by engineers and coding agents alike.
-- Drive human-first architecture governance and continuous compliance: lean RFC/ADR workflows that keep human judgment legible as AI scales, deterministic pull-request automation for regulated compliance artefacts, and closed-loop FinOps rightsizing turning cloud telemetry directly into reviewable pull requests.
-- Run policy-as-code compliance (Sentinel) and Vault-backed credential governance across 1,500+ Terraform Cloud workspaces, partnering with central platform teams on golden-path vending in GitHub Actions and Harness IDP/CD.
-- Seed reusable frameworks and repositories (100+ repos now independently maintained by 75+ peers); mentor engineers across regions on cloud patterns, Go, and modern Python (`uv`, `mypy`, `ruff`, `pytest`).
+[Takeda Innovation Capability Solutions and Services](https://www.takeda.com/sk-sk/who-we-are/icc/) delivers enterprise data, digital, and regulated cloud platforms globally.
 
-*Skills:* Engineering Standards, Platform Engineering, Go, Python (`uv`, `mypy`, `ruff`, `pytest`), Terraform Cloud, AWS (EKS, Bedrock), Agentic Coding & Harnesses, Harness IDP/CD, GitHub Actions, HashiCorp Vault, Sentinel, BDD/ADRs, Docker, JFrog Artifactory
+#### Cloud DevOps Principal Engineer, Global Manufacturing - Data and Digital
 
-##### Cloud DevOps Lead Engineer, DevSecOps
+*Jun 2025 – Present*
 
-*Apr 2025 → Jun 2025*
+- **AWS platform foundations:** Architected self-service AWS Infrastructure as Code from 80+ Terraform modules across 160+ product repositories (4,200+ references, 86% squad-owned), cutting environment delivery from weeks to hours.
+- **Technical leadership:** Mentored distributed engineers on cloud architecture, Go, and Python (`uv`, `mypy`, `ruff`, `pytest`), seeding 100+ reusable repositories now independently maintained by 75+ engineers.
+- **Compliance & release controls:** Established audit-ready governance via a 775-document CI-validated Docs-as-Code control plane (drift checks, time-boxed ADRs) and a 9-gate release pipeline design with signed evidence manifests.
+- **Architectural pivot (Go):** Engineered a Go Terraform provider for CMDB governance and pivoted it, after testing 1,000+ apps, into a sharded control plane giving offline-resilient, credential-free developer plans.
+- **Brownfield cloud migration:** Directed a distributed CloudFormation-to-Terraform migration across 19 regulated applications (32 environments), shipping Python discovery/generation CLIs per module and importing 744 live AWS resources with zero destroys.
+- **IssueOps & RDS lifecycle:** Automated fleet maintenance and zero-secret PR gates across 80+ modules and 300+ workflows, migrating Terratest to native `terraform test` and automating nightly OIDC AWS RDS upgrades.
+- **Bounded AI workflows:** Designed Amazon Bedrock intake feeding deterministic Terraform/Harness pipelines, 25 internal agent skills, and a 95-article Git KB; ADR/BDD/TDD guardrails cut median PR merge time 26h to 4.5h.
+- **Security & EKS vending:** Governed Sentinel policy-as-code and HashiCorp Vault credentials across 1,500+ Terraform Cloud workspaces, partnering on Amazon EKS modules and GitHub Actions / Harness IDP vending.
 
-- Built [harness.io](https://www.harness.io/products/continuous-delivery) IDP/CD capabilities and automated PR validation for Terraform Building Blocks.
-- Advised product teams on deployment patterns, onboarding, DevSecOps practice, and sequencing platform adoption.
+*Skills:* Solution Architecture, Platform Engineering, AWS (EKS, RDS, Bedrock), Terraform Cloud, Go, Python, Harness IDP/CD, GitHub Actions, HashiCorp Vault, Sentinel
 
-*Skills:* DevSecOps, harness.io, EKS/Kubernetes, Docker, Python, Bash, Terraform Cloud, JFrog Artifactory, GitHub Enterprise, SAFe/ScrumXP
+#### Cloud DevOps Lead Engineer, DevSecOps
 
-##### Cloud DevOps Lead Engineer, Cloud Solutions Engineering
+*Apr 2025 – Jun 2025*
 
-*Jun 2022 → Apr 2025*
+- **Harness IDP & vending:** Delivered [Harness](https://www.harness.io/products/continuous-delivery) IDP/CD on Amazon EKS and 12 Terraform Cloud workspace-vending pipelines with Vault JWT auth, enforcing PR validation across 80+ shared modules.
+- **DevSecOps advisory:** Advised product squads on DevSecOps adoption, deployment architecture, and regulated cloud onboarding sequencing.
 
-- Standardised cloud delivery across 50+ solution repositories and built the Solution Build System, cutting regulated infrastructure turnaround from three months to under three weeks and team onboarding from weeks to days across ~300 product teams (including Veeva Vault, Benchling, and BigID).
-- Led the DevOps team designing AWS solutions for product teams across manufacturing, quality, R&D, and enterprise business units.
-- Authored foundational Terraform Building Blocks, build and release pipelines, and cloud governance rules.
-- Introduced automated testing and quality gates (`pytest`, `ruff`, `mypy`) across team repositories.
-- Hired for the cloud chapter and mentored its engineers, building a culture where people feel safe to ask questions and admit mistakes.
+*Skills:* DevSecOps, Harness IDP/CD, Amazon EKS, Terraform Cloud, HashiCorp Vault, Python
 
-*Skills:* Amazon AWS (EC2, EKS, Serverless), Kubernetes, Terraform Cloud, Python, Go, Bash, GitHub Actions, JFrog Artifactory, SAFe/Scrumban
+#### Cloud DevOps Lead Engineer, Cloud Solutions Engineering
 
-#### [Accenture Technology Solutions Slovakia](https://www.accenture.com/sk-en)
+*Jun 2022 – Apr 2025*
 
-Bratislava, Slovakia ◦ Enterprise Client Solutions
+- **Delivery acceleration:** Standardised AWS delivery across 170+ solution repositories (9 business units) with self-service build tooling, cutting regulated infrastructure lead time 89% (3 months to 19 days) for ~300 teams.
+- **Team leadership:** Led the DevOps team delivering regulated AWS architectures (EC2, EKS, RDS, Serverless) for enterprise platforms including Veeva Vault, Benchling, and BigID.
+- **Reusable baselines:** Authored foundational Terraform modules, GitHub Actions release pipelines, and governance baselines adopted across 170+ enterprise repositories.
+- **Automated quality gates:** Introduced `pytest`, `ruff`, and `mypy` CI checks across Python repositories, blocking schema and policy regressions before merge.
+- **Hiring & onboarding:** Recruited cloud engineers and redesigned onboarding, halving new-engineer ramp time (6-8 weeks to 3-4 weeks) while embedding peer review and psychological safety.
 
-The [Accenture Danubia ATC](https://www.accenture.com/ie-en/services/technology/delivery-centers) is a technology delivery centre that serves international enterprise clients.
+*Skills:* AWS (EC2, EKS, RDS, Serverless), Kubernetes, Terraform Cloud, Python, Go, GitHub Actions, JFrog Artifactory
 
-##### DevOps Lead, Global Travel & Expenses Platform
+### [Accenture Technology Solutions Slovakia](https://www.accenture.com/sk-en)
 
-*Jan 2022 → May 2022*
+Bratislava, Slovakia ◦ Enterprise Consulting
 
-- Led the DevOps work in an infrastructure team moving a global travel and expenses platform from on-premises VMWare to Azure. Merged the IaC, improved CI/CD and wrote custom automation, monitoring and reporting.
+The [Accenture Danubia ATC](https://www.accenture.com/ie-en/services/technology/delivery-centers) serves international enterprise clients across Europe.
 
-*Skills:* SAFe/Scrumban, Cloud Lift-and-Shift (IaC Consolidation), VMWare, RHEL, Ansible/IaC
+#### DevOps Lead, Global Travel & Expenses Platform
 
-##### DevOps Architect, Image Automation AI/ML Accelerator
+*Jan 2022 – May 2022*
 
-*Jul 2021 → Jan 2022*
+- **Azure migration lead:** Directed a 6-engineer DevOps team migrating a global travel and expenses platform from VMware/RHEL to Azure, consolidating Ansible IaC, CI/CD, and reporting.
 
-- Led DevOps for an AI/ML accelerator that showed Intelligent Image Automation finding infrastructure anomalies. Worked on solution design, IaC, CI/CD, cloud security and cost.
+*Skills:* Microsoft Azure, VMware, RHEL, Ansible, CI/CD
 
-*Skills:* DevSecOps, Technology Ownership, Python, Terraform, AWS Lambda/RDS/EKS/SageMaker, Kubeflow, Azure DevOps
+#### DevOps Architect, Image Automation AI/ML Accelerator
 
-#### [Deutsche Telekom Pan-Net](https://www.telekom.com/en/media/details/the-pan-european-network-pan-net--442220)
+*Jul 2021 – Jan 2022*
 
-Bratislava, Slovakia ◦ NFVi/Telco Cloud
+- **Cloud & ML architecture:** Architected AWS and Kubeflow infrastructure (EKS, Lambda, RDS, SageMaker, Terraform, Azure DevOps) within an 11-person product team delivering an anomaly-detection accelerator.
+- **Product governance:** Shaped cloud security, FinOps controls, technical backlog priorities, and client architecture proposals on the product steering committee.
 
-[pan-net.cloud](https://pan-net.cloud/) is a Deutsche Telekom private cloud/IaaS platform designed to host specialized NFVi service lines and supporting general-purpose IT workloads for subsidiary Telco operators across Europe.
+*Skills:* Solution Architecture, AWS (EKS, Lambda, RDS, SageMaker), Kubeflow, Terraform, Python, Azure DevOps
 
-##### Cloud Infrastructure Engineer/Technical Lead, IT PaaS, Pan-Net Cloud
+### [Deutsche Telekom Pan-Net](https://www.telekom.com/en/media/details/the-pan-european-network-pan-net--442220)
 
-*Jun 2019 → May 2021*
+Bratislava, Slovakia ◦ Telco Cloud / NFVi
 
-- Built PaaS services on top of OpenStack for NFVi and telco IT teams at European operators: application load balancers, database-as-a-service, tenant backup, configuration management and service monitoring.
+[pan-net.cloud](https://pan-net.cloud/) is Deutsche Telekom's pan-European private cloud for national telco operators.
 
-*Skills:* PaaS/Managed Services, Technology/Product Ownership, OpenStack, Kubernetes, Docker, Solution Design, GitLab, CI/CD/CT, Golang, Python, nginx
+#### Technical Lead & Cloud Infrastructure Engineer, IT PaaS
 
-##### Cloud Infrastructure Engineer, NFVi DevOps, Pan-Net NFVi
+*Jun 2019 – May 2021*
 
-*Feb 2018 → May 2019*
+- **Multi-region PaaS lead:** Owned architecture and delivery across five managed OpenStack PaaS products (DBaaS, LBaaS, Backup, File Archival, APM) serving European national telco operators.
+- **APIs & Kubernetes:** Developed Go and Python REST APIs while guiding Kubernetes/Istio adoption, roadmaps, and cross-operator design reviews.
 
-- Designed and built CD pipelines that onboard telco VNFs into the NFVi tenancies of national operators and take them to production.
+*Skills:* OpenStack, Kubernetes / Istio, Go, Python, Docker, GitLab CI, NGINX
 
-*Skills:* CI/CD/CT, GitLab CI, JFrog Artifactory, OpenStack, Linux, Docker, Ansible, Terraform, Python, Prometheus, Grafana
+#### Cloud Infrastructure Engineer, NFVi DevOps
 
-##### Cloud Infrastructure Engineer, Application Orchestration, Pan-Net NFVi
+*Feb 2018 – May 2019*
 
-*Aug 2017 → Jan 2018*
+- **CI/CD-as-a-Service:** Built HA GitLab CI/CD pipelines (Artifactory, Terraform, Ansible, Prometheus, Grafana) onboarding telco VNFs across European clouds and advising teams on GitOps.
 
-- Wrote a custom VNF manager and orchestrator (MANO) to run the VNF lifecycle on the Pan-Net OpenStack NFVi cloud.
+*Skills:* GitLab CI, GitOps, Terraform, Ansible, Prometheus / Grafana, OpenStack
 
-*Skills:* OpenStack, OpenContrail, Linux, Ansible, Python, OASIS TOSCA
+#### Cloud Infrastructure Engineer, Application Orchestration
 
-#### [Box+Dice (BDSK)](https://www.mrisoftware.com/au/products/box-and-dice-real-estate-crm/)
+*Aug 2017 – Jan 2018*
 
-Bratislava, Slovakia ◦ CRM/SaaS
+- **VNF orchestration:** Created a custom VNF lifecycle orchestrator automating instantiation, upgrades, auto-healing, and scaling on OpenStack and OpenContrail (Python, Ansible, TOSCA).
 
-[Box+Dice](https://www.mrisoftware.com/au/products/box-and-dice-real-estate-crm/) are an Australian Real-Estate SaaS developer and provider of B2B/B2C solutions and services.
+*Skills:* OpenStack, OpenContrail, Python, Ansible, OASIS TOSCA
 
-##### Senior Systems Engineer, Site Reliability Engineering
+### [Box+Dice (BDSK)](https://www.mrisoftware.com/au/products/box-and-dice-real-estate-crm/)
 
-*Oct 2015 → Jun 2017*
+Bratislava, Slovakia ◦ B2B SaaS / CRM
 
-- Ran DevOps and SRE for the Box+Dice SaaS platform and its integrations with industry partners. The work covered the SaaS cluster, AWS migrations, cost control, platform security, CI/CD, QA governance and the technical backlog.
+Australian real-estate CRM SaaS platform (acquired by MRI Software).
 
-*Skills:* Project Management, Team Leadership, DevSecOps/SRE, Amazon AWS, XCP/XenServer, Cloudflare, Terraform, Ansible, Python, Ruby, Linux, PostgreSQL, MariaDB, Elasticsearch
+#### Lead Site Reliability Engineer / Senior Systems Engineer
 
-#### [Citrix Systems UK Ltd](https://www.citrix.com/)
+*Oct 2015 – Jun 2017*
 
-Cambridge, United Kingdom ◦ Independent Software Vendor
+- **Cross-timezone SRE:** Managed availability and security of a Ruby/PHP CRM SaaS platform serving 250+ ANZ businesses from Central Europe (GMT+1 / GMT+10).
+- **Datacenter to AWS:** Migrated production workloads from XenServer clusters to AWS (Terraform, Ansible, Cloudflare, PostgreSQL, Elasticsearch), improving CI/CD reliability and cost control.
+- **Strategy & hiring:** Advised the executive committee on systems strategy and budgets while owning hiring, mentoring, QA governance, and L2/L3 post-mortems.
 
-[Citrix](https://www.citrix.com/) makes virtual desktop and application software for enterprises.
+*Skills:* SRE, AWS, Terraform, Ansible, Cloudflare, Linux, PostgreSQL, Elasticsearch
 
-##### Senior Software Test Engineer, Engineering Productivity, Desktop and Apps
+### [Citrix Systems UK Ltd](https://www.citrix.com/)
 
-*Jul 2010 → Aug 2015*
+Cambridge, United Kingdom ◦ Enterprise Software
 
-- Built and ran a private-cloud Test-as-a-Service for QA of Citrix VDI/DaaS products. Engineers could create their own dev and test environments. I also worked on resource scheduling, workload orchestration and the test automation framework.
+Enterprise virtual desktop and application delivery software (XenDesktop / XenApp).
 
-*Skills:* Private Cloud, Datacenter Network/Storage Design, Xen/XCP/XenServer Server Virtualization, Apache CloudStack, OpenStack, Citrix XenDesktop/VDI/DaaS, Quality Engineering, Linux, Windows Server Core, PowerShell, Python, Perl
+#### Senior Software Test Engineer, Engineering Productivity
 
-#### IT Freelancer
+*Jul 2010 – Aug 2015*
 
-Greater London Area, United Kingdom ◦ Various
+- **Private test cloud:** Operated `OneLab`, a self-service private IaaS cloud (Apache CloudStack, XenServer) serving 65+ engineering teams for continuous Citrix VDI/DaaS QA.
+- **OS image factory:** Built an automated VM image factory (`vizor`) generating 800+ Windows and Enterprise Linux OS combinations across XenServer, CloudStack, VMware, and Hyper-V.
+- **Automation & lab ops:** Led Perl test automation for Linux/macOS, managed lab datacenter procurement, and delivered European Citrix roadshow demo backends.
 
-##### IT Freelancer, SOHO/Small-to-Medium Clientele
+*Skills:* Apache CloudStack, XenServer, Linux, PowerShell, Python, Perl
 
-*Aug 2002 → Dec 2007*
+### IT Freelancer
 
-- Designing and implementing SMB office IT and network solutions, web hosting, process automation, desktop publishing, and web development and authoring.
+Greater London, United Kingdom ◦ SMB Infrastructure & Web
 
-*Skills:* Apache LAMP Web Hosting, Microsoft Office + SMB Solutions, Network Routing/Switching, Firewalls/VPNs, Perl, Shell Scripting
+#### Independent IT & Network Consultant
 
-### Education
+*Aug 2002 – Dec 2007*
 
-##### BSc (1:1, Hons.) Computer Networks
+- **SMB infrastructure:** Implemented office networking, firewalls, VPNs, LAMP hosting, and Perl/shell automation for Greater London SMBs.
 
-*Sep 2008 → May 2010* ◦ [Sheffield Hallam University](https://www.shu.ac.uk/), Sheffield, UK
+*Skills:* Linux / LAMP, Routing & Switching, Firewalls & VPNs, Perl, Shell Scripting
 
-### Skills
+## Selected Open Source
 
-#### Cloud and infrastructure
+- [terrapyne](https://github.com/shalomb/terrapyne) (Python, Pydantic, Terraform Cloud): Typed Python SDK and CLI for Terraform, OpenTofu, and Terraform Cloud (40 Gherkin BDD specs, ADRs, JSON output for CI/CD and AI agents).
+- [agent-skills](https://github.com/shalomb/agent-skills) (Python, Shell, Agent Skills Spec): 117 versioned AI coding-agent skills following the agentskills.io spec, with automated validation, BDD tests, and multi-agent installation.
+- [inji](https://github.com/shalomb/inji) (Python, PyPI): PyPI-published Jinja2 CLI renderer for layered 12-factor configs and DRY Docker/CI templates, maintained 6+ years.
+- [gum](https://github.com/shalomb/gum) (Go, SQLite WAL): Go CLI for instant Git repo discovery and frecent navigation via SQLite WAL caching and plocate (benchmarked 34x faster than filesystem walks).
 
-AWS (EKS, RDS PostgreSQL, Lambda, Neptune, KMS, S3, EC2, Bedrock), Kubernetes (EKS cluster operations and lifecycle upgrades), Docker, podman. Legacy: OpenStack, CloudStack.
+## Technical Skills
 
-#### Software engineering, SDKs and CI/CD
+### Cloud & Containers
 
-Go (custom Terraform providers, CLI tools, safe agent orchestrators), Python (`uv`, `mypy`, `ruff`, `pytest`, strongly-typed SDKs, HCL generators, Jinja templating), Bash, Terraform Cloud, Ansible, Harness IDP/CD, GitHub Actions, JFrog Artifactory, Sentinel, HashiCorp Vault, Dependabot and automated security checks. Open-source CLI tools and harnesses: `terrapyne`, `gum`, `csync`, `inji`, `ghostship`, `axon`, `agent-skills`.
+Amazon Web Services (AWS), Amazon EKS, Amazon RDS, Amazon Bedrock, EC2, Lambda, S3, KMS, Kubernetes, Docker, Podman, Microsoft Azure, OpenStack, Apache CloudStack, VMware
 
-#### Agentic engineering, architecture and standards
+### IaC, CI/CD & DevSecOps
 
-Agentic coding harnesses (narrow tool and context curation, mechanical guardrails-as-code, sandboxing, human-in-the-loop review, empirical falsification), BDD and executable specifications, Architecture Decision Records (ADRs), Diátaxis documentation-as-code, [Microservices](https://microservices.io/), [Cloud-Native](https://www.cncf.io/about/), [API Design](https://aws.amazon.com/what-is/restful-api/), [Service Mesh](https://istio.io) essentials, [12-Factor Apps](https://12factor.net/).
+Terraform, OpenTofu, Terraform Cloud, Ansible, GitHub Actions, Harness IDP/CD, GitLab CI, GitOps, HashiCorp Vault, Sentinel Policy as Code, JFrog Artifactory, OIDC, Checkov, TFLint, Prometheus, Grafana, CloudWatch
 
-#### Agile and delivery
+### Software & Languages
 
-[DevOps](https://about.gitlab.com/topics/devops/), [Kanban](https://djaa.com/revisiting-the-principles-and-general-practices-of-the-kanban-method/), [Scrum](https://www.scrum.org/resources/what-is-scrum), [SAFe](https://www.scaledagileframework.com/lean-agile-mindset/), [Design Thinking](https://www.interaction-design.org/literature/topics/design-thinking), [Agile Architecture](https://agilemodeling.com/essays/agilearchitecture.htm)
+Go, Python, Bash, Custom Terraform Providers, Pydantic SDKs, HCL Code Generation, Jinja2, pytest, mypy, ruff, REST APIs, Istio Service Mesh, Linux
 
-Also see my [Pluralsight](https://app.pluralsight.com/profile/shalom-bhooshi) profile.
+### Architecture, Compliance & AI
 
-### Training and Qualifications
+Solution Architecture, Platform Engineering, Internal Developer Platforms (IDP), Regulated Cloud Compliance (auditability, policy-as-code, GxP), FinOps, Generative AI / LLM Workflows, Model Context Protocol (MCP), ADRs, BDD / Gherkin, Technical Leadership, Hiring & Mentoring, SAFe, Scrum
 
-#### Cloud and infrastructure
+## Education
 
-- [Advanced Architecting on AWS](https://aws.amazon.com/training/classroom/advanced-architecting-aws/), Jun 2025
-- [Certified Kubernetes Administrator](https://training.linuxfoundation.org/cka-program-changes-2020/), Sep 2021
-- [Docker + Kubernetes Administration](https://www.componentsoft.io/educationalservices/openstack-docker-puppet-xen-and-kvm/kbs-105-docker-kubernetes-administration-accelerated-training/), May 2018
-- [OpenStack Deployment and Advanced Administration](https://www.componentsoft.io/educationalservices/openstack-docker-puppet-xen-and-kvm/ost-204-openstack-advanced-administration-extended/), Feb 2018
-- [OpenStack Administration Bootcamp](https://www.componentsoft.io/educationalservices/openstack-docker-puppet-xen-and-kvm/openstack-private-cloud-workshop-extended-ost-104/), Sep 2017
+### BSc (Hons) Computer Networks, First-Class Honours (1:1)
 
-#### AI and data
+*Sep 2008 – May 2010* ◦ [Sheffield Hallam University](https://www.shu.ac.uk/), Sheffield, United Kingdom
+
+## Languages
+
+English (Native or Bilingual) · Slovak (Elementary) · French (Elementary)
+
+## Certifications and Selected Training
+
+### Certifications
+
+- [Certified Kubernetes Administrator (CKA)](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/), Sep 2021
+- [DevOps Institute DevOps Leader (DOL)](https://www.devopsinstitute.com/courses/devops-leader/), Jan 2022
+- Scaled Agile, Inc., [SAFe Practitioner](https://support.scaledagile.com/s/article/Exam-Details-SP-SAFe-Practitioner), Feb 2022
+
+### Selected Training
 
 - Data Warehousing with Databricks, Jul 2025
+- [Advanced Architecting on AWS](https://aws.amazon.com/training/classroom/advanced-architecting-aws/), Jun 2025
 - Generative AI Bootcamp, Oct 2024
-
-#### Leadership and agile
-
 - Design Thinking Immersive Training, Sep 2022
-- Scaled Agile, Inc., [SAFe Practitioner](https://support.scaledagile.com/s/article/Exam-Details-SP-SAFe-Practitioner), Feb 2022
-- [DevOps Institute DevOps Leader (DOL)](https://www.devopsinstitute.com/courses/devops-leader/), Jan 2022
 - Managing Distributed Teams, Nov 2021
 
-#### Other
-
-- [Citrix NetScaler ADC Essentials, Networking and Administration](http://training.citrix.com/mod/ctxcatalog/course.php?id=497), Jun 2012
-- [Building Scalable Cisco Internetworks (CCNP BSCI)](https://www.cbtnuggets.com/it-training/cisco-642-901-ccnp-bsci), Feb 2004
-- [Cisco Certified Network Associate (CCNA)](http://www.cisco.com/web/learning/exams/list/ccna_composite.html#~Topics), Mar 2003
-
-### Professional Recommendations
+## Professional Recommendations
 
 > "Shalom always stood out as the guy in the room with the initiative (backed by his skills) and solutions to our challenges. His deep expertise in Cloud Engineering, DevOps, and coding allowed him to implement scalable and maintainable solutions that empowered his colleagues to work more efficiently."
 >
@@ -222,19 +229,14 @@ Also see my [Pluralsight](https://app.pluralsight.com/profile/shalom-bhooshi) pr
 
 [View all recommendations on LinkedIn](https://www.linkedin.com/in/shalombhooshi/details/recommendations/?detailScreenTabIndex=0)
 
-### Professional Profiles
+## Professional Profiles
 
-[shalomb.id](https://shalomb.id/),
-[Keybase](https://keybase.io/shalomb),
-[GitHub](https://github.com/shalomb),
-[GitLab](https://gitlab.com/users/shalomb),
-[StackOverflow Developer Story](https://stackoverflow.com/story/shalombhooshi),
-[LinkedIn](https://uk.linkedin.com/in/shalombhooshi)
+[shalomb.id](https://shalomb.id/) · [LinkedIn](https://www.linkedin.com/in/shalombhooshi) · [GitHub](https://github.com/shalomb) · [Developer Story](https://shalomb.id/story/) · [GitLab](https://gitlab.com/users/shalomb) · [Keybase](https://keybase.io/shalomb)
 
-### Hobbies and Interests
+## Interests
 
-I write small command-line tools that nobody asked for, experiment with governed AI agent harnesses ([github.com/shalomb](https://github.com/shalomb)), and have a go at [Advent of Code](https://adventofcode.com/). [🔐](https://shalomb.id/keybase.txt)
+Open-source CLI and automation tooling in Go and Python ([github.com/shalomb](https://github.com/shalomb)) and [Advent of Code](https://adventofcode.com/).
 
-Fatherhood ◦ [Road cycling, mountain biking](https://www.strava.com/athletes/66934418) ◦ Outdoors ◦ Reading ◦ Guitars, music
+Fatherhood, [road cycling and mountain biking](https://www.strava.com/athletes/66934418), outdoors, reading, guitars and music.
 
 <!-- Verified: 6E58 CBDB 4D4F FAF0 9114 7297 3849 5CCA 2D2E F563 -->

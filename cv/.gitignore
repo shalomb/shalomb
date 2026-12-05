@@ -2,3 +2,5 @@ node_modules/
 applications/
 linkedin-sync.html
 source/*.local.yaml
+SHA256SUMS
+SHA256SUMS.asc

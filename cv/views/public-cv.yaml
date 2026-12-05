@@ -1,55 +1,43 @@
-# Public CV view recipe -> renders cv/cv.md (and cv/index.html via fast HTML or Pandoc).
-# Inspired by docs-system ADR-PLATFORM-047 (declarative view manifest + lint contract).
+# Public CV view recipe -> renders cv/cv.md, cv/index.html, and cv/cv.pdf.
+# Target: Lead / Principal / Staff Platform Engineer & Solutions Architect (DACH / CEE / Remote EU).
 
 id: public-cv
 visibility: public
-bold_budget: 0 # Public CV stays calm: bold only in CSS for name & company headings.
+bold_leads: true
+bold_budget: 35 # Calm cap: short 2-3 word topic leads on bullets only, zero mid-sentence bold spam.
 
-tagline: Principal Architect & Platform Engineer
+tagline: Principal Platform Engineer & Solutions Architect
+
+seo_description: >-
+  Shalom Bhooshi - Principal Platform Engineer & Solutions Architect (20+ years).
+  Regulated enterprise cloud, AWS, Terraform, Kubernetes/EKS, Go, Python, DevSecOps, and
+  bounded AI workflows across Europe.
 
 masthead_facts:
-  - label: Scale
-    value: "160+ modules · 1,500+ workspaces · ~300 teams"
-  - label: Craft
-    value: "Go · Python · Terraform · AWS · EKS · Agentic harnesses"
-  - label: Track
-    value: "20+ yrs · BSc (1:1) · CKA · Regulated cloud & telco"
+  - label: Impact
+    value: "89% faster regulated delivery, 26h to 4.5h PR merges, 50% faster engineer ramp"
+  - label: Reach
+    value: "1,500+ workspaces, 160+ repos (86% squad-owned), ~300 teams, 75+ peer maintainers"
+  - label: Stack & Track
+    value: "20+ yrs, AWS, EKS, Terraform, Go, Python, Harness, Vault, Bedrock, BSc (1:1), CKA"
 
 abstract: >-
-  I build the engineering foundations other teams ship on. After 20 years in
-  infrastructure and platform engineering (test clouds at Citrix, OpenStack at
-  Deutsche Telekom, regulated AWS at Takeda), I hold one firm view: speed,
-  quality, and compliance come together or not at all. Fast, verifiable
-  feedback is what makes organisations antifragile. I like curated building
-  blocks, clear standards, and tools that are easy to learn, hard to misuse,
-  and well-defined enough for both engineers and coding agents to amplify
-  safely.
+  Most organisations treat speed, quality, and compliance as a trade-off. I have
+  spent two decades showing they arrive together when the foundations are clear,
+  well-tested, and hard to misuse. Whether aligning architecture with executives,
+  writing tooling alongside product squads, or mentoring engineers across Europe,
+  I focus on outcomes over output: building clear guardrails for collaborative
+  intelligence, where human intent and coding agents compound each other to ship
+  verified results, not just more code.
 
-pillars_heading: What I do
-pillars:
-  - label: Engineering foundations
-    text: >-
-      curated building blocks, reference patterns, executable tests, and continuous
-      compliance gates for human- and agent-authored code.
-  - label: Software and platform engineering
-    text: >-
-      Go providers, Python SDKs, code generators, and small CLI tools that cut
-      boilerplate and prevent drift.
-  - label: Supply chain and security
-    text: >-
-      component curation, dependency hygiene, policy as code, secrets in Vault,
-      and automated checks in CI.
-  - label: Culture and delivery
-    text: >-
-      mentoring distributed teams, lean human-first architecture decisions,
-      Git-backed knowledge, and communities of practice.
-
-# Empty / omitted `select` includes all companies, roles, and bullets in canonical order.
+# Experience-first ordering: eliminate repetitive preamble above current work;
+# Skills sit cleanly right after Experience for both ATS parsers and technical reviewers.
 include_sections:
-  - pillars
   - experience
-  - education
+  - open_source
   - skills
+  - education
+  - languages
   - qualifications
   - recommendations
   - profiles

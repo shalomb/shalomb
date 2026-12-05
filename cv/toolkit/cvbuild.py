@@ -14,6 +14,7 @@ declarative view manifests, document workspaces, story spines, and P13 zero-leak
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -301,10 +302,24 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
         wrap_yaml_folded(view["abstract"]),
         "---",
         "",
+        f"# {profile['name']}",
+        "",
+        f"*{view.get('tagline', 'Principal Platform Engineer & Solutions Architect')}*",
+        "",
+        f"{private.get('identity', {}).get('location') or profile['location']} ◦ {author_line}",
+        "",
     ]
 
+    if view.get("masthead_facts"):
+        for f in view["masthead_facts"]:
+            lines.append(f"- {f['label']}: {f['value']}")
+        lines.append("")
+
+    lines.append(view["abstract"])
+    lines.append("")
+
     if "pillars" in sections and view.get("pillars"):
-        lines.append(f"### {view.get('pillars_heading', 'What I do')}")
+        lines.append(f"## {view.get('pillars_heading', 'Core Capabilities')}")
         lines.append("")
         for p in view["pillars"]:
             if bold_leads:
@@ -314,7 +329,7 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
         lines.append("")
 
     if "experience" in sections:
-        lines.append("### Professional Experience")
+        lines.append("## Professional Experience")
         lines.append("")
         companies = select_experience(
             store["career"],
@@ -323,9 +338,9 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
         )
         for comp in companies:
             if comp.get("url"):
-                lines.append(f"#### [{comp['name']}]({comp['url']})")
+                lines.append(f"### [{comp['name']}]({comp['url']})")
             else:
-                lines.append(f"#### {comp['name']}")
+                lines.append(f"### {comp['name']}")
             lines.append("")
             lines.append(f"{comp['location']} ◦ {comp['industry']}")
             lines.append("")
@@ -333,9 +348,9 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
                 lines.append(comp["summary"])
                 lines.append("")
             for role in comp["roles"]:
-                lines.append(f"##### {role['title']}")
+                lines.append(f"#### {role['title']}")
                 lines.append("")
-                lines.append(f"*{role['start']} → {role['end']}*")
+                lines.append(f"*{role['start']} – {role['end']}*")
                 lines.append("")
                 for b in role["bullets"]:
                     lead = b.get("lead")
@@ -348,21 +363,18 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
                     lines.append(f"*Skills:* {', '.join(role['skills'])}")
                     lines.append("")
 
-    if "education" in sections:
-        lines.append("### Education")
+    if "open_source" in sections and creds.get("open_source"):
+        lines.append("## Selected Open Source")
         lines.append("")
-        for ed in creds["education"]:
-            lines.append(f"##### {ed['degree']}")
-            lines.append("")
-            inst = f"[{ed['institution']}]({ed['url']})" if ed.get("url") else ed["institution"]
-            lines.append(f"*{ed['start']} → {ed['end']}* ◦ {inst}, {ed['location']}")
-            lines.append("")
+        for repo in creds["open_source"]:
+            lines.append(f"- [{repo['name']}]({repo['url']}) ({repo['stack']}): {repo['summary']}")
+        lines.append("")
 
     if "skills" in sections:
-        lines.append("### Skills")
+        lines.append("## Technical Skills")
         lines.append("")
         for grp in creds["skills_groups"]:
-            lines.append(f"#### {grp['heading']}")
+            lines.append(f"### {grp['heading']}")
             lines.append("")
             lines.append(grp["body"])
             lines.append("")
@@ -370,11 +382,28 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
             lines.append(creds["skills_footer"])
             lines.append("")
 
+    if "education" in sections:
+        lines.append("## Education")
+        lines.append("")
+        for ed in creds["education"]:
+            lines.append(f"### {ed['degree']}")
+            lines.append("")
+            inst = f"[{ed['institution']}]({ed['url']})" if ed.get("url") else ed["institution"]
+            lines.append(f"*{ed['start']} – {ed['end']}* ◦ {inst}, {ed['location']}")
+            lines.append("")
+
+    if "languages" in sections and profile.get("languages"):
+        lines.append("## Languages")
+        lines.append("")
+        lang_str = " · ".join(f"{l['name']} ({l['proficiency']})" for l in profile["languages"])
+        lines.append(lang_str)
+        lines.append("")
+
     if "qualifications" in sections:
-        lines.append("### Training and Qualifications")
+        lines.append("## Certifications and Selected Training")
         lines.append("")
         for qgrp in creds["qualifications"]:
-            lines.append(f"#### {qgrp['group']}")
+            lines.append(f"### {qgrp['group']}")
             lines.append("")
             for item in qgrp["items"]:
                 prefix = f"{item['prefix']} " if item.get("prefix") else ""
@@ -383,7 +412,7 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
             lines.append("")
 
     if "recommendations" in sections:
-        lines.append("### Professional Recommendations")
+        lines.append("## Professional Recommendations")
         lines.append("")
         for rec in creds["recommendations"]:
             lines.append(f'> "{rec["quote"]}"')
@@ -396,14 +425,14 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
         lines.append("")
 
     if "profiles" in sections:
-        lines.append("### Professional Profiles")
+        lines.append("## Professional Profiles")
         lines.append("")
         prof_lines = [f"[{p['label']}]({p['url']})" for p in profile["profiles"]]
-        lines.append(",\n".join(prof_lines))
+        lines.append(" · ".join(prof_lines))
         lines.append("")
 
     if "hobbies" in sections:
-        lines.append("### Hobbies and Interests")
+        lines.append("## Interests")
         lines.append("")
         lines.append(creds["hobbies"]["prose"])
         lines.append("")
@@ -448,13 +477,19 @@ _DESK_SCRIPT = """<script data-cfasync="false">
   if (!toc) return;
   var labels = {
     'what-i-do': 'What I do',
+    'core-capabilities': 'Capabilities',
     'professional-experience': 'Experience',
-    'education': 'Education',
+    'selected-open-source': 'Open source',
+    'technical-skills': 'Skills',
     'skills': 'Skills',
+    'education': 'Education',
+    'languages': 'Languages',
+    'certifications-and-selected-training': 'Certifications',
     'training-and-qualifications': 'Training',
-    'professional-recommendations': 'Kind words',
-    'professional-profiles': 'Elsewhere',
-    'hobbies-and-interests': 'Off the clock'
+    'professional-recommendations': 'Recommendations',
+    'professional-profiles': 'Profiles',
+    'interests': 'Interests',
+    'hobbies-and-interests': 'Interests'
   };
   var links = [].slice.call(toc.querySelectorAll('a'));
   var secs = links.map(function (a) {
@@ -505,6 +540,7 @@ def render_cv_html(
     build_id: str,
     css_href: str = "style.css",
     pdf_href: str = "cv.pdf",
+    md_href: str = "cv.md",
     include_desk: bool = True,
 ) -> str:
     """Fast pure-Python Broadsheet Serif HTML5 emitter (~15ms, zero Pandoc)."""
@@ -517,8 +553,10 @@ def render_cv_html(
             [
                 "pillars",
                 "experience",
-                "education",
+                "open_source",
                 "skills",
+                "education",
+                "languages",
                 "qualifications",
                 "recommendations",
                 "profiles",
@@ -528,16 +566,13 @@ def render_cv_html(
         )
     )
     bold_leads = bool(view.get("bold_leads", False))
-    tagline = view.get("tagline", "Principal Architect & Platform Engineer")
+    tagline = view.get("tagline", "Principal Platform Engineer & Solutions Architect")
+    seo_desc = view.get(
+        "seo_description",
+        f"{profile['name']} — {tagline}. Regulated AWS, Terraform, Kubernetes, Go, Python, and DevSecOps.",
+    )
     masthead_facts = view.get("masthead_facts", [])
     loc = private.get("identity", {}).get("location") or profile["location"]
-    author_md = build_author_line(
-        profile,
-        private,
-        location_in_header=bool(view.get("location_in_header", False)),
-        include_phone=bool(view.get("include_phone", False)),
-    )
-    author_plain = strip_markdown(author_md)
 
     toc_entries: list[tuple[str, str]] = []
     body_sections: list[str] = []
@@ -546,18 +581,18 @@ def render_cv_html(
         sid = slugify(heading)
         toc_entries.append((sid, heading))
         body_sections.append(
-            f'<section id="{sid}">\n<h3>{html.escape(heading)}</h3>\n{inner_html}\n</section>'
+            f'<section id="{sid}">\n<h2>{html.escape(heading)}</h2>\n{inner_html}\n</section>'
         )
 
     if "pillars" in sections_on and view.get("pillars"):
         cards = []
         for p in view["pillars"]:
             cards.append(
-                f'<div class="pillar-card"><h4>{html.escape(p["label"])}</h4>'
+                f'<div class="pillar-card"><h3>{html.escape(p["label"])}</h3>'
                 f'<p>{inline_md_to_html(p["text"])}</p></div>'
             )
         add_section(
-            view.get("pillars_heading", "What I do"),
+            view.get("pillars_heading", "Core Capabilities"),
             '<div class="pillars-grid">\n' + "\n".join(cards) + "\n</div>",
         )
 
@@ -570,9 +605,9 @@ def render_cv_html(
         comp_blocks: list[str] = []
         for comp in companies:
             if comp.get("url"):
-                ch4 = f'<h4><a href="{html.escape(comp["url"], quote=True)}">{html.escape(comp["name"])}</a></h4>'
+                ch3 = f'<h3><a href="{html.escape(comp["url"], quote=True)}">{html.escape(comp["name"])}</a></h3>'
             else:
-                ch4 = f"<h4>{html.escape(comp['name'])}</h4>"
+                ch3 = f"<h3>{html.escape(comp['name'])}</h3>"
             summary = (
                 f'<p class="company-summary">{inline_md_to_html(comp["summary"])}</p>'
                 if comp.get("summary")
@@ -582,7 +617,7 @@ def render_cv_html(
                 '<div class="company">',
                 '<div class="rail-row">',
                 f'<div class="rail-left">{html.escape(comp["location"])}<br>{html.escape(comp["industry"])}</div>',
-                f"<div>{ch4}{summary}</div>",
+                f"<div>{ch3}{summary}</div>",
                 "</div>",
             ]
             for role in comp["roles"]:
@@ -596,33 +631,29 @@ def render_cv_html(
                         blis.append(f"<li>{bhtml}</li>")
                 sk_html = ""
                 if role.get("skills"):
-                    sk = " · ".join(inline_md_to_html(s) for s in role["skills"])
+                    sk = ", ".join(inline_md_to_html(s) for s in role["skills"])
                     sk_html = f'<p class="skills-line"><strong>Skills:</strong> {sk}</p>'
                 cparts.append(
                     '<div class="role rail-row">'
                     f'<div class="rail-left">{html.escape(role["start"])} –<br>{html.escape(role["end"])}</div>'
-                    f'<div><h5>{html.escape(role["title"])}</h5><ul>{"".join(blis)}</ul>{sk_html}</div>'
+                    f'<div><h4>{html.escape(role["title"])}</h4><ul>{"".join(blis)}</ul>{sk_html}</div>'
                     "</div>"
                 )
             cparts.append("</div>")
             comp_blocks.append("\n".join(cparts))
         add_section("Professional Experience", "\n".join(comp_blocks))
 
-    if "education" in sections_on:
-        ed_blocks = []
-        for ed in creds["education"]:
-            inst = (
-                f'<a href="{html.escape(ed["url"], quote=True)}">{html.escape(ed["institution"])}</a>'
-                if ed.get("url")
-                else html.escape(ed["institution"])
-            )
-            ed_blocks.append(
-                '<div class="rail-row">'
-                f'<div class="rail-left">{html.escape(ed["start"])} – {html.escape(ed["end"])}</div>'
-                f'<div><strong>{html.escape(ed["degree"])}</strong><br>{inst}, {html.escape(ed["location"])}</div>'
+    if "open_source" in sections_on and creds.get("open_source"):
+        oss_blocks = []
+        for repo in creds["open_source"]:
+            oss_blocks.append(
+                '<div class="rail-row oss-row">'
+                f'<div class="rail-left"><a href="{html.escape(repo["url"], quote=True)}"><strong>{html.escape(repo["name"])}</strong></a><br>'
+                f'<span class="oss-stack">{html.escape(repo["stack"])}</span></div>'
+                f'<div><p>{inline_md_to_html(repo["summary"])}</p></div>'
                 "</div>"
             )
-        add_section("Education", "\n".join(ed_blocks))
+        add_section("Selected Open Source", "\n".join(oss_blocks))
 
     if "skills" in sections_on:
         sg_blocks = []
@@ -640,7 +671,30 @@ def render_cv_html(
                 f'<div class="skills-line">{inline_md_to_html(creds["skills_footer"])}</div>'
                 "</div>"
             )
-        add_section("Skills", "\n".join(sg_blocks))
+        add_section("Technical Skills", "\n".join(sg_blocks))
+
+    if "education" in sections_on:
+        ed_blocks = []
+        for ed in creds["education"]:
+            inst = (
+                f'<a href="{html.escape(ed["url"], quote=True)}">{html.escape(ed["institution"])}</a>'
+                if ed.get("url")
+                else html.escape(ed["institution"])
+            )
+            ed_blocks.append(
+                '<div class="rail-row">'
+                f'<div class="rail-left">{html.escape(ed["start"])} – {html.escape(ed["end"])}</div>'
+                f'<div><strong>{html.escape(ed["degree"])}</strong><br>{inst}, {html.escape(ed["location"])}</div>'
+                "</div>"
+            )
+        add_section("Education", "\n".join(ed_blocks))
+
+    if "languages" in sections_on and profile.get("languages"):
+        lang_html = " · ".join(
+            f'<strong>{html.escape(l["name"])}</strong> ({html.escape(l["proficiency"])})'
+            for l in profile["languages"]
+        )
+        add_section("Languages", f"<p>{lang_html}</p>")
 
     if "qualifications" in sections_on:
         q_blocks = []
@@ -662,7 +716,7 @@ def render_cv_html(
                 f'<div><ul>{"".join(qitems)}</ul></div>'
                 "</div>"
             )
-        add_section("Training and Qualifications", "\n".join(q_blocks))
+        add_section("Certifications and Selected Training", "\n".join(q_blocks))
 
     if "recommendations" in sections_on:
         rec_blocks = []
@@ -692,7 +746,7 @@ def render_cv_html(
         )
         if "pgp_stamp" in sections_on and profile.get("pgp_fingerprint"):
             h_html += f"\n<!-- Verified: {profile['pgp_fingerprint']} -->"
-        add_section("Hobbies and Interests", h_html)
+        add_section("Interests", h_html)
 
     # Masthead right-hand aside (Location, Links, optional Phone, Principal Archi-Engineer facts)
     aside_links = "".join(
@@ -737,7 +791,8 @@ def render_cv_html(
             f'<a class="desk-btn" href="{html.escape(profile["website"], quote=True)}">&larr; shalomb.id</a>'
             "</div>\n"
             '  <div class="desk-group">\n'
-            f'    <a class="desk-btn primary" href="{html.escape(pdf_href, quote=True)}">Download PDF</a>\n'
+            f'    <a class="desk-btn primary" href="{html.escape(pdf_href, quote=True)}" download="shalom-bhooshi-cv.pdf">Download PDF</a>\n'
+            f'    <a class="desk-btn" href="{html.escape(md_href, quote=True)}" download="shalom-bhooshi-cv.md">Download Markdown</a>\n'
             '    <button class="desk-btn" type="button" onclick="window.print()">Print</button>\n'
             '    <a class="desk-btn" href="https://github.com/shalomb/shalomb/tree/main/cv" target="_blank" rel="noopener">GitHub</a>\n'
             '    <button class="desk-btn" id="theme-toggle" type="button">Theme: Auto</button>\n'
@@ -749,7 +804,29 @@ def render_cv_html(
             for sid, title in toc_entries
         )
         toc_html = f'<nav id="TOC" role="doc-toc" aria-label="Sections">\n<ul>\n{toc_lis}\n</ul>\n</nav>\n'
-        stamp_html = f'<p class="stamp">Built from <a href="https://github.com/shalomb/shalomb/tree/main/cv">source</a> · {html.escape(build_id)} · Apache-2.0 · Press <kbd>?</kbd> for keys</p>\n'
+        pgp_short = " ".join(profile.get("pgp_fingerprint", "").split()[-2:])
+        id_url = profile.get("identity_url") or profile.get("keybase_proof_url", "")
+        sec_url = profile.get("security_txt_url", "")
+        pgp_link = (
+            f' · <a href="{html.escape(id_url, quote=True)}" title="PGP {html.escape(profile["pgp_fingerprint"], quote=True)}">PGP: {html.escape(pgp_short)}</a>'
+            if pgp_short and id_url
+            else ""
+        )
+        sec_link = (
+            f' · <a href="{html.escape(sec_url, quote=True)}">security.txt</a>'
+            if sec_url
+            else ""
+        )
+        sums_link = ' · <a href="SHA256SUMS">SHA256SUMS</a>'
+        commit_url = (
+            f"https://github.com/shalomb/shalomb/commit/{urllib.parse.quote(build_id)}"
+            if build_id and build_id != "dev"
+            else "https://github.com/shalomb/shalomb/tree/main/cv"
+        )
+        stamp_html = (
+            f'<p class="stamp">Built from <a href="{commit_url}">source ({html.escape(build_id)})</a>'
+            f'{pgp_link}{sec_link}{sums_link} · Apache-2.0 · Press <kbd>?</kbd> for keys</p>\n'
+        )
         keys_html = (
             '<div id="keys" role="dialog" aria-label="Keyboard shortcuts" hidden>\n'
             "<p><kbd>j</kbd> next section</p>\n"
@@ -760,27 +837,92 @@ def render_cv_html(
         )
         script_html = _DESK_SCRIPT + "\n"
 
+    pgp_compact = profile.get("pgp_fingerprint", "").replace(" ", "")
+    # Structured schema.org/Person data for LinkedIn, ATS, and job-site scrapers
+    person_ld = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": profile["name"],
+        "jobTitle": tagline,
+        "description": seo_desc,
+        "url": profile["cv_url"],
+        "email": f"mailto:{profile['email']}",
+        "identifier": f"openpgp4fpr:{pgp_compact}" if pgp_compact else None,
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Bratislava",
+            "addressCountry": "SK",
+        },
+        "worksFor": {
+            "@type": "Organization",
+            "name": "Takeda Innovations Slovakia",
+        },
+        "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Sheffield Hallam University",
+        },
+        "knowsLanguage": [l["name"] for l in profile.get("languages", [])],
+        "knowsAbout": [
+            "Platform Engineering",
+            "Solution Architecture",
+            "Amazon Web Services",
+            "Terraform",
+            "Kubernetes",
+            "Go",
+            "Python",
+            "DevSecOps",
+            "Infrastructure as Code",
+            "Regulated Cloud Compliance",
+            "Generative AI Workflows",
+        ],
+        "sameAs": [p["url"] for p in profile.get("profiles", []) if p["url"] != profile["website"]],
+    }
+    if person_ld["identifier"] is None:
+        del person_ld["identifier"]
+    json_ld = json.dumps(person_ld, ensure_ascii=False, indent=2)
+
+    pgp_key_link = (
+        f'  <link rel="pgpkey" href="{html.escape(profile["pgp_key_url"], quote=True)}">\n'
+        if profile.get("pgp_key_url")
+        else ""
+    )
+    provenance_comment = (
+        f"<!-- Provenance: source=https://github.com/shalomb/shalomb/commit/{html.escape(build_id)} | "
+        f"openpgp4fpr:{html.escape(pgp_compact)} | "
+        f"identity={html.escape(profile.get('identity_url', 'https://shalomb.id/.well-known/id.json'))} -->\n"
+    )
+
     css_link = f"{css_href}?v={urllib.parse.quote(build_id)}" if build_id else css_href
     return (
         "<!DOCTYPE html>\n"
+        f"{provenance_comment}"
         '<html lang="en-GB">\n'
         "<head>\n"
         '  <meta charset="utf-8">\n'
         '  <meta name="generator" content="cvbuild">\n'
         '  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
         '  <meta name="robots" content="noindex, nofollow">\n'
-        '  <meta name="description" content="Cloud, Platform Engineering, DevOps, Agile">\n'
-        '  <meta name="keywords" content="Curriculum Vitae, CV, Platform Engineering, DevOps, Cloud, Terraform, AWS">\n'
-        f'  <meta name="author" content="{html.escape(author_plain, quote=True)}">\n'
-        '  <meta property="og:type" content="article">\n'
+        f'  <meta name="description" content="{html.escape(seo_desc, quote=True)}">\n'
+        '  <meta name="keywords" content="Principal Platform Engineer, Staff Engineer, Solutions Architect, AWS, Terraform, OpenTofu, Kubernetes, EKS, Go, Python, DevSecOps, Infrastructure as Code, Regulated Cloud Compliance, Remote EU, DACH, CEE">\n'
+        f'  <meta name="author" content="{html.escape(profile["name"], quote=True)}">\n'
+        f'  <link rel="canonical" href="{html.escape(profile["cv_url"], quote=True)}">\n'
+        '  <link rel="author" href="https://shalomb.id/.well-known/humans.txt">\n'
+        f"{pgp_key_link}"
+        '  <meta property="og:type" content="profile">\n'
         f'  <meta property="og:title" content="{html.escape(profile["pagetitle"], quote=True)}">\n'
-        '  <meta property="og:description" content="Cloud, Platform Engineering, DevOps, Agile">\n'
-        '  <meta property="og:url" content="https://shalomb.id/cv">\n'
+        f'  <meta property="og:description" content="{html.escape(seo_desc, quote=True)}">\n'
+        f'  <meta property="og:url" content="{html.escape(profile["cv_url"], quote=True)}">\n'
         '  <meta property="og:site_name" content="shalomb.id">\n'
         '  <meta property="og:locale" content="en_GB">\n'
         '  <meta property="og:image" content="https://avatars.githubusercontent.com/u/733435?v=4">\n'
+        f'  <meta property="og:image:alt" content="{html.escape(profile["name"], quote=True)}">\n'
+        '  <meta name="twitter:card" content="summary">\n'
+        f'  <meta name="twitter:title" content="{html.escape(profile["pagetitle"], quote=True)}">\n'
+        f'  <meta name="twitter:description" content="{html.escape(seo_desc, quote=True)}">\n'
+        '  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/733435?v=4">\n'
         f'  <title>{html.escape(profile["pagetitle"])}</title>\n'
         f'  <link rel="stylesheet" href="{html.escape(css_link, quote=True)}">\n'
+        f'  <script type="application/ld+json">\n{json_ld}\n  </script>\n'
         "</head>\n"
         "<body>\n"
         f"{desk_bar_html}"
@@ -1364,7 +1506,7 @@ def run_checks() -> int:
         if li_md_path.read_text(encoding="utf-8") != expected_li:
             errors.append("[drift] linkedin-raw.md is out of sync with source/ + views/linkedin.yaml (run `make views`)")
 
-    # 4. HTML structure & cache-busting gate
+    # 4. HTML structure, metadata & cache-busting gate
     idx_path = CV_DIR / "index.html"
     if idx_path.exists():
         idx_html = idx_path.read_text(encoding="utf-8")
@@ -1372,18 +1514,71 @@ def run_checks() -> int:
             errors.append("[html] index.html contains nested <p class=\"abstract\"><p>")
         if not re.search(r'href="style\.css\?v=[^"]+"', idx_html):
             errors.append("[html] index.html stylesheet link is missing ?v=<build-id> cache buster")
+        if 'href="cv.md"' not in idx_html:
+            errors.append("[html] index.html missing Download Markdown (cv.md) link")
+        if '"@type": "Person"' not in idx_html:
+            errors.append("[html] index.html missing schema.org/Person JSON-LD")
         for req_id in [
-            "what-i-do",
             "professional-experience",
+            "selected-open-source",
+            "technical-skills",
             "education",
-            "skills",
-            "training-and-qualifications",
+            "languages",
+            "certifications-and-selected-training",
             "professional-recommendations",
             "professional-profiles",
-            "hobbies-and-interests",
+            "interests",
         ]:
             if f'id="{req_id}"' not in idx_html:
                 errors.append(f"[html] index.html missing expected section anchor #{req_id}")
+
+    # 5. ATS PDF linear extraction & parser hygiene gate (requires pdftotext when cv.pdf exists)
+    pdf_path = CV_DIR / "cv.pdf"
+    if pdf_path.exists():
+        try:
+            pdf_txt = subprocess.check_output(
+                ["pdftotext", str(pdf_path), "-"],
+                stderr=subprocess.DEVNULL,
+                text=True,
+            )
+            for bad_split in ("E D U C", "W H AT", "S CA L E", "T R AC K", "C O R E  C"):
+                if bad_split in pdf_txt:
+                    errors.append(f"[ats-pdf] split tracked heading detected in cv.pdf: {bad_split!r}")
+            if "—" in pdf_txt:
+                errors.append(f"[ats-pdf] em-dash separator detected in cv.pdf ({pdf_txt.count('—')} found)")
+            curly_count = sum(pdf_txt.count(c) for c in "“”‘’")
+            if curly_count:
+                errors.append(f"[ats-pdf] smart/curly quotes detected in cv.pdf ({curly_count} found)")
+            expected_order = [
+                "PROFESSIONAL EXPERIENCE",
+                "SELECTED OPEN SOURCE",
+                "TECHNICAL SKILLS",
+                "EDUCATION",
+                "Sheffield Hallam University",
+                "LANGUAGES",
+            ]
+            positions = [pdf_txt.find(tok) for tok in expected_order]
+            for tok, pos in zip(expected_order, positions):
+                if pos < 0:
+                    errors.append(f"[ats-pdf] missing expected text in cv.pdf extraction: {tok!r}")
+            if all(p >= 0 for p in positions) and positions != sorted(positions):
+                errors.append(f"[ats-pdf] out-of-order section extraction in cv.pdf: {list(zip(expected_order, positions))}")
+        except FileNotFoundError:
+            pass
+
+    # 6. Bullet conciseness & action-verb variety gate
+    verb_counts: dict[str, int] = {}
+    for comp in store["career"].get("companies", []):
+        for role in comp.get("roles", []):
+            for b in role.get("bullets", []):
+                words = b["cv"].split()
+                if len(words) > 35:
+                    errors.append(f"[cv-style] bullet {b['id']} is {len(words)} words (>35)")
+                opener = words[0].rstrip(",:")
+                verb_counts[opener] = verb_counts.get(opener, 0) + 1
+    for verb, count in verb_counts.items():
+        if count > 2:
+            errors.append(f"[cv-style] opening verb {verb!r} repeats {count} times (max 2)")
 
     if errors:
         print("CHECK FAILED:", file=sys.stderr)
@@ -1436,6 +1631,20 @@ def cmd_html(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_checksums(_args: argparse.Namespace) -> int:
+    targets = ["cv.pdf", "cv.md", "index.html"]
+    lines: list[str] = []
+    for name in targets:
+        p = CV_DIR / name
+        if p.exists():
+            digest = hashlib.sha256(p.read_bytes()).hexdigest()
+            lines.append(f"{digest}  {name}")
+    out_path = CV_DIR / "SHA256SUMS"
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Wrote {out_path.relative_to(CV_DIR)} ({len(lines)} artefacts)")
+    return 0
+
+
 def cmd_app(args: argparse.Namespace) -> int:
     req = args.req
     app_dir = APPS_DIR / req
@@ -1484,6 +1693,8 @@ def main() -> int:
     p_app = sub.add_parser("app", help="Build a bespoke application pack from applications/<req>/pack.yaml")
     p_app.add_argument("req", help="Requisition / application folder name under cv/applications/")
 
+    sub.add_parser("checksums", help="Emit cv/SHA256SUMS for built public artefacts (cv.pdf, cv.md, index.html)")
+
     sub.add_parser("check", help="Run zero-leak, LinkedIn budget, CV style, and HTML structure gates")
 
     args = parser.parse_args()
@@ -1491,6 +1702,8 @@ def main() -> int:
         return cmd_views(args)
     if args.cmd == "html":
         return cmd_html(args)
+    if args.cmd == "checksums":
+        return cmd_checksums(args)
     if args.cmd == "app":
         return cmd_app(args)
     if args.cmd == "check":
