@@ -825,7 +825,7 @@ def render_cv_html(
         )
         stamp_html = (
             f'<p class="stamp">Built from <a href="{commit_url}">source ({html.escape(build_id)})</a>'
-            f'{pgp_link}{sec_link}{sums_link} · Apache-2.0 · Press <kbd>?</kbd> for keys</p>\n'
+            f'{pgp_link}{sec_link}{sums_link} · Apache-2.0</p>\n'
         )
         keys_html = (
             '<div id="keys" role="dialog" aria-label="Keyboard shortcuts" hidden>\n'
