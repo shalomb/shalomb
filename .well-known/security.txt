@@ -1,9 +1,25 @@
-Contact: mailto:shalom.bhooshi@gmail.com
-Expires: 2038-01-19T02:14:00.000Z
-Encryption: https://keybase.io/shalomb/pgp_keys.asc?fingerprint=6E58CBDB4D4FFAF09114729738495CCA2D2EF563
-Encryption: https://keys.openpgp.org/vks/v1/by-fingerprint/6E58CBDB4D4FFAF09114729738495CCA2D2EF563
-Encryption: http://keyserver.ubuntu.com:11371/pks/lookup?search=6E58CBDB4D4FFAF09114729738495CCA2D2EF563&fingerprint=on&op=index
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Contact: mailto:s.bhooshi@gmail.com
+Expires: 2027-09-09T00:00:00.000Z
+Encryption: https://shalomb.id/.well-known/pgp-key.asc
+Encryption: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x6E58CBDB4D4FFAF09114729738495CCA2D2EF563
 Preferred-Languages: en
 Canonical: https://shalomb.id/.well-known/security.txt
-Policy: https://shalomb.id/.well-known/security-policy.html
-Hiring: https://shalomb.id/cv
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEbljL201P+vCRFHKXOElcyi0u9WMFAmsUY64ACgkQOElcyi0u
+9WP1exAAhsKQSg3o+0MucGh5B9kXSqElxrA/02jq4QzohYaCJh0viFfBhhxG3I5z
+RYmZnHvzlrUjD2d7JYFalTCDiEbPH72YaE6+tBBNbEuAO/GxUT10bEFSXS941OWR
+fKTpIzlNZR5a91SBzNXBR1oPpofWPCte4WNIrl1LBMm7tUhr5p6DJgeQTHM67jZR
+iNp/DNq8NqkRCoHFBJADVbhm3fC2ca13kAq/cd9ZaKhTjxNrBmfWV9pB/pwkIAnj
+Nhsrk1fN6T9W7VEkV4p0NbfUs0c07amUJAgbPiiHlM0C9ummcgtY9C58FO151cQN
+0QFshj8vYgAWteAifrhzuhJsPyp0CjriBydFAXyhnvzGKnpwQdAxLNcBQvCksE+M
+9StTqxiJt6KP5ZUiuKJB6sb70kFXgvkqmvpSLDCSevaXT0kiYp1+pLZthj03GDnm
+oiWm+6BHFodqqDnB6e7MBvI000KtNID403ZHwwHASKuKW+ELITgTNS9g0T8AxqB0
+DXmM964R42yIKz2cCK6CcjZJToyoeI6xsdhIgyJSrgOotzOvKWe3neAjJW8xwioR
+wDGSm7kkaT9oMkOhJb+7vLzaC6vq+G0SqY0dLem9CRFyIu6n/B64TIBHYdbFwDZ/
+LyRkDq9N8Aq3KYK3uqyjAfo/8HqkcZyylFIk0lNKfFT+6e1CGD4=
+=9lec
+-----END PGP SIGNATURE-----

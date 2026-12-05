@@ -1580,6 +1580,40 @@ def run_checks() -> int:
         if count > 2:
             errors.append(f"[cv-style] opening verb {verb!r} repeats {count} times (max 2)")
 
+    # 7. .well-known provenance & RFC 9116 integrity gate
+    wk_dir = CV_DIR.parent / ".well-known"
+    if wk_dir.exists():
+        id_json_path = wk_dir / "id.json"
+        if not id_json_path.exists():
+            errors.append("[well-known] missing .well-known/id.json")
+        else:
+            try:
+                id_data = json.loads(id_json_path.read_text(encoding="utf-8"))
+                if id_data.get("openpgp", {}).get("fingerprint") != profile.get("pgp_fingerprint", "").replace(" ", ""):
+                    errors.append("[well-known] id.json openpgp.fingerprint mismatches profile.yaml")
+            except json.JSONDecodeError as exc:
+                errors.append(f"[well-known] invalid JSON in .well-known/id.json: {exc}")
+
+        pgp_key_path = wk_dir / "pgp-key.asc"
+        if not pgp_key_path.exists():
+            errors.append("[well-known] missing self-hosted .well-known/pgp-key.asc")
+
+        sec_txt_path = wk_dir / "security.txt"
+        if not sec_txt_path.exists():
+            errors.append("[well-known] missing .well-known/security.txt")
+        else:
+            sec_txt = sec_txt_path.read_text(encoding="utf-8")
+            if "-----BEGIN PGP SIGNED MESSAGE-----" not in sec_txt:
+                errors.append("[well-known] security.txt must be OpenPGP clearsigned per RFC 9116")
+            if "http://" in sec_txt:
+                errors.append("[well-known] security.txt must not contain cleartext http:// URLs")
+            for req_field in ("Contact:", "Expires:", "Encryption:", "Canonical:"):
+                if req_field not in sec_txt:
+                    errors.append(f"[well-known] security.txt missing required field {req_field}")
+
+        if (wk_dir / "security.txt.asc").exists():
+            errors.append("[well-known] remove redundant security.txt.asc (security.txt itself is clearsigned)")
+
     if errors:
         print("CHECK FAILED:", file=sys.stderr)
         for e in errors:
@@ -1632,7 +1666,8 @@ def cmd_html(args: argparse.Namespace) -> int:
 
 
 def cmd_checksums(_args: argparse.Namespace) -> int:
-    targets = ["cv.pdf", "cv.md", "index.html"]
+    # Hash binary/raw downloadable artefacts only (HTML is edge-rewritten by Cloudflare Pages).
+    targets = ["cv.pdf", "cv.md"]
     lines: list[str] = []
     for name in targets:
         p = CV_DIR / name
@@ -1693,7 +1728,7 @@ def main() -> int:
     p_app = sub.add_parser("app", help="Build a bespoke application pack from applications/<req>/pack.yaml")
     p_app.add_argument("req", help="Requisition / application folder name under cv/applications/")
 
-    sub.add_parser("checksums", help="Emit cv/SHA256SUMS for built public artefacts (cv.pdf, cv.md, index.html)")
+    sub.add_parser("checksums", help="Emit cv/SHA256SUMS for built downloadable artefacts (cv.pdf, cv.md)")
 
     sub.add_parser("check", help="Run zero-leak, LinkedIn budget, CV style, and HTML structure gates")
 

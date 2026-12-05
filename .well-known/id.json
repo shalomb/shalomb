@@ -5,9 +5,10 @@
   "openpgp": {
     "fingerprint": "6E58CBDB4D4FFAF09114729738495CCA2D2EF563",
     "uri": "openpgp4fpr:6E58CBDB4D4FFAF09114729738495CCA2D2EF563",
+    "expires": "2027-09-09",
     "keys": [
-      "https://keys.openpgp.org/vks/v1/by-fingerprint/6E58CBDB4D4FFAF09114729738495CCA2D2EF563",
-      "https://keybase.io/shalomb/pgp_keys.asc?fingerprint=6E58CBDB4D4FFAF09114729738495CCA2D2EF563"
+      "https://shalomb.id/.well-known/pgp-key.asc",
+      "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x6E58CBDB4D4FFAF09114729738495CCA2D2EF563"
     ]
   },
   "keybase": "https://keybase.io/shalomb/",
@@ -18,5 +19,6 @@
     "story": "https://shalomb.id/story/"
   },
   "security": "https://shalomb.id/.well-known/security.txt",
+  "statements": "https://shalomb.id/.well-known/statements.txt",
   "cv_checksums": "https://shalomb.id/cv/SHA256SUMS"
 }

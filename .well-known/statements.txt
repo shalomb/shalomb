@@ -1,5 +1,24 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
 Publishing domain: shalomb.id
 Author: Shalom Bhooshi
 Authorized signing representative: Shalom Bhooshi (Owner)
-Time: Thu, 06 Sep 2024 19:18:03 CET
+Time: Sat, 05 Dec 2026 20:19:00 CET
 Statement content: This statement is only published under https://shalomb.id/.well-known/statements.txt
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEbljL201P+vCRFHKXOElcyi0u9WMFAmsUY64ACgkQOElcyi0u
+9WPI6A//S1JlOoxuknIEO1AlHPNhajkeKDlUecv3pyLG8+iU05OfZt5UpjDV0LnV
+8P8pL6Eg0Kf40kQXoLzd0aMcdE0LRmZ5IYHo8bKYgGSJ+8wMctIRu1JK92Fn8Cqk
+GcJg5nh2lz8ZooByDlwBYcsbh5M45BgG7FQqGVHQbxDXA5VnZk70qMPzSOymSP+s
+4NAndR6uOFAw/za3Hq/1RMmXzwp9gYZ3qTssKl7HrCsKeJAPZ+GDah5tAlpdTKlt
+sTKmEH4jaQ6zyMBkf5gYm2U+i8h+Oi8zaIrV0vtPmsxx0cWL9AHg1H1nmiiAE8Vq
+Ft1UKDzzK7ljltJyDJsyKrekVQlr4MHotP+NmA+Ym+GZTSjtWH7sj+3G/1d1GDVF
+jEjJu31YgHBMpElvzaylrn3DfGLc4Fq9VOUlNCqVnh4ACYrT7XmgpiApkU3DBicz
+v/liy+ZGBJTmbqtZ4cOxjVpSuhE7orhX9J8FP31r/mB3mkpEDjKrO7wiUhcHc4fQ
+3rNL1gGc/+qGKS6dybJCJq/+rsptx1537plq2BERRnx6g7W+mdvAPa+o4HhjRxuP
+zKQ1x1McpI7ph5QXEiC4WRby+k78NcfNXeqhFtTCBGznv4mSpQiK0a02ddIRjC6u
+bsC2cPKd3n1MOW6DBe/nwlBDLn2kR7FaQUW38SG6NqOQmxKAAO0=
+=vj4Z
+-----END PGP SIGNATURE-----
