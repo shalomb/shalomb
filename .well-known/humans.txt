@@ -1,14 +1,12 @@
 /* TEAM */
-Your title: Shalom Bhooshi
+Author: Shalom Bhooshi
+Role: Principal Platform Engineer & Solutions Architect
 Site: https://shalomb.id/
-Twitter: @shalombhooshi
+GitHub: https://github.com/shalomb
 Location: Bratislava, Slovakia
 
-/* THANKS */
-Name: All
-
 /* SITE */
-Last update: 2024-09-06
-Standards: HTML5, CSS3
-Components: markdown, make, inji, cloudflare pages, github actions
-Software: neovim, markdown
+Last update: 2026-12-05
+Standards: HTML5, CSS3, RFC 9116 (security.txt), OpenPGP, schema.org
+Components: YAML, Python, uv, Typst, inji, Cloudflare Pages, GitHub Actions
+Software: neovim, git (GPG-signed commits)

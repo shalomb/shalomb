@@ -1,8 +1,6 @@
+# Allow security verifiers, key fetchers, and link previewers (LinkedIn/Slack/job sites)
+# to read /.well-known/ and Open Graph / schema.org metadata on /cv/.
+# Search-engine indexing of /cv/ is controlled via <meta name="robots" content="noindex, nofollow">.
 User-agent: *
-Disallow: /cv
-
-User-agent: *
-Disallow: /cv/
-
-User-agent: *
-Disallow: *.txt
+Allow: /.well-known/
+Disallow: /cv/cv.txt
