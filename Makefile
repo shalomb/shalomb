@@ -2,42 +2,52 @@
 #
 # in_file  ?= cv.md
 
-# pip puts console scripts (inji) in different places depending on how Python
-# was installed (system, --user, asdf, venv). Ask Python where, instead of guessing.
-py_script_dirs := $(shell python3 -c 'import sysconfig; print(sysconfig.get_path("scripts")); print(sysconfig.get_path("scripts", "posix_user"))' 2>/dev/null | paste -sd: -)
+# ~/.local/bin is where the pinned pandoc from scripts/install-pandoc.sh lands.
+export PATH := $(PATH):/opt/buildhome/.local/bin:$(HOME)/.local/bin
 
-export PATH := $(PATH):/opt/buildhome/.local/bin:$(HOME)/.local/bin:$(or $(py_script_dirs),/nonexistent)
+# uv runs inji from the locked project environment (pyproject.toml, uv.lock).
+# Use uv when it is installed. Otherwise pip, which every Python image has,
+# fetches it, and `python3 -m uv` runs it without needing its script on PATH.
+UV := $(shell command -v uv 2>/dev/null || echo python3 -m uv)
+INJI := $(UV) run --locked inji
+PY := $(UV) run --locked python3
+
+# Cloudflare Pages publishes this directory, so the environment must live outside it.
+export UV_PROJECT_ENVIRONMENT ?= $(or $(TMPDIR),/tmp)/shalomb-venv
 
 .DEFAULT_GOAL := html
 
 .PHONY: deps
 deps:
-	pip3 install MarkupSafe==2.0.1
-	pip3 install inji
-	pip3 list
-	which inji
-	pip3 install --force-reinstall MarkupSafe==2.0.1
-	pip3 install --force-reinstall -U 'importlib-metadata<5.0.0'
-	inji --version
+	@command -v uv >/dev/null 2>&1 || python3 -m pip install --quiet uv
+	$(UV) --version
+	$(INJI) --version
 
 .PHONY: html html-tidy
 html:
-	inji _layouts/base.html.j2 > index.html
-	inji _layouts/now.html.j2 > now/index.html
+	$(INJI) _layouts/base.html.j2 > index.html
+	$(INJI) _layouts/now.html.j2 > now/index.html
 	rm -vfr cv/shalom_bhooshi-cv.pdf .git/
 	find ./ -ls
 
-# The Cloudflare Pages build image has no pandoc, and cv/ needs it. Install a
-# pinned, checksum-verified release only when pandoc is missing. Locally, an
-# installed pandoc is used as is.
+# Install pinned Typst static binary (~1s) only when missing (Cloudflare Pages / CI).
+.PHONY: typst
+typst:
+	@command -v typst >/dev/null 2>&1 || sh scripts/install-typst.sh
+	@typst --version
+
+# Legacy pandoc bootstrap (kept for local docx/odt/rtf exports via `cd cv && make all`).
 .PHONY: pandoc
 pandoc:
 	@command -v pandoc >/dev/null 2>&1 || sh scripts/install-pandoc.sh
 	@pandoc --version | head -1
 
 .PHONY: cv
-cv: pandoc
-	cd cv/ && make html && ls -l *.html
+cv: typst
+	$(PY) cv/toolkit/cvbuild.py html
+	typst compile --root cv cv/templates/cv.typ cv/cv.pdf --input view=views/public-cv.yaml
+	$(PY) cv/toolkit/cvbuild.py check
+	ls -l cv/cv.html cv/index.html cv/cv.pdf
 
 .PHONY: build
 build: deps cv html
