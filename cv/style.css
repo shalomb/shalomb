@@ -7,8 +7,10 @@
    - Editorial serif prose & masthead (Charter / Georgia) paired with crisp sans
      eyebrows, left-margin date rails, and UI controls.
    - Restrained slate-teal accent (#0F5F73); zero decorative colour noise.
-   - Calm top desk bar (Download PDF, Print, GitHub, Theme toggle), sticky route-rail
-     TOC on wide screens, and j/k/?/Esc keyboard shortcuts. */
+   - Right-hand desk action rail (Download PDF, Print, GitHub, Theme toggle)
+     mirroring the left-hand sticky route-rail TOC on wide screens; both rails
+     are hidden on narrower viewports and in print so the 21cm A4 sheet stands
+     cleanly on its own, plus j/k/?/Esc keyboard shortcuts. */
 
 :root {
   color-scheme: light dark;
@@ -24,8 +26,8 @@
   --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
   --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, Menlo, Consolas, monospace;
-  --paper-w: 22.5cm;
-  --paper-half: 11.25cm;
+  --paper-w: 21cm;
+  --paper-half: 10.5cm;
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -39,30 +41,46 @@ body {
   margin: 0;
   padding: 24px 16px 32px;
   color: var(--ink);
-  font: 16.5px/1.64 var(--serif);
+  font: 15.5px/1.6 var(--serif);
   text-align: left;
   text-rendering: optimizeLegibility;
 }
 
-/* ---- Calm top desk bar ------------------------------------------------- */
+/* ---- Desk: right-hand action rail (wide screens only, mirrors #TOC) ---- */
 
-.desk-bar {
-  max-width: var(--paper-w);
-  margin: 0 auto 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font: 13px/1.3 var(--sans);
-  color: var(--mute);
+.desk-bar { display: none; }
+@media (min-width: 1200px) {
+  .desk-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    position: fixed;
+    top: 50%;
+    left: calc(50vw + var(--paper-half) + 22px);
+    width: 152px;
+    transform: translateY(-50%);
+    font: 13px/1.3 var(--sans);
+    color: var(--mute);
+  }
+  .desk-bar .desk-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .desk-bar .desk-group + .desk-group {
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
 }
-.desk-bar .desk-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .desk-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 5px;
-  padding: 5px 10px;
+  width: 100%;
+  padding: 6px 11px;
   border-radius: 6px;
   border: 1px solid var(--rule);
   background: var(--paper);
@@ -75,12 +93,12 @@ body {
 .desk-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .desk-btn.primary:hover { filter: brightness(1.08); color: var(--on-accent); }
 
-/* ---- Paper ------------------------------------------------------------- */
+/* ---- Paper (A4 width: 21cm) -------------------------------------------- */
 
 .paper {
   max-width: var(--paper-w);
   margin: 0 auto;
-  padding: clamp(24px, 5vw, 54px);
+  padding: clamp(20px, 4.5vw, 14mm) clamp(20px, 5vw, 16mm);
   background: var(--paper);
   border: 1px solid var(--rule);
   border-radius: 4px;
@@ -111,7 +129,7 @@ code { font-family: var(--mono); font-size: .82em; }
   margin-bottom: 8px;
 }
 @media (min-width: 740px) {
-  .masthead { grid-template-columns: minmax(0, 1fr) 248px; gap: 28px; align-items: start; }
+  .masthead { grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; align-items: start; }
 }
 
 h1.title {
@@ -190,7 +208,7 @@ section > h3 {
   gap: 4px 20px;
 }
 @media (min-width: 740px) {
-  .rail-row { grid-template-columns: 140px minmax(0, 1fr); }
+  .rail-row { grid-template-columns: 132px minmax(0, 1fr); }
 }
 .rail-left {
   font: 13px/1.45 var(--sans);
@@ -235,7 +253,7 @@ blockquote footer { margin-top: 4px; font: 13px/1.4 var(--sans); color: var(--mu
 /* ---- Desk: sticky route-rail TOC (wide screens only) ------------------- */
 
 #TOC { display: none; }
-@media (min-width: 1260px) {
+@media (min-width: 1200px) {
   #TOC {
     display: block;
     position: fixed;

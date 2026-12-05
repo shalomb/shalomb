@@ -732,17 +732,17 @@ def render_cv_html(
     script_html = ""
     if include_desk:
         desk_bar_html = (
-            '<div class="desk-bar">\n'
+            '<aside class="desk-bar" aria-label="Page actions">\n'
             '  <div class="desk-group">'
             f'<a class="desk-btn" href="{html.escape(profile["website"], quote=True)}">&larr; shalomb.id</a>'
             "</div>\n"
             '  <div class="desk-group">\n'
-            '    <button class="desk-btn" id="theme-toggle" type="button">Theme: Auto</button>\n'
+            f'    <a class="desk-btn primary" href="{html.escape(pdf_href, quote=True)}">Download PDF</a>\n'
             '    <button class="desk-btn" type="button" onclick="window.print()">Print</button>\n'
             '    <a class="desk-btn" href="https://github.com/shalomb/shalomb/tree/main/cv" target="_blank" rel="noopener">GitHub</a>\n'
-            f'    <a class="desk-btn primary" href="{html.escape(pdf_href, quote=True)}">Download PDF</a>\n'
+            '    <button class="desk-btn" id="theme-toggle" type="button">Theme: Auto</button>\n'
             "  </div>\n"
-            "</div>\n"
+            "</aside>\n"
         )
         toc_lis = "\n".join(
             f'<li><a href="#{sid}" id="toc-{sid}">{html.escape(title)}</a></li>'
