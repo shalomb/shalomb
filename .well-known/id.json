@@ -8,6 +8,7 @@
     "expires": "2027-09-09",
     "keys": [
       "https://shalomb.id/.well-known/pgp-key.asc",
+      "https://keybase.io/shalomb/pgp_keys.asc?fingerprint=6E58CBDB4D4FFAF09114729738495CCA2D2EF563",
       "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x6E58CBDB4D4FFAF09114729738495CCA2D2EF563"
     ]
   },

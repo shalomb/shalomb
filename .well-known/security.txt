@@ -4,22 +4,23 @@ Hash: SHA512
 Contact: mailto:s.bhooshi@gmail.com
 Expires: 2027-09-09T00:00:00.000Z
 Encryption: https://shalomb.id/.well-known/pgp-key.asc
+Encryption: https://keybase.io/shalomb/pgp_keys.asc?fingerprint=6E58CBDB4D4FFAF09114729738495CCA2D2EF563
 Encryption: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x6E58CBDB4D4FFAF09114729738495CCA2D2EF563
 Preferred-Languages: en
 Canonical: https://shalomb.id/.well-known/security.txt
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEbljL201P+vCRFHKXOElcyi0u9WMFAmsUY64ACgkQOElcyi0u
-9WP1exAAhsKQSg3o+0MucGh5B9kXSqElxrA/02jq4QzohYaCJh0viFfBhhxG3I5z
-RYmZnHvzlrUjD2d7JYFalTCDiEbPH72YaE6+tBBNbEuAO/GxUT10bEFSXS941OWR
-fKTpIzlNZR5a91SBzNXBR1oPpofWPCte4WNIrl1LBMm7tUhr5p6DJgeQTHM67jZR
-iNp/DNq8NqkRCoHFBJADVbhm3fC2ca13kAq/cd9ZaKhTjxNrBmfWV9pB/pwkIAnj
-Nhsrk1fN6T9W7VEkV4p0NbfUs0c07amUJAgbPiiHlM0C9ummcgtY9C58FO151cQN
-0QFshj8vYgAWteAifrhzuhJsPyp0CjriBydFAXyhnvzGKnpwQdAxLNcBQvCksE+M
-9StTqxiJt6KP5ZUiuKJB6sb70kFXgvkqmvpSLDCSevaXT0kiYp1+pLZthj03GDnm
-oiWm+6BHFodqqDnB6e7MBvI000KtNID403ZHwwHASKuKW+ELITgTNS9g0T8AxqB0
-DXmM964R42yIKz2cCK6CcjZJToyoeI6xsdhIgyJSrgOotzOvKWe3neAjJW8xwioR
-wDGSm7kkaT9oMkOhJb+7vLzaC6vq+G0SqY0dLem9CRFyIu6n/B64TIBHYdbFwDZ/
-LyRkDq9N8Aq3KYK3uqyjAfo/8HqkcZyylFIk0lNKfFT+6e1CGD4=
-=9lec
+iQIzBAEBCgAdFiEEbljL201P+vCRFHKXOElcyi0u9WMFAmsUabUACgkQOElcyi0u
+9WOZ0w//aT9I+PUGXz6FWnOemC/TmCAImgKBgKBDGR4d1WI9xem71AwXN8geuCmN
+bjKKXAwMfEBDqFn53Sk3pBEMNK4jU1pnbMpMvrvro3heRgc3A0HWU9Pww5kz7t67
+dK6mZYsLLLJS21pfYPT/KJC60wPTzXHou+sbiSeFE30+25AgfXC6kjM8tqvRUsF8
+FJo56oJ51ARmqy4pYzjVt972UnOlfb8rJMUq/denHlZrqxilQuvpz9cE4KGEcJ/R
+0Tt3vxg5CPcZGRb98dzsHastreafep0fhriF1dLSM0XzPKQw23GKXFE5AG1M93rW
+muemonK7yZAuSWWOjUSX1cV0V9bGf0kd1G3utHT8waC4XbzSpCRB6mvdyxceMC6Z
+ZXwS+PsZJEUlWYTaApDgnvoyxxnPNtzMcgKKwmGTcEmoB8n4ZkuCai1oCzrQbTXf
+KWYLLg4pJ59/hyat51qVbsT7/eOH4Yg4KA0vwRjBMVmiAzDY6aEvhFOlbi/q+7NX
++/H1OOuV/hy7TiOzXvoTbTzVlbX+Jl/gEx3KcXf6GUKpEEtHwWXJZWSMuFp0YLSy
+VycJQ6hj+eHZP8cj2TDRCeqTyMMzd5/nnQDYLaX/GtSWGBeSXk7QydLTmrjCaOKK
+x53on/JU57eLcHpvePBbJ1A44ld2Kr8Z2+eHp/hU6JEof6BGIkE=
+=ioi8
 -----END PGP SIGNATURE-----
