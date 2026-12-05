@@ -1,0 +1,84 @@
+# LinkedIn view recipe -> renders cv/linkedin-raw.md and local cv/linkedin-sync.html.
+# Plain text only inside paste fields (enforced by `make check`).
+
+id: linkedin
+visibility: public
+
+limits:
+  headline: 220
+  about: 2600
+  role: 2000
+
+headline: >-
+  Cloud DevOps Principal Engineer · Platform Engineering · Terraform · AWS · Go & Python ·
+  Speed, quality, and compliance together
+
+alt_headlines:
+  - label: With signature README hook
+    text: >-
+      Cloud DevOps Principal Engineer · Platform Engineering · Terraform · AWS · Go & Python ·
+      Fast and good, because I'm too stubborn to pick
+  - label: Plainer
+    text: >-
+      Cloud DevOps Principal Engineer | Platform Engineering, IaC, DevSecOps & Agentic Workflows | Takeda
+
+about: |
+  I build the engineering foundations other teams ship on — paved roads so engineers can move fast without having to read the map first.
+
+  Everyone says pick speed or quality. In regulated enterprise environments they add a third: compliance. I'm too stubborn to pick. Fast, verifiable feedback is what makes organisations antifragile; speed, quality, and compliance arrive together or not at all.
+
+  After 20+ years in infrastructure and platform engineering — from private test clouds at Citrix and OpenStack NFVi across European telcos at Deutsche Telekom to regulated enterprise AWS at Takeda — I focus on curated building blocks, clear standards, and tools that are easy to learn, hard to misuse, and well-defined enough for both engineers and coding agents to amplify safely.
+
+  At Takeda today I architect self-service AWS and Terraform foundations (160+ reusable modules, 86% of consuming repos owned directly by product squads), run policy-as-code and Vault governance across 1,500+ Terraform Cloud workspaces, build Go providers and Python SDKs/code generators, and shape bounded agentic engineering workflows with human-first architecture governance.
+
+  What I focus on:
+  • Engineering foundations: curated building blocks, reference patterns, executable tests, and continuous compliance gates for human- and agent-authored code
+  • Software & platform engineering: Go Terraform providers, Python SDKs (uv, mypy, ruff, pytest), HCL code generators, and small CLI tools that cut boilerplate and prevent drift
+  • Supply chain & security: component curation, dependency hygiene, Sentinel policy-as-code, HashiCorp Vault, GitHub Actions, and Harness IDP/CD
+  • Culture & delivery: mentoring distributed teams, lean RFC/ADR governance, Git-backed knowledge, and communities of practice
+
+  Outside work: small CLI tools nobody asked for and governed AI agent harnesses (github.com/shalomb), Advent of Code, road and mountain biking, guitars, and fatherhood.
+
+  Full CV: https://shalomb.id/cv/
+  Talk to me about platform engineering, Terraform, Go/Python tooling, agentic engineering harnesses, or anything nebulous yet lofty.
+
+skills:
+  pinned_top3:
+    - Platform Engineering
+    - Terraform
+    - Amazon Web Services (AWS)
+  replace_live_pins:
+    - Apache
+    - XenServer
+    - CloudStack
+  additional:
+    - Go
+    - Python
+    - Kubernetes
+    - DevSecOps
+    - Infrastructure as Code
+    - CI/CD
+    - GitHub Actions
+    - Harness
+    - HashiCorp Vault
+    - Policy as Code (Sentinel)
+    - Developer Experience
+    - Agentic Engineering
+    - Architecture Decision Records (ADRs)
+    - Docker
+    - Ansible
+    - SAFe
+
+# Live sync checklist diffed against ~/Downloads/profile.pdf (tick off as you apply).
+sync_checklist:
+  - "Headline: Replace 'Cloud/DevOps Lead' with the Headline above"
+  - "About: Replace the ~2022 Summary (removes 'Well-Architectured' typo and ServiceNow/ITIL rants)"
+  - "Top Skills: Unpin Apache, XenServer, CloudStack; pin Platform Engineering, Terraform, Amazon Web Services (AWS)"
+  - "Takeda Experience: Split single 'Cloud Engineering and DevOps Lead (Jun 2022 – Present)' into the 3 roles above and fix old 'hand-on' typo"
+  - "Takeda Volunteering: Move ICC Culture & Values paragraph from Experience into Volunteering"
+  - "Accenture Experience: Replace overlapping Senior Software Engineer / DevOps Tech Lead entries with the 2 clean roles matching cv.md"
+  - "Pan-Net & Box+Dice: Tighten descriptions to match the concise impact bullets above"
+  - "Early Experience: Trim 1.5-page 2002–2007 IT Contractor bullet list; decide whether to keep or remove 2001–2002 UCLH Warehouse Operations role"
+  - "Education: Keep Sheffield Hallam (add First-Class Honours); decide whether to remove pre-degree entries"
+  - "Contact Info: Remove dead stackoverflow.com/story/shalombhooshi link; review mobile number visibility"
+  - "UI-only sections (omitted from PDF export): add the 5 Licenses & Certifications, clear stale 2003–2012 courses, add OSS CLI/agentic tooling above OneLab in Projects, remove/end-date 'Microsoft IT Advisory Council, Jan 2008 – Present'"

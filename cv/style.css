@@ -1,44 +1,90 @@
-/* CV stylesheet. Source: https://github.com/shalomb/shalomb/tree/main/cv
+/* CV stylesheet — Broadsheet Serif edition.
+   Source: https://github.com/shalomb/shalomb/tree/main/cv
 
-   Layout: a white "paper" (main.paper) sits on a grey "desk" (html).
-   The paper is the CV and stays plain. Anything playful lives on the desk
-   (route rail, ribbon, footer stamp, key help) and is hidden in print and on
-   small screens.
-
-   Rules: bold only for the name and the company names. No text under 13px.
-   Text keeps 4.5:1 contrast or better. No !important, no positional selectors.
-   Sizes are in em so the print scale follows the body size. */
+   Design grammar inspired by docs-system:
+   - Warm ivory paper (#FBFAF8) on calm desk, automatic light/dark mode on screen,
+     crisp white paper in print.
+   - Editorial serif prose & masthead (Charter / Georgia) paired with crisp sans
+     eyebrows, left-margin date rails, and UI controls.
+   - Restrained slate-teal accent (#0F5F73); zero decorative colour noise.
+   - Calm top desk bar (Download PDF, Print, GitHub, Theme toggle), sticky route-rail
+     TOC on wide screens, and j/k/?/Esc keyboard shortcuts. */
 
 :root {
-  --ink: #222;
-  --muted: #555;
-  --accent: #006699;
-  --rule: #cfd8dc;
-  --desk: #f4f6f7;
-  --stop: #7d8f99;
+  color-scheme: light dark;
+  --desk: light-dark(#EDEFF1, #0A0C0E);
+  --paper: light-dark(#FBFAF8, #121519);
+  --ink: light-dark(#1A1D21, #E8EAED);
+  --slate: light-dark(#4A5460, #B2BAC4);
+  --mute: light-dark(#646E7A, #8A94A0);
+  --accent: light-dark(#0F5F73, #66BCD0);
+  --accent-soft: light-dark(#E5F0F3, #13282E);
+  --on-accent: light-dark(#FFFFFF, #0A1316);
+  --rule: light-dark(#D8DEE3, #272E36);
+  --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  --paper-w: 22.5cm;
+  --paper-half: 11.25cm;
 }
 
-html { background: var(--desk); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--desk); scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
   margin: 0;
-  padding: 32px 16px 24px;
-  font: 15px/1.55 "Liberation Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding: 24px 16px 32px;
   color: var(--ink);
+  font: 16.5px/1.64 var(--serif);
   text-align: left;
+  text-rendering: optimizeLegibility;
 }
 
-/* ---- Paper ------------------------------------------------------------ */
+/* ---- Calm top desk bar ------------------------------------------------- */
+
+.desk-bar {
+  max-width: var(--paper-w);
+  margin: 0 auto 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font: 13px/1.3 var(--sans);
+  color: var(--mute);
+}
+.desk-bar .desk-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.desk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--slate);
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+.desk-btn:hover { border-color: var(--accent); color: var(--accent); }
+.desk-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.desk-btn.primary:hover { filter: brightness(1.08); color: var(--on-accent); }
+
+/* ---- Paper ------------------------------------------------------------- */
 
 .paper {
-  box-sizing: border-box;
-  max-width: 21cm;
+  max-width: var(--paper-w);
   margin: 0 auto;
-  padding: clamp(20px, 5vw, 2cm);
-  background: #fff;
-  border: 1px solid #d9dfe2;
-  border-radius: 6px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .1), 0 10px 28px rgba(0, 0, 0, .06);
+  padding: clamp(24px, 5vw, 54px);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .06), 0 14px 36px rgba(0, 0, 0, .05);
   overflow-wrap: break-word;
 }
 
@@ -48,83 +94,156 @@ section { scroll-margin-top: 24px; }
 a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: #9fb3bf;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
   text-underline-offset: .2em;
 }
 a:hover { color: var(--accent); text-decoration-color: currentcolor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+code { font-family: var(--mono); font-size: .82em; }
 
-code { font-family: "Liberation Mono", Menlo, Consolas, monospace; font-size: .9em; }
+/* ---- Two-column broadsheet masthead ------------------------------------ */
 
-/* ---- Header ------------------------------------------------------------ */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding-bottom: 20px;
+  margin-bottom: 8px;
+}
+@media (min-width: 740px) {
+  .masthead { grid-template-columns: minmax(0, 1fr) 248px; gap: 28px; align-items: start; }
+}
 
-h1.title { margin: 0; font-size: 1.87em; text-align: center; }
-h2.author { margin: .3em 0 1.2em; font-size: .933em; font-weight: 400; text-align: center; color: var(--muted); }
-p.abstract { margin: 0 0 1em; font-size: 1.07em; }
-
-/* ---- Headings ---------------------------------------------------------- */
-
-h3 {
-  margin: 2.2em 0 1em;
-  padding-bottom: .35em;
-  font-size: .9em;
-  font-weight: 400;
-  letter-spacing: .14em;
+h1.title {
+  margin: 0;
+  font: 700 clamp(2rem, 4vw, 2.7rem)/1.08 var(--serif);
+  letter-spacing: -.02em;
+}
+.role-kicker {
+  margin: 6px 0 14px;
+  font: 600 12px/1.3 var(--sans);
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--accent);
-  border-bottom: 1px solid var(--rule);
 }
+.abstract { margin: 0; color: var(--slate); font-size: 16px; }
+.abstract p { margin: 0; }
 
-/* Category labels (Skills, Training) */
-h4 { margin: 1.1em 0 .15em; font-size: .933em; font-weight: 400; color: var(--muted); }
+.contact-aside {
+  padding-left: 16px;
+  border-left: 1px solid var(--rule);
+  font: 13.5px/1.6 var(--sans);
+  color: var(--slate);
+}
+.contact-aside .loc { display: block; color: var(--ink); font-weight: 600; }
+.contact-aside .contact-links a { display: block; }
 
-/* Role: title in accent colour, dates in grey underneath */
-h5 { margin: 1.3em 0 0; font-size: 1.07em; font-weight: 500; color: var(--accent); }
-h5 + p { margin: .1em 0 .5em; font-size: .933em; color: var(--muted); }
-h5 + p em { font-style: normal; }
-
-/* ---- Experience: one block per company --------------------------------- */
-
-#professional-experience h4 {
+.masthead-facts {
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 7px;
+}
+.masthead-facts div { margin: 0; }
+.masthead-facts dt {
+  font: 600 10.5px/1.2 var(--sans);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 1px;
+}
+.masthead-facts dd {
   margin: 0;
-  padding-top: 1.2em;
-  font-size: 1.13em;
-  font-weight: 700;
-  color: var(--ink);
-  border-top: 1px solid #e3e8eb;
+  font: 12.5px/1.4 var(--sans);
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
 }
-#professional-experience h3 + section > h4 { padding-top: 0; border-top: 0; }
-#professional-experience h4 + p { margin: .15em 0 0; font-size: .933em; color: var(--muted); }
-#professional-experience h4 + p + p { margin: .6em 0 0; font-size: 1em; color: var(--ink); }
 
-/* ---- Lists ------------------------------------------------------------- */
+/* ---- Sections ---------------------------------------------------------- */
 
-ul { margin: .4em 0; padding-left: 1.3em; }
-li { margin: .3em 0; }
-li::marker { color: var(--accent); }
+section > h3 {
+  margin: 30px 0 16px;
+  padding-top: 10px;
+  border-top: 1.5px solid var(--ink);
+  font: 600 12px/1.3 var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 
-/* Skills line under each role */
-ul + p { margin: .5em 0 0; font-size: .933em; color: var(--muted); }
-ul + p em { font-style: normal; color: var(--ink); }
+/* ---- Pillars (2-column grid) ------------------------------------------- */
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px 24px;
+}
+.pillar-card h4 { margin: 0 0 3px; font: 600 13.5px/1.3 var(--sans); color: var(--ink); }
+.pillar-card p { margin: 0; font-size: 15px; color: var(--slate); }
+
+/* ---- Left-margin rail rows (Experience, Education, Skills, Training) --- */
+
+.rail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px 20px;
+}
+@media (min-width: 740px) {
+  .rail-row { grid-template-columns: 140px minmax(0, 1fr); }
+}
+.rail-left {
+  font: 13px/1.45 var(--sans);
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+.company { padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--rule); }
+.company:first-of-type { padding-top: 0; margin-top: 0; border-top: 0; }
+.company h4 { margin: 0; font: 700 1.15rem/1.25 var(--serif); }
+.company-summary { margin: 4px 0 0; font-style: italic; font-size: 15px; color: var(--slate); }
+
+.role { margin-top: 14px; }
+.role h5 { margin: 0; font: 600 15px/1.35 var(--sans); color: var(--accent); }
+
+ul { margin: 6px 0 0; padding-left: 1.15em; }
+li { margin: 5px 0; }
+li::marker { color: var(--mute); }
+
+.skills-line { margin: 7px 0 0; font: 13px/1.5 var(--sans); color: var(--mute); }
+.skills-line strong { color: var(--slate); font-weight: 600; }
+
+.skill-row { margin-bottom: 12px; }
+.skill-row .rail-left { font-weight: 600; color: var(--accent); }
+.skill-row p { margin: 0; font-size: 15.5px; }
+
+.qual-row { margin-bottom: 10px; }
+.qual-row .rail-left { font-weight: 600; color: var(--slate); }
+.qual-date { font: 13px/1.4 var(--sans); color: var(--mute); font-variant-numeric: tabular-nums; }
 
 /* ---- Recommendations --------------------------------------------------- */
 
-blockquote { margin: 1em 0; padding: .1em 0 .1em 1em; border-left: 3px solid var(--accent); }
-blockquote p { margin: .4em 0; }
-blockquote p:last-child { font-size: .933em; color: var(--muted); }
+blockquote {
+  margin: 14px 0;
+  padding: 2px 0 2px 16px;
+  border-left: 2.5px solid var(--rule);
+  font-size: 16px;
+}
+blockquote footer { margin-top: 4px; font: 13px/1.4 var(--sans); color: var(--mute); }
 
-/* ---- Desk: route rail (pandoc's #TOC), wide screens only --------------- */
+/* ---- Desk: sticky route-rail TOC (wide screens only) ------------------- */
 
 #TOC { display: none; }
-
-@media (min-width: 1200px) {
+@media (min-width: 1260px) {
   #TOC {
     display: block;
     position: fixed;
     top: 50%;
-    right: calc(50vw + 10.5cm + 18px);
-    width: 170px;
+    right: calc(50vw + var(--paper-half) + 22px);
+    width: 165px;
     transform: translateY(-50%);
-    font-size: 13px;
+    font: 13px/1.2 var(--sans);
   }
   #TOC ul { position: relative; margin: 0; padding: 0; list-style: none; }
   #TOC ul::before {
@@ -133,9 +252,9 @@ blockquote p:last-child { font-size: .933em; color: var(--muted); }
     top: 8px;
     bottom: 8px;
     right: 5px;
-    border-right: 2px dashed #b9c4ca;
+    border-right: 1.5px dashed var(--rule);
   }
-  #TOC li { position: relative; margin: 0; padding: .55em 24px .55em 0; line-height: 1.2; text-align: right; }
+  #TOC li { position: relative; margin: 0; padding: .52em 22px .52em 0; text-align: right; }
   #TOC li::before {
     content: "";
     position: absolute;
@@ -144,57 +263,24 @@ blockquote p:last-child { font-size: .933em; color: var(--muted); }
     width: 10px;
     height: 10px;
     margin-top: -5px;
-    border: 2px solid var(--stop);
+    border: 2px solid var(--mute);
     border-radius: 50%;
     background: var(--desk);
   }
-  #TOC a { color: var(--muted); text-decoration: none; }
+  #TOC a { color: var(--mute); text-decoration: none; }
   #TOC a:hover, #TOC li.on a { color: var(--accent); }
   #TOC li.done::before { border-color: var(--accent); }
   #TOC li.on::before { border-color: var(--accent); background: var(--accent); }
 }
 
-/* ---- Desk: ribbon (stitched, like the paper is pinned to a corner) ----- */
-
-.github-fork-ribbon {
-  position: fixed;
-  top: 0;
-  right: 0;
-  z-index: 10;
-  width: 150px;
-  height: 150px;
-  overflow: hidden;
-  pointer-events: none;
-}
-.github-fork-ribbon a {
-  position: absolute;
-  top: 32px;
-  right: -48px;
-  width: 200px;
-  padding: 7px 0;
-  text-align: center;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: .03em;
-  color: #fff;
-  background: #a00000;
-  border: 1px dashed rgba(255, 255, 255, .55);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
-  transform: rotate(45deg);
-  pointer-events: auto;
-}
-.github-fork-ribbon a:hover { color: #fff; background: #7a0000; }
-@media (max-width: 899px) { .github-fork-ribbon { display: none; } }
-
-/* ---- Desk: footer stamp and key help ----------------------------------- */
+/* ---- Desk: footer stamp & keyboard help -------------------------------- */
 
 .stamp {
-  max-width: 21cm;
+  max-width: var(--paper-w);
   margin: 16px auto 0;
   text-align: center;
-  font: 13px/1.5 "Liberation Mono", Menlo, Consolas, monospace;
-  color: var(--muted);
+  font: 12.5px/1.5 var(--mono);
+  color: var(--mute);
 }
 
 #keys {
@@ -203,42 +289,40 @@ blockquote p:last-child { font-size: .933em; color: var(--muted); }
   bottom: 24px;
   z-index: 20;
   padding: 10px 18px;
-  font-size: 14px;
-  background: #fff;
+  font: 13.5px/1.5 var(--sans);
+  background: var(--paper);
+  color: var(--ink);
   border: 1px solid var(--rule);
-  border-radius: 6px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, .18);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
 }
 #keys[hidden] { display: none; }
-#keys p { margin: .4em 0; }
+#keys p { margin: .35em 0; }
 kbd {
   display: inline-block;
   min-width: 1.6em;
   margin-right: .5em;
   padding: 0 .35em;
   text-align: center;
-  font: 13px/1.5 "Liberation Mono", Menlo, Consolas, monospace;
+  font: 12.5px/1.5 var(--mono);
   border: 1px solid var(--rule);
   border-radius: 3px;
 }
 
-@media (max-width: 600px) { body { padding: 8px 8px 16px; } }
+@media (max-width: 600px) { body { padding: 10px 8px 20px; } }
 
-/* ---- Print: just the paper --------------------------------------------- */
+/* ---- Print: crisp light A4 paper --------------------------------------- */
 
 @media print {
+  :root { color-scheme: light !important; }
   @page { size: A4; margin: 14mm 16mm; }
-  html { background: #fff; }
-  body { padding: 0; font-size: 9.5pt; }
-  .paper { max-width: none; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
-  #TOC, .github-fork-ribbon, .stamp, #keys { display: none; }
-  body { line-height: 1.45; }
+  html, body { background: #fff !important; color: #1A1D21 !important; padding: 0 !important; font-size: 9.8pt; line-height: 1.48; }
+  .desk-bar, #TOC, .stamp, #keys { display: none !important; }
+  .paper { max-width: none !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; }
+  .masthead { grid-template-columns: minmax(0, 1fr) 58mm !important; gap: 16pt !important; }
+  .rail-row { grid-template-columns: 31mm minmax(0, 1fr) !important; gap: 4pt 10pt !important; }
   p, li { orphans: 2; widows: 2; }
-  li { margin: .2em 0; }
-  h3 { margin: 1.6em 0 .7em; }
-  h5 { margin-top: .9em; }
-  /* Roles may split across pages. A title and its dates never end a page alone. */
-  h3, h4, h5, h5 + p { break-after: avoid; }
-  li { break-inside: avoid; }
-  a { text-decoration: none; }
+  li { margin: .25em 0; break-inside: avoid; }
+  section > h3, .company h4, .role h5 { break-after: avoid; }
+  a { text-decoration: none !important; }
 }

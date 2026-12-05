@@ -1,0 +1,69 @@
+# CV Builder Toolkit — works identically locally, in GitHub Actions, and on Cloudflare Pages.
+# Canonical YAML: source/{profile,career,credentials}.yaml
+# View recipes:   views/{public-cv,linkedin}.yaml
+# Private local:  source/private.local.yaml (gitignored)
+# Bespoke packs:  applications/<req>/pack.yaml (gitignored)
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+export PATH := env_var("HOME") + "/.local/bin:" + env_var("PATH")
+export UV_PROJECT_ENVIRONMENT := env_var_or_default("UV_PROJECT_ENVIRONMENT", "/tmp/shalomb-venv")
+
+uv := `command -v uv 2>/dev/null || echo "python3 -m uv"`
+py := uv + " run --locked --project .. python3"
+
+default:
+    @just --list
+
+# Install pinned prebuilt Typst static binary (~1s, zero Cargo compile)
+ensure-typst:
+    @command -v typst >/dev/null 2>&1 || sh ../scripts/install-typst.sh
+
+# Render cv.md, linkedin-raw.md, and local linkedin-sync.html from YAML source
+views:
+    {{py}} toolkit/cvbuild.py views
+
+# Fast zero-Pandoc HTML build -> cv.html & index.html (~90ms, cache-busted CSS)
+html:
+    {{py}} toolkit/cvbuild.py html
+
+# Fast Typst PDF build directly from canonical YAML -> cv.pdf (~40ms, zero LaTeX/WeasyPrint)
+pdf: ensure-typst
+    typst compile --root . templates/cv.typ cv.pdf --input view=views/public-cv.yaml
+
+# Run zero-leak, LinkedIn char-limit, bold-budget, and HTML structure gates
+check:
+    {{py}} toolkit/cvbuild.py check
+
+# Build all public views + fast HTML + Typst PDF + run verification gates
+all: views html pdf check
+
+# Build a bespoke application pack: cv-<req> + cover-note-<req> in md, html, and Typst PDF
+app req: ensure-typst
+    {{py}} toolkit/cvbuild.py app {{req}}
+    @priv_args=(); \
+    if [ -f source/private.local.yaml ]; then priv_args=(--input private=source/private.local.yaml); fi; \
+    typst compile --root . templates/cv.typ \
+        applications/{{req}}/shalom_bhooshi-cv-{{req}}.pdf \
+        --input view=applications/{{req}}/pack.yaml "${priv_args[@]}"; \
+    if grep -q '^cover_note:' applications/{{req}}/pack.yaml; then \
+        typst compile --root . templates/cover-note.typ \
+            applications/{{req}}/shalom_bhooshi-cover-note-{{req}}.pdf \
+            --input view=applications/{{req}}/pack.yaml; \
+    fi
+
+# Also emit Word (.docx) alongside md/html/pdf for a bespoke pack (requires pandoc)
+app-docx req: (app req)
+    pandoc applications/{{req}}/cv-{{req}}.md -o applications/{{req}}/shalom_bhooshi-cv-{{req}}.docx
+    @if [ -f applications/{{req}}/cover-note-{{req}}.md ]; then \
+        pandoc applications/{{req}}/cover-note-{{req}}.md -o applications/{{req}}/shalom_bhooshi-cover-note-{{req}}.docx; \
+    fi
+
+# Rebuild legacy pandoc formats (docx, odt, rtf, txt) from generated cv.md
+formats: views
+    make docx odt rtf txt
+
+# Open local LinkedIn sync dashboard in default browser
+linkedin-sync: views
+    @echo "Open: file://$(pwd)/linkedin-sync.html"
+    @command -v xdg-open >/dev/null 2>&1 && xdg-open linkedin-sync.html || true

@@ -1,0 +1,94 @@
+# Example bespoke application workspace manifest.
+# Copy to `cv/applications/<req-id>/pack.yaml` (gitignored!) and run:
+#   make app REQ=<req-id>
+#
+# Inspired by docs-system ADR-PLATFORM-048 (durable workspace) + Story Spine.
+
+req_id: example-role
+role_title: Principal Platform Engineer
+company: Example Corp
+recipient: Hiring Manager
+location_in_header: true
+include_private: false   # Set true for internal/confidential packs using source/private.local.yaml
+bold_leads: true         # Optional bold bullet leads for tailored executive CVs
+tagline: Principal Architect & Platform Engineer
+masthead_facts:
+  - label: Scale
+    value: "160+ modules · 1,500+ workspaces · ~300 teams"
+  - label: Craft
+    value: "Go · Python · Terraform · AWS · EKS · Agentic harnesses"
+
+abstract: >-
+  Principal Engineer with 20+ years building engineering foundations, shared cloud
+  platforms, and developer tooling across regulated biopharma, telco cloud, and
+  enterprise software.
+
+pillars_heading: How I Lead and Build
+pillars:
+  - label: Paved roads over mandates
+    text: >-
+      Turn security, compliance, and quality checks into curated defaults engineers
+      choose because they remove friction.
+  - label: Lead from the craft
+    text: >-
+      Stay hands-on in Go, Python, Terraform, and bounded agentic engineering harnesses
+      so standards reflect day-to-day delivery reality.
+
+# Select which roles and bullets appear (cherry-pick by bullet id, or filter by tags).
+# Omit `roles` to include everything.
+roles:
+  - id: takeda-principal
+    bullet_ids:
+      - takeda-iac-catalogue
+      - takeda-go-provider
+      - takeda-cfn-migration
+      - takeda-agentic-workflows
+      - takeda-architecture-governance
+      - takeda-sentinel-vault
+      - takeda-seed-mentor
+  - id: takeda-devsecops
+  - id: takeda-cse
+  - id: accenture-lead
+  - id: accenture-architect
+  - id: pannot-paas
+  - id: boxdice-sre
+  - id: citrix-test-cloud
+
+include_sections:
+  - pillars
+  - experience
+  - education
+  - skills
+  - qualifications
+
+# Optional 4-beat Story Spine cover note -> renders cover-note-<req>.md (+ html/pdf/docx)
+cover_note:
+  title: Application Note — Principal Platform Engineer
+  to: Hiring Manager
+  opening: Hello,
+  spine:
+    situation: >-
+      Engineering organisations today face faster model, tooling, and security churn
+      than traditional manual governance was ever built to absorb.
+    complication: >-
+      Treating speed and compliance as opposite ends of a see-saw invites shadow
+      workarounds and brittle estates — and coding agents amplify whatever foundations
+      sit underneath them.
+    resolution: >-
+      Across twenty years at the seam between central platforms and product squads,
+      curated building blocks, executable quality gates, and narrow agentic harnesses
+      have consistently delivered speed, safety, and assurance together.
+    plan_intro: "Here is how I would approach the role:"
+    plan:
+      - label: Build a high-bar foundation team that leads by shipping
+        text: >-
+          Deliver curated components, reference patterns, and supply-chain hygiene defaults
+          that teams adopt voluntarily because they remove friction.
+      - label: Make agentic coding narrow, safe, and human-led
+        text: >-
+          Curate sandboxed harnesses, authoritative read-only context boundaries, and
+          human-first RFC/ADR governance.
+    ask: >-
+      I would welcome a conversation about what the first 90 days should look like and
+      where paved roads would create the most immediate leverage.
+  signoff: Best regards,

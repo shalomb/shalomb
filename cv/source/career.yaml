@@ -1,0 +1,566 @@
+# Canonical public career history and atomic evidence bullets.
+# Each bullet has a stable `id` and `tags` so views (public CV, LinkedIn, and
+# bespoke application packs) can select, order, and render from one source of truth.
+#
+# Fields per bullet:
+#   id:       stable slug referenced by views/ and applications/<req>/pack.yaml
+#   tags:     topic tags for filtering/selection
+#   cv:       canonical British-English CV bullet (Markdown links/inline code OK)
+#   linkedin: optional plain-text phrasing for LinkedIn (no literal markdown);
+#             falls back to auto-stripped `cv` if omitted.
+
+companies:
+  - id: takeda
+    name: Takeda Innovations Slovakia
+    linkedin_name: Takeda
+    url: https://www.takeda.com/sk-sk/who-we-are/icc/
+    location: Bratislava, Slovakia
+    industry: Pharmaceuticals
+    summary: >-
+      [Takeda Innovation Capability Solutions and Services](https://www.takeda.com/sk-sk/who-we-are/icc/)
+      supports Takeda, a biopharmaceutical company, with data and digital technology.
+    roles:
+      - id: takeda-principal
+        title: Cloud DevOps Principal Engineer, Global Manufacturing - Data and Digital
+        start: Jun 2025
+        end: Present
+        location: Bratislava, Slovakia
+        linkedin_intro: >-
+          Architecting enterprise engineering foundations and self-service AWS platforms
+          for Global Manufacturing & Supply and Global Quality.
+        bullets:
+          - id: takeda-iac-catalogue
+            tags: [iac, platform, aws, terraform, compliance, self-service]
+            cv: >-
+              Turned a shared AWS Building Block catalogue (160+ reusable Terraform modules)
+              into self-service IaC foundations that cut environment delivery from weeks to hours
+              and absorb security, encryption, IAM, and compliance boilerplate by default, with
+              86% of consuming repositories owned directly by product squads outside central delivery.
+            linkedin: >-
+              Turned a shared AWS Building Block catalogue (160+ Terraform modules) into
+              self-service IaC foundations that cut environment delivery from weeks to hours
+              and bake in security, encryption, IAM, and compliance by default (86% of
+              consuming repos owned by product squads).
+          - id: takeda-pr-gates
+            tags: [iac, platform, quality, ci-cd, governance]
+            cv: >-
+              Own automated pull-request quality gates and central maintenance tooling across
+              the module catalogue so security, testing, and documentation stay current without
+              manual drift.
+            linkedin: >-
+              Own automated PR quality gates and central maintenance tooling across the
+              catalogue so security, testing, and docs stay current without manual drift.
+          - id: takeda-go-provider
+            tags: [go, terraform, platform, governance, cmdb, security]
+            cv: >-
+              Built a custom Go Terraform provider and evolved it into a centralised,
+              CMDB-backed governance engine tested across 1,000+ applications, eliminating
+              tagging drift without exposing credentials to product workspaces.
+          - id: takeda-cfn-migration
+            tags: [python, terraform, aws, migration, modernisation, bdd]
+            cv: >-
+              Led the migration of legacy CloudFormation estates onto standardised Terraform
+              modules using a Python discovery and code-generation approach, bringing 744 live
+              AWS resources across 19 regulated applications under modern IaC with zero
+              unintended destroys.
+            linkedin: >-
+              Led legacy CloudFormation-to-Terraform migration via Python discovery and code
+              generation, bringing 744 live AWS resources across 19 regulated apps under
+              standard IaC with zero unintended destroys.
+          - id: takeda-agentic-workflows
+            tags: [agentic, ai, mcp, platform, governance, devex]
+            cv: >-
+              Shape bounded agentic engineering workflows: contribution contracts and automated
+              validation so peers across teams can author trusted internal agent skills,
+              conversational intake handing typed specifications to deterministic delivery
+              pipelines, read-only governance context (MCP), and Git-backed troubleshooting
+              knowledge usable by engineers and coding agents alike.
+            linkedin: >-
+              Shape bounded agentic engineering workflows: contribution contracts and automated
+              validation for trusted internal agent skills, conversational intake feeding typed
+              specs to deterministic delivery pipelines, read-only MCP governance context, and
+              Git-backed troubleshooting knowledge for engineers and coding agents.
+          - id: takeda-architecture-governance
+            tags: [architecture, governance, compliance, finops, adr, ai]
+            cv: >-
+              Drive human-first architecture governance and continuous compliance: lean RFC/ADR
+              workflows that keep human judgment legible as AI scales, deterministic pull-request
+              automation for regulated compliance artefacts, and closed-loop FinOps rightsizing
+              turning cloud telemetry directly into reviewable pull requests.
+            linkedin: >-
+              Drive human-first architecture governance and continuous compliance: lean RFC/ADR
+              workflows, deterministic PR automation for regulated artefacts, and closed-loop
+              FinOps rightsizing turning cloud telemetry into reviewable PRs.
+          - id: takeda-sentinel-vault
+            tags: [security, compliance, terraform, vault, harness, github-actions]
+            cv: >-
+              Run policy-as-code compliance (Sentinel) and Vault-backed credential governance
+              across 1,500+ Terraform Cloud workspaces, partnering with central platform teams
+              on golden-path vending in GitHub Actions and Harness IDP/CD.
+            linkedin: >-
+              Run Sentinel policy-as-code and Vault credential governance across 1,500+
+              Terraform Cloud workspaces, partnering on golden-path vending in GitHub Actions
+              and Harness IDP/CD.
+          - id: takeda-seed-mentor
+            tags: [leadership, mentoring, culture, go, python, platform]
+            cv: >-
+              Seed reusable frameworks and repositories (100+ repos now independently maintained
+              by 75+ peers); mentor engineers across regions on cloud patterns, Go, and modern
+              Python (`uv`, `mypy`, `ruff`, `pytest`).
+            linkedin: >-
+              Seed reusable frameworks and repos (100+ now independently maintained by 75+ peers);
+              mentor engineers across regions on cloud patterns, Go, and modern Python (uv, mypy,
+              ruff, pytest).
+        skills:
+          - Engineering Standards
+          - Platform Engineering
+          - Go
+          - "Python (`uv`, `mypy`, `ruff`, `pytest`)"
+          - Terraform Cloud
+          - AWS (EKS, Bedrock)
+          - Agentic Coding & Harnesses
+          - Harness IDP/CD
+          - GitHub Actions
+          - HashiCorp Vault
+          - Sentinel
+          - BDD/ADRs
+          - Docker
+          - JFrog Artifactory
+        linkedin_skills:
+          - Platform Engineering
+          - Terraform
+          - Amazon Web Services (AWS)
+          - Go
+          - Python
+          - DevSecOps
+          - Harness
+          - GitHub Actions
+          - HashiCorp Vault
+          - Docker
+
+      - id: takeda-devsecops
+        title: Cloud DevOps Lead Engineer, DevSecOps
+        start: Apr 2025
+        end: Jun 2025
+        location: Bratislava, Slovakia
+        bullets:
+          - id: takeda-harness-pr
+            tags: [devsecops, harness, terraform, ci-cd]
+            cv: >-
+              Built [harness.io](https://www.harness.io/products/continuous-delivery) IDP/CD
+              capabilities and automated PR validation for Terraform Building Blocks.
+            linkedin: >-
+              Built Harness IDP/CD capabilities and automated pull-request validation for
+              Terraform Building Blocks.
+          - id: takeda-devsecops-advisory
+            tags: [devsecops, consulting, platform, onboarding]
+            cv: >-
+              Advised product teams on deployment patterns, onboarding, DevSecOps practice,
+              and sequencing platform adoption.
+        skills:
+          - DevSecOps
+          - harness.io
+          - EKS/Kubernetes
+          - Docker
+          - Python
+          - Bash
+          - Terraform Cloud
+          - JFrog Artifactory
+          - GitHub Enterprise
+          - SAFe/ScrumXP
+        linkedin_skills:
+          - DevSecOps
+          - Harness
+          - Kubernetes
+          - Terraform
+          - Python
+          - GitHub Actions
+          - Docker
+
+      - id: takeda-cse
+        title: Cloud DevOps Lead Engineer, Cloud Solutions Engineering
+        start: Jun 2022
+        end: Apr 2025
+        location: Bratislava, Slovakia
+        bullets:
+          - id: takeda-sbs-onboarding
+            tags: [platform, build-systems, onboarding, aws, compliance]
+            cv: >-
+              Standardised cloud delivery across 50+ solution repositories and built the
+              Solution Build System, cutting regulated infrastructure turnaround from three
+              months to under three weeks and team onboarding from weeks to days across ~300
+              product teams (including Veeva Vault, Benchling, and BigID).
+          - id: takeda-white-glove-team
+            tags: [leadership, aws, platform, delivery]
+            cv: >-
+              Led the DevOps team designing AWS solutions for product teams across
+              manufacturing, quality, R&D, and enterprise business units.
+          - id: takeda-foundational-bbs
+            tags: [iac, terraform, governance, ci-cd]
+            cv: >-
+              Authored foundational Terraform Building Blocks, build and release pipelines,
+              and cloud governance rules.
+          - id: takeda-python-quality
+            tags: [python, quality, testing, ci-cd]
+            cv: >-
+              Introduced automated testing and quality gates (`pytest`, `ruff`, `mypy`)
+              across team repositories.
+            linkedin: >-
+              Introduced automated testing and quality gates (pytest, ruff, mypy) across
+              team repositories.
+          - id: takeda-chapter-culture
+            tags: [leadership, hiring, mentoring, culture]
+            cv: >-
+              Hired for the cloud chapter and mentored its engineers, building a culture
+              where people feel safe to ask questions and admit mistakes.
+            linkedin: >-
+              Hired for the cloud chapter and mentored its engineers, building a culture of
+              psychological safety and technical agility.
+        skills:
+          - Amazon AWS (EC2, EKS, Serverless)
+          - Kubernetes
+          - Terraform Cloud
+          - Python
+          - Go
+          - Bash
+          - GitHub Actions
+          - JFrog Artifactory
+          - SAFe/Scrumban
+        linkedin_skills:
+          - Amazon Web Services (AWS)
+          - Terraform
+          - Kubernetes
+          - Python
+          - Go
+          - GitHub Actions
+          - SAFe
+
+  - id: accenture
+    name: Accenture Technology Solutions Slovakia
+    linkedin_name: Accenture Technology Solutions Slovakia
+    url: https://www.accenture.com/sk-en
+    location: Bratislava, Slovakia
+    industry: Enterprise Client Solutions
+    summary: >-
+      The [Accenture Danubia ATC](https://www.accenture.com/ie-en/services/technology/delivery-centers)
+      is a technology delivery centre that serves international enterprise clients.
+    roles:
+      - id: accenture-lead
+        title: DevOps Lead, Global Travel & Expenses Platform
+        start: Jan 2022
+        end: May 2022
+        location: Bratislava, Slovakia
+        bullets:
+          - id: accenture-azure-migration
+            tags: [migration, azure, vmware, iac, ansible, ci-cd, leadership]
+            cv: >-
+              Led the DevOps work in an infrastructure team moving a global travel and
+              expenses platform from on-premises VMWare to Azure. Merged the IaC, improved
+              CI/CD and wrote custom automation, monitoring and reporting.
+            linkedin: >-
+              Led DevOps within an infrastructure team migrating a global travel and expenses
+              platform from on-premises VMware to Azure; consolidated Infrastructure-as-Code,
+              improved CI/CD pipelines, and built custom automation, monitoring, and reporting.
+        skills:
+          - SAFe/Scrumban
+          - Cloud Lift-and-Shift (IaC Consolidation)
+          - VMWare
+          - RHEL
+          - Ansible/IaC
+        linkedin_skills:
+          - Infrastructure as Code
+          - Ansible
+          - CI/CD
+          - VMware
+          - Linux
+          - SAFe
+
+      - id: accenture-architect
+        title: DevOps Architect, Image Automation AI/ML Accelerator
+        start: Jul 2021
+        end: Jan 2022
+        location: Bratislava, Slovakia
+        bullets:
+          - id: accenture-aiml-accelerator
+            tags: [aws, ai, ml, architecture, iac, devsecops, finops]
+            cv: >-
+              Led DevOps for an AI/ML accelerator that showed Intelligent Image Automation
+              finding infrastructure anomalies. Worked on solution design, IaC, CI/CD, cloud
+              security and cost.
+            linkedin: >-
+              Led DevOps for an AI/ML accelerator demonstrating intelligent image automation
+              and infrastructure anomaly detection; owned solution architecture, IaC, CI/CD,
+              cloud security, and cost optimisation across AWS Lambda, RDS, EKS, SageMaker,
+              Kubeflow, and Azure DevOps.
+        skills:
+          - DevSecOps
+          - Technology Ownership
+          - Python
+          - Terraform
+          - AWS Lambda/RDS/EKS/SageMaker
+          - Kubeflow
+          - Azure DevOps
+        linkedin_skills:
+          - Amazon Web Services (AWS)
+          - Terraform
+          - Python
+          - Kubernetes
+          - DevSecOps
+          - Azure DevOps
+
+  - id: pannot
+    name: Deutsche Telekom Pan-Net
+    linkedin_name: Deutsche Telekom Pan-Net
+    url: https://www.telekom.com/en/media/details/the-pan-european-network-pan-net--442220
+    location: Bratislava, Slovakia
+    industry: NFVi/Telco Cloud
+    summary: >-
+      [pan-net.cloud](https://pan-net.cloud/) is a Deutsche Telekom private cloud/IaaS
+      platform designed to host specialized NFVi service lines and supporting general-purpose
+      IT workloads for subsidiary Telco operators across Europe.
+    roles:
+      - id: pannot-paas
+        title: Cloud Infrastructure Engineer/Technical Lead, IT PaaS, Pan-Net Cloud
+        linkedin_title: Cloud Infrastructure Engineer / Technical Lead, IT PaaS
+        start: Jun 2019
+        end: May 2021
+        location: Bratislava, Slovakia
+        bullets:
+          - id: pannot-openstack-paas
+            tags: [platform, openstack, kubernetes, go, python, leadership]
+            cv: >-
+              Built PaaS services on top of OpenStack for NFVi and telco IT teams at European
+              operators: application load balancers, database-as-a-service, tenant backup,
+              configuration management and service monitoring.
+            linkedin: >-
+              Built and operated PaaS services on OpenStack for NFVi and telco IT teams across
+              European operators (application load balancers, DBaaS, tenant backup, config
+              management, service monitoring), splitting time across technical leadership
+              (architecture, roadmap, design reviews) and hands-on delivery.
+        skills:
+          - PaaS/Managed Services
+          - Technology/Product Ownership
+          - OpenStack
+          - Kubernetes
+          - Docker
+          - Solution Design
+          - GitLab
+          - CI/CD/CT
+          - Golang
+          - Python
+          - nginx
+        linkedin_skills:
+          - OpenStack
+          - Kubernetes
+          - Go
+          - Python
+          - GitLab CI
+          - Docker
+          - Solution Architecture
+
+      - id: pannot-nfvi-devops
+        title: Cloud Infrastructure Engineer, NFVi DevOps, Pan-Net NFVi
+        linkedin_title: Cloud Infrastructure Engineer, NFVi DevOps
+        start: Feb 2018
+        end: May 2019
+        location: Bratislava, Slovakia
+        bullets:
+          - id: pannot-vnf-cd
+            tags: [ci-cd, gitops, gitlab, terraform, ansible, openstack]
+            cv: >-
+              Designed and built CD pipelines that onboard telco VNFs into the NFVi tenancies
+              of national operators and take them to production.
+            linkedin: >-
+              Designed and built distributed CI/CD/CT pipelines to onboard and productionise
+              telco VNFs into national operator NFVi tenancies, implementing GitOps for DevOps
+              platform services (GitLab CI, JFrog Artifactory, Ansible, Terraform, Prometheus,
+              Grafana).
+        skills:
+          - CI/CD/CT
+          - GitLab CI
+          - JFrog Artifactory
+          - OpenStack
+          - Linux
+          - Docker
+          - Ansible
+          - Terraform
+          - Python
+          - Prometheus
+          - Grafana
+        linkedin_skills:
+          - CI/CD
+          - GitLab CI
+          - Terraform
+          - Ansible
+          - OpenStack
+          - Docker
+          - Python
+
+      - id: pannot-orchestration
+        title: Cloud Infrastructure Engineer, Application Orchestration, Pan-Net NFVi
+        linkedin_title: Cloud Infrastructure Engineer, Application Orchestration
+        start: Aug 2017
+        end: Jan 2018
+        location: Bratislava, Slovakia
+        bullets:
+          - id: pannot-mano
+            tags: [openstack, orchestration, python, ansible]
+            cv: >-
+              Wrote a custom VNF manager and orchestrator (MANO) to run the VNF lifecycle on
+              the Pan-Net OpenStack NFVi cloud.
+            linkedin: >-
+              Built a custom VNF Manager and Orchestrator (MANO) to manage VNF lifecycle
+              operations on the Pan-Net OpenStack / OpenContrail NFVi cloud (Python, Ansible,
+              OASIS TOSCA).
+        skills:
+          - OpenStack
+          - OpenContrail
+          - Linux
+          - Ansible
+          - Python
+          - OASIS TOSCA
+        linkedin_skills:
+          - OpenStack
+          - Python
+          - Ansible
+          - Linux
+
+  - id: boxdice
+    name: Box+Dice (BDSK)
+    linkedin_name: Box+Dice
+    url: https://www.mrisoftware.com/au/products/box-and-dice-real-estate-crm/
+    location: Bratislava, Slovakia
+    industry: CRM/SaaS
+    summary: >-
+      [Box+Dice](https://www.mrisoftware.com/au/products/box-and-dice-real-estate-crm/) are
+      an Australian Real-Estate SaaS developer and provider of B2B/B2C solutions and services.
+    roles:
+      - id: boxdice-sre
+        title: Senior Systems Engineer, Site Reliability Engineering
+        start: Oct 2015
+        end: Jun 2017
+        location: Bratislava, Slovakia
+        bullets:
+          - id: boxdice-sre-saas
+            tags: [sre, aws, security, ci-cd, finops, leadership]
+            cv: >-
+              Ran DevOps and SRE for the Box+Dice SaaS platform and its integrations with
+              industry partners. The work covered the SaaS cluster, AWS migrations, cost
+              control, platform security, CI/CD, QA governance and the technical backlog.
+            linkedin: >-
+              Ran DevOps and SRE for the Box+Dice real-estate CRM SaaS platform and its
+              partner integrations — covering SaaS cluster reliability, AWS migrations, cost
+              control, platform security, CI/CD, incident/post-mortem practice, QA governance,
+              and technical backlog ownership.
+        skills:
+          - Project Management
+          - Team Leadership
+          - DevSecOps/SRE
+          - Amazon AWS
+          - XCP/XenServer
+          - Cloudflare
+          - Terraform
+          - Ansible
+          - Python
+          - Ruby
+          - Linux
+          - PostgreSQL
+          - MariaDB
+          - Elasticsearch
+        linkedin_skills:
+          - Site Reliability Engineering
+          - Amazon Web Services (AWS)
+          - Terraform
+          - Ansible
+          - Linux
+          - Python
+          - PostgreSQL
+
+  - id: citrix
+    name: Citrix Systems UK Ltd
+    linkedin_name: Citrix Systems
+    url: https://www.citrix.com/
+    location: Cambridge, United Kingdom
+    industry: Independent Software Vendor
+    summary: >-
+      [Citrix](https://www.citrix.com/) makes virtual desktop and application software
+      for enterprises.
+    roles:
+      - id: citrix-test-cloud
+        title: Senior Software Test Engineer, Engineering Productivity, Desktop and Apps
+        linkedin_title: Senior Software Test Engineer, Engineering Productivity
+        start: Jul 2010
+        end: Aug 2015
+        location: Cambridge, United Kingdom
+        linkedin_note: >-
+          Live LinkedIn splits Citrix into 3 progressive titles (Jul 2010–Apr 2012,
+          Apr 2012–Oct 2013, Oct 2013–Aug 2015). Keeping that progression is fine if you
+          put this description on the Senior role, or collapse into one role to match cv.md.
+        bullets:
+          - id: citrix-test-aas
+            tags: [private-cloud, platform, devex, automation, quality, virtualization]
+            cv: >-
+              Built and ran a private-cloud Test-as-a-Service for QA of Citrix VDI/DaaS
+              products. Engineers could create their own dev and test environments. I also
+              worked on resource scheduling, workload orchestration and the test automation
+              framework.
+            linkedin: >-
+              Built and operated a private-cloud Test-as-a-Service platform (Apache CloudStack,
+              XenServer, OpenStack) for QA of Citrix VDI/DaaS flagship products, enabling
+              self-service dev/test environments, resource scheduling, workload orchestration,
+              and test automation.
+        skills:
+          - Private Cloud
+          - Datacenter Network/Storage Design
+          - Xen/XCP/XenServer Server Virtualization
+          - Apache CloudStack
+          - OpenStack
+          - Citrix XenDesktop/VDI/DaaS
+          - Quality Engineering
+          - Linux
+          - Windows Server Core
+          - PowerShell
+          - Python
+          - Perl
+        linkedin_skills:
+          - Private Cloud
+          - Linux
+          - Python
+          - Virtualization
+          - Test Automation
+
+  - id: freelancer
+    name: IT Freelancer
+    linkedin_name: Self-employed
+    location: Greater London Area, United Kingdom
+    industry: Various
+    roles:
+      - id: freelancer-it
+        title: IT Freelancer, SOHO/Small-to-Medium Clientele
+        linkedin_title: IT Freelancer
+        start: Aug 2002
+        end: Dec 2007
+        location: Greater London, United Kingdom
+        bullets:
+          - id: freelancer-smb
+            tags: [networking, linux, automation, web]
+            cv: >-
+              Designing and implementing SMB office IT and network solutions, web hosting,
+              process automation, desktop publishing, and web development and authoring.
+            linkedin: >-
+              Designed and implemented SMB office IT and network infrastructure, LAMP web
+              hosting, process automation, and web development for small-to-medium clients
+              (including a short stint reviewing physical networking blueprints for the New
+              Wembley Stadium rebuild).
+        skills:
+          - Apache LAMP Web Hosting
+          - Microsoft Office + SMB Solutions
+          - Network Routing/Switching
+          - Firewalls/VPNs
+          - Perl
+          - Shell Scripting
+        linkedin_skills:
+          - Linux
+          - Networking
+          - Perl
+          - Shell Scripting

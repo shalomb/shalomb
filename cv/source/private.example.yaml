@@ -1,0 +1,35 @@
+# Example local-only private overlay.
+# Copy to `cv/source/private.local.yaml` (which is gitignored) to enrich bespoke
+# application packs with internal-only context, metrics, or contact details without
+# ever risking a leak into this public GitHub repo or Cloudflare Pages.
+
+identity:
+  # Optional private contact details included only when a pack sets include_phone: true
+  # phone: "+421 ..."
+  location: Bratislava, Slovakia
+
+# Extra patterns checked by `make check` against ALL tracked source/ and public views.
+extra_leak_guards:
+  - label: example internal codename
+    regex: '\bINTERNAL_PROJECT_X\b'
+
+# Optional per-bullet overrides merged only when an application pack requests
+# `include_private: true`.
+bullet_overrides:
+  takeda-go-provider:
+    lead: Resilient governance and operational hygiene
+    cv: >-
+      Solved chronic cloud tagging drift that repeatedly blocked operational readiness,
+      cutting trivial readiness failures by 75%. Evolved the solution from a custom Go
+      Terraform provider into a centralised, CMDB-backed governance engine tested across
+      1,000+ applications.
+
+# Optional internal-only achievements appended to a role when `include_private: true`.
+extra_bullets:
+  takeda-principal:
+    - id: takeda-awards
+      tags: [leadership, culture]
+      lead: Elevating teams and engineering culture
+      cv: >-
+        Mentored engineers across global hubs and recognised with internal excellence
+        awards across leadership and delivery values.

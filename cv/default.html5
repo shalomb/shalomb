@@ -24,7 +24,7 @@ $highlighting-css$
   </style>
 $endif$
 $for(css)$
-  <link rel="stylesheet" href="$css$">
+  <link rel="stylesheet" href="$css$$if(build-id)$?v=$build-id$$endif$">
 $endfor$
 $for(header-includes)$
   $header-includes$
@@ -45,7 +45,7 @@ $for(author)$
 <h2 class="author">$author$</h2>
 $endfor$
 $if(abstract)$
-<p class="abstract">$abstract$</p>
+<div class="abstract">$abstract$</div>
 $endif$
 </header>
 $endif$
@@ -63,7 +63,7 @@ $endif$
 $if(live-reload)$
 <script src="http://localhost:35729/livereload.js"></script>
 $endif$
-<script>
+<script data-cfasync="false">
 // Optional extras. The page works without them: the rail is a plain list of links.
 (function () {
   var toc = document.getElementById('TOC');

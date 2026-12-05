@@ -178,12 +178,7 @@ Agentic coding harnesses (narrow tool and context curation, mechanical guardrail
 
 #### Agile and delivery
 
-[DevOps](https://about.gitlab.com/topics/devops/),
-[Kanban](https://djaa.com/revisiting-the-principles-and-general-practices-of-the-kanban-method/),
-[Scrum](https://www.scrum.org/resources/what-is-scrum),
-[SAFe](https://www.scaledagileframework.com/lean-agile-mindset/),
-[Design Thinking](https://www.interaction-design.org/literature/topics/design-thinking),
-[Agile Architecture](https://agilemodeling.com/essays/agilearchitecture.htm)
+[DevOps](https://about.gitlab.com/topics/devops/), [Kanban](https://djaa.com/revisiting-the-principles-and-general-practices-of-the-kanban-method/), [Scrum](https://www.scrum.org/resources/what-is-scrum), [SAFe](https://www.scaledagileframework.com/lean-agile-mindset/), [Design Thinking](https://www.interaction-design.org/literature/topics/design-thinking), [Agile Architecture](https://agilemodeling.com/essays/agilearchitecture.htm)
 
 Also see my [Pluralsight](https://app.pluralsight.com/profile/shalom-bhooshi) profile.
 

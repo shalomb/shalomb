@@ -1,0 +1,74 @@
+# Canonical public identity, profiles, and zero-leak guardrails.
+# Tracked in git and deployed publicly — never put private/internal-only data here.
+# Private overrides live in gitignored source/private.local.yaml (see private.example.yaml).
+
+name: Shalom Bhooshi
+pagetitle: Shalom Bhooshi — Curriculum Vitae
+location: Bratislava, Slovakia
+email: s.bhooshi@gmail.com
+website: https://shalomb.id/
+cv_url: https://shalomb.id/cv/
+github_handle: shalomb
+github_url: https://github.com/shalomb
+linkedin_slug: shalombhooshi
+linkedin_url: https://uk.linkedin.com/in/shalombhooshi
+linkedin_recommendations_url: https://www.linkedin.com/in/shalombhooshi/details/recommendations/?detailScreenTabIndex=0
+keybase_url: https://keybase.io/shalomb
+keybase_proof_url: https://shalomb.id/keybase.txt
+pgp_fingerprint: 6E58 CBDB 4D4F FAF0 9114 7297 3849 5CCA 2D2E F563
+
+header_links:
+  - label: shalomb.id
+    url: https://shalomb.id/
+  - label: github.com/shalomb
+    url: https://github.com/shalomb
+  - label: s.bhooshi@gmail.com
+    url: mailto:s.bhooshi@gmail.com
+
+profiles:
+  - label: shalomb.id
+    url: https://shalomb.id/
+  - label: Keybase
+    url: https://keybase.io/shalomb
+  - label: GitHub
+    url: https://github.com/shalomb
+  - label: GitLab
+    url: https://gitlab.com/users/shalomb
+  - label: StackOverflow Developer Story
+    url: https://stackoverflow.com/story/shalombhooshi
+  - label: LinkedIn
+    url: https://uk.linkedin.com/in/shalombhooshi
+
+languages:
+  - name: English
+    proficiency: Native or Bilingual
+  - name: Slovak
+    proficiency: Elementary
+  - name: French
+    proficiency: Elementary
+
+volunteering:
+  - role: Culture and Values Group Member
+    organisation: Takeda (ICC)
+    summary: >-
+      Developing collaboration, trust, psychological safety, well-being,
+      and continuous learning across the Bratislava innovation centre.
+
+# Zero-leak gate: terms that must never appear in public tracked YAML or public rendered views.
+# Add extra private/employer-internal terms in gitignored source/private.local.yaml.
+public_leak_guards:
+  forbid_patterns:
+    - label: mobile phone number
+      regex: '\+421\s*948\s*140\s*290'
+    - label: local filesystem path
+      regex: '(/home/unop|/Users/|file://)'
+    - label: internal BU acronym (PDT+GSQ)
+      regex: '\bPDT\+GSQ\b'
+    - label: internal portal (Takeda.io)
+      regex: '\bTakeda\.io\b'
+    - label: internal award (WeCelebrate)
+      regex: '\bWeCelebrate\b'
+    - label: internal tool (DevEx Copilot)
+      regex: '\bDevEx Copilot\b'
+    - label: internal team (OAI)
+      regex: '\bOrchestration, Automation & Intelligence\b'

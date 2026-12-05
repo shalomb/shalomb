@@ -1,0 +1,57 @@
+# Public CV view recipe -> renders cv/cv.md (and cv/index.html via fast HTML or Pandoc).
+# Inspired by docs-system ADR-PLATFORM-047 (declarative view manifest + lint contract).
+
+id: public-cv
+visibility: public
+bold_budget: 0 # Public CV stays calm: bold only in CSS for name & company headings.
+
+tagline: Principal Architect & Platform Engineer
+
+masthead_facts:
+  - label: Scale
+    value: "160+ modules · 1,500+ workspaces · ~300 teams"
+  - label: Craft
+    value: "Go · Python · Terraform · AWS · EKS · Agentic harnesses"
+  - label: Track
+    value: "20+ yrs · BSc (1:1) · CKA · Regulated cloud & telco"
+
+abstract: >-
+  I build the engineering foundations other teams ship on. After 20 years in
+  infrastructure and platform engineering (test clouds at Citrix, OpenStack at
+  Deutsche Telekom, regulated AWS at Takeda), I hold one firm view: speed,
+  quality, and compliance come together or not at all. Fast, verifiable
+  feedback is what makes organisations antifragile. I like curated building
+  blocks, clear standards, and tools that are easy to learn, hard to misuse,
+  and well-defined enough for both engineers and coding agents to amplify
+  safely.
+
+pillars_heading: What I do
+pillars:
+  - label: Engineering foundations
+    text: >-
+      curated building blocks, reference patterns, executable tests, and continuous
+      compliance gates for human- and agent-authored code.
+  - label: Software and platform engineering
+    text: >-
+      Go providers, Python SDKs, code generators, and small CLI tools that cut
+      boilerplate and prevent drift.
+  - label: Supply chain and security
+    text: >-
+      component curation, dependency hygiene, policy as code, secrets in Vault,
+      and automated checks in CI.
+  - label: Culture and delivery
+    text: >-
+      mentoring distributed teams, lean human-first architecture decisions,
+      Git-backed knowledge, and communities of practice.
+
+# Empty / omitted `select` includes all companies, roles, and bullets in canonical order.
+include_sections:
+  - pillars
+  - experience
+  - education
+  - skills
+  - qualifications
+  - recommendations
+  - profiles
+  - hobbies
+  - pgp_stamp
