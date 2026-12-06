@@ -23,7 +23,7 @@ abstract: >-
   (AWS, Kubernetes, Serverless, Terraform, DevSecOps guardrails) that some 300 product teams build on.
   My focus: compliance by design, where teams on our golden paths inherit GxP
   controls by default, and outcome engineering (o16g): coding agents that work
-  inside guardrails to ship verified outcomes, not unreviewed output.
+  inside guardrails to ship clean code and verified outcomes.
 
 pillars_heading: Selected Case Studies
 pillars:
