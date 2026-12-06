@@ -17,8 +17,8 @@ architect, hands-on engineer, and mentor at once. Today that is an internal
 developer platform (AWS, Kubernetes, Serverless, Terraform, DevSecOps
 guardrails) that some 300 product teams build on. My focus: compliance by
 design, where teams on our golden paths inherit GxP controls by default, and
-coding agents that work inside guardrails to deliver verified results, not
-just more code.
+outcome engineering (o16g): coding agents that work inside guardrails to ship
+verified outcomes, not AI slop.
 
 Selected Case Studies
 
