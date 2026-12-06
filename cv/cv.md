@@ -160,7 +160,7 @@ Platform Engineering, Internal Developer Platforms (IDP), Golden Paths, Solution
 
 ### DevSecOps & Compliance
 
-DevSecOps, Regulated Cloud Compliance (GxP), Policy as Code (Sentinel), Secrets Management (HashiCorp Vault), Infrastructure as Code (Terraform, Terraform Cloud), CI/CD (GitHub Actions, Harness)
+DevSecOps, Regulated Cloud Compliance (GxP, GAMP 5 v2), Policy as Code (Sentinel), Secrets Management (HashiCorp Vault), Infrastructure as Code (Terraform, Terraform Cloud), CI/CD (GitHub Actions, Harness)
 
 ### Leadership & Ownership
 
