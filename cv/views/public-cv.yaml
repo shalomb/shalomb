@@ -51,10 +51,12 @@ roles:
   - id: takeda-principal
     title: "Senior Platform Engineering Manager (Principal-level platform architect and engineer), Global Supply Chain AI and Data"
     bullet_ids:
+      # Arc: build it, make it safe, make it provable, bring legacy onto it,
+      # keep it cheap to run, hand it to the people who use it.
       - takeda-iac-catalogue
+      - takeda-sentinel-vault
       - takeda-architecture-governance
       - takeda-cfn-migration
-      - takeda-sentinel-vault
       - takeda-pr-gates
       - takeda-seed-mentor
   - id: takeda-devsecops

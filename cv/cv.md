@@ -41,9 +41,9 @@ Bratislava, Slovakia ◦ Regulated Enterprise / Biopharma
 *Jun 2025 – Present*
 
 - **Self-service AWS platform:** Built the self-service Terraform module catalogue that product squads use to provision their own regulated AWS environments in hours instead of weeks; 160+ product repositories now build on it.
+- **Security guardrails:** Governed Sentinel policy-as-code and short-lived HashiCorp Vault credentials across 1,500+ Terraform Cloud workspaces, and partnered on Amazon EKS modules and Harness IDP vending.
 - **Audit-ready by default:** Made compliance evidence a by-product of normal engineering: decisions live as reviewed ADRs, documentation is checked in CI, and the release pipeline design attaches signed evidence instead of manual sign-off packs.
 - **Brownfield migration:** Directed a distributed CloudFormation-to-Terraform migration of 19 regulated applications, with Python discovery and generation tooling that imported 744 live AWS resources without destroying one.
-- **Security guardrails:** Governed Sentinel policy-as-code and short-lived HashiCorp Vault credentials across 1,500+ Terraform Cloud workspaces, and partnered on Amazon EKS modules and Harness IDP vending.
 - **Fleet upkeep:** Automated the routine care of the module fleet, from secret-free PR checks and native `terraform test` to nightly RDS engine upgrades, so platform engineers spend their time on design, not chores.
 - **Growing maintainers:** Mentored distributed engineers in cloud architecture, Go, and Python until the shared platform repositories were owned by the squads that use them: 75+ engineers now maintain and extend them, not a central team.
 
