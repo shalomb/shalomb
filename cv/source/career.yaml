@@ -9,10 +9,9 @@ companies:
     location: Bratislava, Slovakia
     industry: Regulated Enterprise / Biopharma
     summary: >-
-      [Takeda Innovation Capability Solutions and Services](https://www.takeda.com/sk-sk/who-we-are/icc/)
-      is Takeda's Bratislava innovation centre, delivering data, digital, and
-      GxP-regulated cloud platforms across the biopharma group's global
-      manufacturing, quality, and R&D teams.
+      Takeda's Bratislava [Innovation Capability Center](https://jobs.takeda.com/en/innovation-capability-centers),
+      one of five global ICC hubs, delivering data, digital, and cloud
+      platforms to the biopharma group, including its GxP-regulated estate.
     roles:
       - id: takeda-principal
         title: Cloud DevOps Principal Engineer, Global Manufacturing - Data and Digital
@@ -55,9 +54,9 @@ companies:
             lead: Brownfield migration
             tags: [python, terraform, aws, migration, modernisation, bdd]
             cv: >-
-              Directed a distributed CloudFormation-to-Terraform migration of 19
+              Directing a distributed CloudFormation-to-Terraform migration of 20
               regulated applications, with Python discovery and generation tooling that
-              imported 744 live AWS resources without destroying one.
+              imports nothing until its plan shows zero destroys.
           - id: takeda-pr-gates
             lead: Fleet upkeep
             tags: [iac, platform, quality, ci-cd, governance, rds, aws]
@@ -208,9 +207,8 @@ companies:
     location: Bratislava, Slovakia
     industry: Enterprise Consulting
     summary: >-
-      The [Accenture Danubia Advanced Technology Center](https://www.accenture.com/ie-en/services/technology/delivery-centers)
-      is a regional engineering hub building cloud migrations and enterprise
-      software for international clients across Europe.
+      Accenture's Bratislava technology delivery centre, building cloud migrations
+      and enterprise software for clients across Europe.
     roles:
       - id: accenture-lead
         title: DevOps Lead, Global Travel & Expenses Platform
@@ -277,14 +275,15 @@ companies:
   - id: pannot
     name: Deutsche Telekom Pan-Net
     linkedin_name: Deutsche Telekom Pan-Net
-    url: https://www.telekom.com/en/media/details/the-pan-european-network-pan-net--442220
+    url: https://www.telekom.com/en/newsroom/latest-updates/news/2016/8/deutsche-telekoms-pan-european-network-takes-shape
     location: Bratislava, Slovakia
     industry: Telco Cloud / NFVi
     summary: >-
-      [pan-net.cloud](https://portal.pan-net.cloud/) is Deutsche Telekom's centralised
-      private cloud, built on OpenStack to host virtualised telco network
-      functions (NFVi/VNFs) and shared IT platforms for DT's national operators
-      across Europe.
+      Founded in Bratislava in 2015 to build Deutsche Telekom's
+      [pan-European network](https://www.telekom.com/en/newsroom/latest-updates/news/2016/8/deutsche-telekoms-pan-european-network-takes-shape):
+      an OpenStack cloud hosting virtualised network functions (NFVi/VNFs) and
+      shared IT platforms for DT's European operators. Now Deutsche Telekom Cloud
+      Services.
     roles:
       - id: pannot-paas
         title: Technical Lead & Cloud Infrastructure Engineer, IT PaaS
@@ -387,9 +386,8 @@ companies:
     location: Bratislava, Slovakia
     industry: B2B SaaS / CRM
     summary: >-
-      European engineering office for Box+Dice, an Australian B2B real-estate CRM
-      SaaS platform serving agencies across Australia and New Zealand (later
-      acquired by MRI Software).
+      Bratislava engineering office of Box+Dice, a Melbourne-based real-estate CRM
+      SaaS used by Australian agencies; acquired by MRI Software in 2021.
     roles:
       - id: boxdice-sre
         title: Lead Site Reliability Engineer / Senior Systems Engineer
@@ -441,8 +439,8 @@ companies:
     location: Cambridge, United Kingdom
     industry: Enterprise Software
     summary: >-
-      Citrix's UK R&D centre, building enterprise virtualisation, virtual desktop,
-      and application delivery products (XenDesktop, XenApp, XenServer).
+      Citrix's Cambridge R&D centre, working on the XenApp and XenDesktop
+      virtual application and desktop products and the XenServer hypervisor.
     roles:
       - id: citrix-test-cloud
         title: Senior Software Test Engineer, Engineering Productivity
