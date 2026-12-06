@@ -55,9 +55,10 @@ Jun 2025 – Present
   module catalogue that product squads use to provision their own regulated
   AWS environments in hours instead of weeks; 160+ product repositories now
   build on it.
-- Security guardrails: Governed Sentinel policy-as-code and short-lived
-  HashiCorp Vault credentials across 1,500+ Terraform Cloud workspaces, and
-  partnered on Amazon EKS modules and Harness IDP vending.
+- Golden paths that stay golden: Authored the Building Block template behind
+  84+ Terraform modules, an Issue-Ops engine that rolls its changes out as
+  reviewed PRs, and a Harness pipeline that vends workspaces governed from day
+  one by LeanIX and ServiceNow.
 - Audit-ready by default: Made compliance evidence a by-product of normal
   engineering: decisions live as reviewed ADRs, documentation is checked in
   CI, and the release pipeline design attaches signed evidence instead of

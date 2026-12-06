@@ -54,6 +54,7 @@ Principal engineer architecting self-service AWS platforms, compliance governanc
 • Automated the routine care of the module fleet, from secret-free PR checks and native terraform test to nightly RDS engine upgrades, so platform engineers spend their time on design, not chores.
 • Put coding agents to work inside deterministic Terraform and Harness pipelines, fenced by ADR, BDD, and TDD guardrails and a shared knowledge base; median PR merge time fell from 26 hours to 4.5.
 • Governed Sentinel policy-as-code and short-lived HashiCorp Vault credentials across 1,500+ Terraform Cloud workspaces, and partnered on Amazon EKS modules and Harness IDP vending.
+• Authored the Building Block template behind 84+ Terraform modules, an Issue-Ops engine that rolls its changes out as reviewed PRs, and a Harness pipeline that vends workspaces governed from day one by LeanIX and ServiceNow.
 
 LinkedIn role skills: Platform Engineering · Solution Architecture · Terraform · Amazon Web Services (AWS) · Go · Python · Kubernetes · DevSecOps · Harness · HashiCorp Vault
 

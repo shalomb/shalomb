@@ -79,6 +79,13 @@ companies:
               Governed Sentinel policy-as-code and short-lived HashiCorp Vault
               credentials across 1,500+ Terraform Cloud workspaces, and partnered on Amazon EKS
               modules and Harness IDP vending.
+          - id: takeda-golden-paths
+            lead: Golden paths that stay golden
+            tags: [platform, terraform, harness, idp, issue-ops, governance, compliance]
+            cv: >-
+              Authored the Building Block template behind 84+ Terraform modules, an Issue-Ops
+              engine that rolls its changes out as reviewed PRs, and a Harness pipeline that
+              vends workspaces governed from day one by LeanIX and ServiceNow.
         skills:
           - Solution Architecture
           - Platform Engineering
