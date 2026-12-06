@@ -792,6 +792,27 @@ def render_cv_html(
     )
 
     desk_bar_html = ""
+    prov = view.get("provenance") or {}
+    prov_btn = prov_html = ""
+    if include_desk and prov.get("body"):
+        prov_btn = (
+            '  <div class="desk-group">'
+            '<button class="desk-btn note" type="button" popovertarget="provenance">'
+            f'{html.escape(prov.get("button", "How this CV was created"))}</button>'
+            "</div>\n"
+        )
+        paras = "".join(
+            f"<p>{inline_md_to_html(para.strip())}</p>\n"
+            for para in prov["body"].split("\n\n")
+            if para.strip()
+        )
+        prov_html = (
+            '<div id="provenance" popover role="dialog" aria-labelledby="provenance-title">\n'
+            '<button class="close" type="button" popovertarget="provenance" '
+            'popovertargetaction="hide" aria-label="Close">&times;</button>\n'
+            f'<h2 id="provenance-title">{html.escape(prov.get("title", prov.get("button", "")))}</h2>\n'
+            f"{paras}</div>\n"
+        )
     toc_html = ""
     stamp_html = ""
     keys_html = ""
@@ -809,6 +830,7 @@ def render_cv_html(
             '    <a class="desk-btn" href="https://github.com/shalomb/shalomb/tree/main/cv" target="_blank" rel="noopener">GitHub</a>\n'
             '    <button class="desk-btn" id="theme-toggle" type="button">Theme: Auto</button>\n'
             "  </div>\n"
+            f"{prov_btn}"
             "</aside>\n"
         )
         toc_lis = "\n".join(
@@ -945,6 +967,7 @@ def render_cv_html(
         + "\n</main>\n"
         f"{stamp_html}"
         f"{keys_html}"
+        f"{prov_html}"
         f"{script_html}"
         "</body>\n"
         "</html>\n"

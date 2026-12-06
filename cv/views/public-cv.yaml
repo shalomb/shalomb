@@ -85,3 +85,29 @@ include_sections:
   - recommendations
   - hobbies
   - pgp_stamp
+
+# Web only: "How this CV was created" button in the desk rail opens this popover.
+# Paragraphs separated by blank lines. Keep repo names out: aggregates only.
+provenance:
+  button: How this CV was created
+  title: How this CV was created
+  body: |-
+    This CV was written with an AI coding agent, held to the same rule I apply to
+    platform work: a claim is a hypothesis until the code confirms it. The agent
+    walked the roughly 300 repositories I have committed to since 2011, reading
+    commit history, module structure, pipelines, tests and architecture decision
+    records, and rebuilt an evidence trail for each role and case study.
+
+    Raw signal needed judgement. Commit counts are a poor proxy for impact,
+    especially now that agents commit under my name, so they were treated as
+    pointers, never as achievements. Where git cannot answer, such as lead times
+    or review latency, or where the work predates the clones I still hold, the
+    agent's inferences were checked against my own records and the people I
+    worked with. I edited every line, and nothing here is something I could not
+    defend in a technical interview.
+
+    The CV is built the way I build platforms: canonical YAML as the single
+    source, generated views for web, PDF and LinkedIn, and automated gates for
+    confidentiality leaks, length budgets and ATS readability, with a checksum
+    manifest for every release. The source and its full history are public on
+    GitHub.
