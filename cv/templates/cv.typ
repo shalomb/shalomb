@@ -27,12 +27,12 @@
 #let masthead-facts = view.at("masthead_facts", default: ())
 
 // Palette - calm European executive broadsheet
-#let ink = rgb("#1A1D21")
-#let slate = rgb("#3E4752")
-#let mute = rgb("#606B77")
-#let accent = rgb("#0F5F73")
-#let rule = rgb("#D5DCE2")
-#let tint = rgb("#F4F7F8")
+#let ink = rgb("#221E1A")
+#let slate = rgb("#4E4740")
+#let mute = rgb("#7A7168")
+#let accent = rgb("#7A2E2E")
+#let rule = rgb("#E4DDD2")
+#let tint = rgb("#F8F3EE")
 
 #let sans-font = ("Nimbus Sans", "DejaVu Sans")
 #let serif-font = ("P052", "Libertinus Serif", "DejaVu Serif")
@@ -95,7 +95,7 @@
   spacing: 0.64em,
   marker: text(size: 8.2pt, fill: accent)[•],
 )
-#show link: it => underline(stroke: 0.35pt + rgb("#8DAEB8"), offset: 1.8pt, it)
+#show link: it => underline(stroke: 0.35pt + rgb("#C9A39C"), offset: 1.8pt, it)
 #show strong: set text(size: 0.94em, fill: ink)
 
 // Section heading - low letter-tracking (0.03em) so pdftotext & ATS never split words.
