@@ -241,6 +241,11 @@ def select_experience(
     return result
 
 
+def cv_shown(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Drop items marked `cv_hide: true`; they stay in the LinkedIn export."""
+    return [x for x in items if not x.get("cv_hide", False)]
+
+
 # ---------------------------------------------------------------------------
 # CV Markdown emitter (cv.md and bespoke cv-<req>.md)
 # ---------------------------------------------------------------------------
@@ -359,15 +364,18 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
                     else:
                         lines.append(f"- {b['cv']}")
                 lines.append("")
-                if role.get("skills"):
+                if role.get("skills") and view.get("role_skills", True):
                     lines.append(f"*Skills:* {', '.join(role['skills'])}")
                     lines.append("")
 
     if "open_source" in sections and creds.get("open_source"):
         lines.append("## Selected Open Source")
         lines.append("")
-        for repo in creds["open_source"]:
-            lines.append(f"- [{repo['name']}]({repo['url']}) ({repo['stack']}): {repo['summary']}")
+        for repo in cv_shown(creds["open_source"]):
+            if repo.get("url"):
+                lines.append(f"- [{repo['name']}]({repo['url']}) ({repo['stack']}): {repo['summary']}")
+            else:
+                lines.append(f"- {repo['name']} ({repo['stack']}): {repo['summary']}")
         lines.append("")
 
     if "skills" in sections:
@@ -405,7 +413,7 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
         for qgrp in creds["qualifications"]:
             lines.append(f"### {qgrp['group']}")
             lines.append("")
-            for item in qgrp["items"]:
+            for item in cv_shown(qgrp["items"]):
                 prefix = f"{item['prefix']} " if item.get("prefix") else ""
                 title = f"[{item['title']}]({item['url']})" if item.get("url") else item["title"]
                 lines.append(f"- {prefix}{title}, {item['date']}")
@@ -414,7 +422,7 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
     if "recommendations" in sections:
         lines.append("## Professional Recommendations")
         lines.append("")
-        for rec in creds["recommendations"]:
+        for rec in cv_shown(creds["recommendations"]):
             lines.append(f'> "{rec["quote"]}"')
             lines.append(">")
             lines.append(f"> {rec['author']}")
@@ -630,7 +638,7 @@ def render_cv_html(
                     else:
                         blis.append(f"<li>{bhtml}</li>")
                 sk_html = ""
-                if role.get("skills"):
+                if role.get("skills") and view.get("role_skills", True):
                     sk = ", ".join(inline_md_to_html(s) for s in role["skills"])
                     sk_html = f'<p class="skills-line"><strong>Skills:</strong> {sk}</p>'
                 cparts.append(
@@ -645,10 +653,14 @@ def render_cv_html(
 
     if "open_source" in sections_on and creds.get("open_source"):
         oss_blocks = []
-        for repo in creds["open_source"]:
+        for repo in cv_shown(creds["open_source"]):
+            if repo.get("url"):
+                title_html = f'<a href="{html.escape(repo["url"], quote=True)}"><strong>{html.escape(repo["name"])}</strong></a>'
+            else:
+                title_html = f'<strong>{html.escape(repo["name"])}</strong>'
             oss_blocks.append(
                 '<div class="rail-row oss-row">'
-                f'<div class="rail-left"><a href="{html.escape(repo["url"], quote=True)}"><strong>{html.escape(repo["name"])}</strong></a><br>'
+                f'<div class="rail-left">{title_html}<br>'
                 f'<span class="oss-stack">{html.escape(repo["stack"])}</span></div>'
                 f'<div><p>{inline_md_to_html(repo["summary"])}</p></div>'
                 "</div>"
@@ -700,7 +712,7 @@ def render_cv_html(
         q_blocks = []
         for qgrp in creds["qualifications"]:
             qitems = []
-            for item in qgrp["items"]:
+            for item in cv_shown(qgrp["items"]):
                 prefix = f"{html.escape(item['prefix'])} " if item.get("prefix") else ""
                 title = (
                     f'<a href="{html.escape(item["url"], quote=True)}">{html.escape(item["title"])}</a>'
@@ -720,7 +732,7 @@ def render_cv_html(
 
     if "recommendations" in sections_on:
         rec_blocks = []
-        for rec in creds["recommendations"]:
+        for rec in cv_shown(creds["recommendations"]):
             rec_blocks.append(
                 "<blockquote>\n"
                 f"&ldquo;{html.escape(rec['quote'])}&rdquo;\n"
@@ -1526,7 +1538,6 @@ def run_checks() -> int:
             "languages",
             "certifications-and-selected-training",
             "professional-recommendations",
-            "professional-profiles",
             "interests",
         ]:
             if f'id="{req_id}"' not in idx_html:

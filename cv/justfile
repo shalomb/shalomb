@@ -76,3 +76,18 @@ formats: views
 linkedin-sync: views
     @echo "Open: file://$(pwd)/linkedin-sync.html"
     @command -v xdg-open >/dev/null 2>&1 && xdg-open linkedin-sync.html || true
+
+# Build HTML + PDF and copy to ~/Downloads/cv-review for review
+review: views html pdf
+    mkdir -p ~/Downloads/cv-review
+    cp cv.html cv.pdf style.css ~/Downloads/cv-review/
+    @echo "Ready: ~/Downloads/cv-review/cv.{html,pdf}"
+
+# Rebuild review copies whenever sources, views, templates or styles change
+# (polls every 2s: inotify does not fire on the Parallels shared folder)
+review-watch:
+    last=""; while true; do \
+      cur="$(fd -t f -e yaml -e typ -e css -e py . source views templates toolkit style.css -E '*.local.yaml' -x stat -c '%n %Y' | sort | md5sum)"; \
+      if [ "$cur" != "$last" ]; then just review || true; last="$cur"; fi; \
+      sleep 2; \
+    done

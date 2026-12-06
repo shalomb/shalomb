@@ -60,7 +60,7 @@
 
 #set page(
   paper: "a4",
-  margin: (x: 17mm, top: 15.5mm, bottom: 16mm),
+  margin: (x: 17mm, top: 15mm, bottom: 15.5mm),
   footer: context [
     #set text(font: sans-font, size: 7.5pt, fill: mute)
     #line(length: 100%, stroke: 0.4pt + rule)
@@ -82,25 +82,26 @@
 
 #set text(
   font: sans-font,
-  size: 9.4pt,
-  fill: ink,
+  size: 9.0pt,
+  fill: slate,
   lang: "en",
   region: "GB",
 )
 
-#set par(leading: 0.76em, spacing: 0.64em, justify: false)
+#set par(leading: 0.68em, spacing: 0.62em, justify: false)
 #set list(
   indent: 0.15em,
   body-indent: 0.55em,
-  spacing: 0.56em,
+  spacing: 0.64em,
   marker: text(size: 8.2pt, fill: accent)[•],
 )
 #show link: it => underline(stroke: 0.35pt + rgb("#8DAEB8"), offset: 1.8pt, it)
+#show strong: set text(size: 0.94em, fill: ink)
 
 // Section heading - low letter-tracking (0.03em) so pdftotext & ATS never split words.
 #let section-head(title) = {
   v(11pt, weak: true)
-  block(breakable: false, sticky: true, width: 100%, below: 6pt)[
+  block(breakable: false, sticky: true, width: 100%, below: 7.5pt)[
     #text(font: sans-font, size: 8.8pt, weight: "bold", tracking: 0.03em, fill: accent)[#upper(title)]
     #v(2.5pt)
     #line(length: 100%, stroke: 0.8pt + ink)
@@ -179,48 +180,57 @@
   #section-head("Professional Experience")
   #let companies = select-experience(merge-private(career.companies, priv), view)
   #for (ci, comp) in companies.enumerate() [
-    #if ci > 0 {
-      v(7pt, weak: true)
-      line(length: 100%, stroke: 0.4pt + rule)
-      v(7pt, weak: true)
-    }
-    #let comp-block = [
-      #block(breakable: false, sticky: true, below: 4.5pt)[
-        #split-line(
-          if "url" in comp [
-            #text(font: serif-font, size: 11pt, weight: "bold", fill: ink)[#link(comp.url)[#comp.name]]
-          ] else [
-            #text(font: serif-font, size: 11pt, weight: "bold", fill: ink)[#comp.name]
-          ],
-          text(size: 8.1pt, fill: mute)[#comp.location | #comp.industry],
-        )
+    #let comp-above = if ci > 0 { 8.5pt } else { 0pt }
+    #let comp-header-inner = [
+      #if ci > 0 {
+        line(length: 100%, stroke: 0.4pt + rule)
+        v(5.5pt)
+      }
+      #split-line(
+        if "url" in comp [
+          #text(font: serif-font, size: 11pt, weight: "bold", fill: ink)[#link(comp.url)[#comp.name]]
+        ] else [
+          #text(font: serif-font, size: 11pt, weight: "bold", fill: ink)[#comp.name]
+        ],
+        text(size: 8.1pt, fill: mute)[#comp.location | #comp.industry],
+      )
+      #if "summary" in comp and comp.summary != "" [
+        #v(1.5pt)
+        #pad(x: 8pt, bottom: 1.25pt)[#text(size: 8.3pt, style: "italic", fill: slate)[#render-md(comp.summary)]]
       ]
+    ]
+    #let roles-content = [
       #for (ri, role) in comp.roles.enumerate() [
-        #if ri > 0 { v(6.5pt, weak: true) }
-        #let role-body = [
-          #block(breakable: false, sticky: true, spacing: 0pt)[
-            #split-line(
-              text(size: 9.3pt, weight: "bold", fill: accent)[#role.title],
-              text(size: 8.2pt, weight: "bold", fill: slate, number-width: "tabular")[#role.start - #role.end],
-            )
-          ]
-          #v(3.5pt)
+        #let role-above = if ri > 0 { 11pt } else { 7.5pt }
+        #let role-title-line = split-line(
+          text(size: 9.7pt, weight: "bold", fill: accent)[#role.title],
+          text(size: 8.2pt, weight: "bold", fill: slate, number-width: "tabular")[#role.start - #role.end],
+        )
+        #let role-bullets = [
           #for b in role.bullets [
             - #if bold-leads and "lead" in b [#strong[#b.lead:] #render-md(b.cv)] else [#render-md(b.cv)]
           ]
         ]
         #if role.bullets.len() <= 2 [
-          #block(breakable: false, width: 100%)[#role-body]
+          #block(breakable: false, width: 100%, above: role-above, below: 0pt)[
+            #block(breakable: false, sticky: true, above: 0pt, below: 8pt)[#role-title-line]
+            #role-bullets
+          ]
         ] else [
-          #role-body
+          #block(breakable: false, sticky: true, above: role-above, below: 8pt)[#role-title-line]
+          #role-bullets
         ]
       ]
     ]
     #let total-bullets = comp.roles.map(r => r.bullets.len()).sum()
     #if total-bullets <= 4 [
-      #block(breakable: false, width: 100%)[#comp-block]
+      #block(breakable: false, width: 100%, above: comp-above, below: 0pt)[
+        #block(breakable: false, sticky: true, above: 0pt, below: 0pt)[#comp-header-inner]
+        #roles-content
+      ]
     ] else [
-      #comp-block
+      #block(breakable: false, sticky: true, above: comp-above, below: 0pt)[#comp-header-inner]
+      #roles-content
     ]
   ]
 ]
@@ -229,15 +239,16 @@
 
 #if "open_source" in sections and "open_source" in creds and creds.open_source.len() > 0 [
   #section-head("Selected Open Source")
-  #for repo in creds.open_source [
-    - #strong[#link(repo.url)[#repo.name]] #text(size: 8.2pt, fill: accent)[(#repo.stack):] #text(fill: slate)[#render-md(repo.summary)]
+  #for repo in creds.open_source.filter(x => not x.at("cv_hide", default: false)) [
+    #let repo-label = if "url" in repo and repo.url != "" [#link(repo.url)[#repo.name]] else [#repo.name]
+    - #strong[#repo-label] #text(size: 8.2pt, fill: accent)[(#repo.stack):] #text(fill: slate)[#render-md(repo.summary)]
   ]
 ]
 
 // ---- Technical Skills (structured bulleted comma tokens for ATS) ----------
 
 #if "skills" in sections [
-  #block(breakable: false, width: 100%)[
+  #block(breakable: false, width: 100%, above: 11pt)[
     #section-head("Technical Skills")
     #for grp in creds.skills_groups [
       - #strong[#grp.heading:] #text(fill: slate)[#render-md(grp.body)]
@@ -275,7 +286,7 @@
 #if "qualifications" in sections [
   #section-head("Certifications and Selected Training")
   #for qgrp in creds.qualifications [
-    - #strong[#qgrp.group:] #qgrp.items.map(item => [#if "prefix" in item [#item.prefix ]#if "url" in item [#link(item.url)[#item.title]] else [#item.title] #text(size: 8.1pt, fill: mute)[(#item.date)]]).join([, ])
+    - #strong[#qgrp.group:] #qgrp.items.filter(x => not x.at("cv_hide", default: false)).map(item => [#if "prefix" in item [#item.prefix ]#if "url" in item [#link(item.url)[#item.title]] else [#item.title] #text(size: 8.1pt, fill: mute)[(#item.date)]]).join([, ])
   ]
 ]
 
@@ -283,7 +294,7 @@
 
 #if "recommendations" in sections [
   #section-head("Professional Recommendations")
-  #for rec in creds.recommendations [
+  #for rec in creds.recommendations.filter(x => not x.at("cv_hide", default: false)) [
     #block(
       breakable: false,
       width: 100%,
