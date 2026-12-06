@@ -245,11 +245,11 @@
   ]
 ]
 
-// ---- Technical Skills (structured bulleted comma tokens for ATS) ----------
+// ---- Skills (structured bulleted comma tokens for ATS) ----------
 
 #if "skills" in sections [
   #block(breakable: false, width: 100%, above: 11pt)[
-    #section-head("Technical Skills")
+    #section-head("Skills")
     #for grp in creds.skills_groups [
       - #strong[#grp.heading:] #text(fill: slate)[#render-md(grp.body)]
     ]

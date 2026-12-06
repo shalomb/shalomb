@@ -152,23 +152,23 @@ Early-career independent consulting covering office infrastructure, networking, 
 - [agent-skills](https://github.com/shalomb/agent-skills/tree/main/skills) (Python, Shell, Agent Skills Spec): Versioned, tested skills for AI coding agents ([agentskills.io](https://agentskills.io/specification) spec): how I keep agents inside guardrails in my own daily work.
 - [inji](https://github.com/shalomb/inji/releases) (Python, PyPI): Jinja2 renderer on [PyPI](https://pypi.org/project/inji/) for layered 12-factor configuration and DRY CI templates, maintained for over six years.
 
-## Technical Skills
+## Skills
 
-### Architecture, Compliance & AI
+### Platform & Architecture
 
-Solution Architecture, Platform Engineering, Site Reliability Engineering (SRE), Internal Developer Platforms (IDP), Regulated Cloud Compliance (auditability, policy-as-code, GxP), FinOps, Generative AI / LLM Workflows, Model Context Protocol (MCP), ADRs, BDD / Gherkin, Technical Leadership, Hiring & Mentoring, SAFe, Scrum
+Platform Engineering, Internal Developer Platforms (IDP), Golden Paths, Solution Architecture, Site Reliability Engineering (SRE), FinOps
 
-### Cloud & Containers
+### DevSecOps & Compliance
 
-Amazon Web Services (AWS), Amazon EKS, Amazon RDS, Amazon Bedrock, EC2, Lambda, S3, KMS, Kubernetes, Docker, Podman, Microsoft Azure, OpenStack, Apache CloudStack, VMware
+DevSecOps, Regulated Cloud Compliance (GxP), Policy as Code (Sentinel), Secrets Management (HashiCorp Vault), Infrastructure as Code (Terraform, Terraform Cloud), CI/CD (GitHub Actions, Harness)
 
-### IaC, CI/CD & DevSecOps
+### Leadership & Ownership
 
-Infrastructure as Code (IaC), CI/CD, DevSecOps, Terraform, OpenTofu, Terraform Cloud, Ansible, GitHub Actions, Harness IDP/CD, GitLab CI, GitOps, HashiCorp Vault, Sentinel Policy as Code, JFrog Artifactory, OIDC, Checkov, TFLint, Prometheus, Grafana, CloudWatch
+Technical Leadership, Platform Product Ownership, Architecture Decision Records (ADRs), Mentoring, Hiring, Inner Source
 
-### Software & Languages
+### Engineering
 
-Go, Python, Bash, Custom Terraform Providers, Pydantic SDKs, HCL Code Generation, Jinja2, pytest, mypy, ruff, REST APIs, Istio Service Mesh, Linux
+AWS (EKS, Lambda, RDS), Kubernetes, Serverless, Go, Python, Custom Terraform Providers, AI Coding Agents, TDD / BDD
 
 ## Education
 

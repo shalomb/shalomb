@@ -379,7 +379,7 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
         lines.append("")
 
     if "skills" in sections:
-        lines.append("## Technical Skills")
+        lines.append("## Skills")
         lines.append("")
         for grp in creds["skills_groups"]:
             lines.append(f"### {grp['heading']}")
@@ -683,7 +683,7 @@ def render_cv_html(
                 f'<div class="skills-line">{inline_md_to_html(creds["skills_footer"])}</div>'
                 "</div>"
             )
-        add_section("Technical Skills", "\n".join(sg_blocks))
+        add_section("Skills", "\n".join(sg_blocks))
 
     if "education" in sections_on:
         ed_blocks = []
@@ -1556,7 +1556,7 @@ def run_checks() -> int:
         for req_id in [
             "professional-experience",
             "selected-open-source",
-            "technical-skills",
+            "skills",
             "education",
             "languages",
             "certifications-and-selected-training",
@@ -1586,7 +1586,7 @@ def run_checks() -> int:
             expected_order = [
                 "PROFESSIONAL EXPERIENCE",
                 "SELECTED OPEN SOURCE",
-                "TECHNICAL SKILLS",
+                "SKILLS",
                 "EDUCATION",
                 "Sheffield Hallam University",
                 "LANGUAGES",
