@@ -3,18 +3,14 @@ title: Shalom Bhooshi
 pagetitle: Shalom Bhooshi - Principal Platform Engineer
 author: "[shalomb.id/story](https://shalomb.id/story/) ◦ [github.com/shalomb](https://github.com/shalomb) ◦ [linkedin.com/in/shalombhooshi](https://www.linkedin.com/in/shalombhooshi) ◦ [s.bhooshi@gmail.com](mailto:s.bhooshi@gmail.com)"
 abstract: >
-  I build the platforms that let engineers in large, regulated organisations
-  ship quickly without cutting corners. Over 20 years, from Citrix's private
-  test cloud to Deutsche Telekom's pan-European telco cloud and Takeda's
-  GxP-regulated AWS estate, I have worked as architect, hands-on engineer, and
-  mentor at once: setting the direction, writing the code that proves it, and
-  growing the people who keep it running. Today that means an internal
-  developer platform of Terraform infrastructure-as-code, DevSecOps
-  guardrails, and Kubernetes that some 300 product teams build on. My current
-  focus is compliance by design: product teams that build on the platform's
-  golden paths for cloud, DevOps, and infrastructure inherit regulatory (GxP)
-  controls by default. I am also putting coding agents to work inside
-  guardrails so they deliver verified results, not just more code.
+  I build platforms that let engineers in regulated enterprises ship fast
+  without cutting corners. Over 20 years, from Citrix and Deutsche Telekom's
+  pan-European telco cloud to Takeda's GxP-regulated AWS estate, I have been
+  architect, hands-on engineer, and mentor at once. Today that is an internal
+  developer platform (Terraform, DevSecOps guardrails, Kubernetes) that some
+  300 product teams build on. My focus: compliance by design, where teams on
+  our golden paths inherit GxP controls by default, and coding agents that
+  work inside guardrails to deliver verified results, not just more code.
 ---
 
 # Shalom Bhooshi
@@ -23,7 +19,7 @@ abstract: >
 
 Bratislava, Slovakia ◦ [shalomb.id/story](https://shalomb.id/story/) ◦ [github.com/shalomb](https://github.com/shalomb) ◦ [linkedin.com/in/shalombhooshi](https://www.linkedin.com/in/shalombhooshi) ◦ [s.bhooshi@gmail.com](mailto:s.bhooshi@gmail.com)
 
-I build the platforms that let engineers in large, regulated organisations ship quickly without cutting corners. Over 20 years, from Citrix's private test cloud to Deutsche Telekom's pan-European telco cloud and Takeda's GxP-regulated AWS estate, I have worked as architect, hands-on engineer, and mentor at once: setting the direction, writing the code that proves it, and growing the people who keep it running. Today that means an internal developer platform of Terraform infrastructure-as-code, DevSecOps guardrails, and Kubernetes that some 300 product teams build on. My current focus is compliance by design: product teams that build on the platform's golden paths for cloud, DevOps, and infrastructure inherit regulatory (GxP) controls by default. I am also putting coding agents to work inside guardrails so they deliver verified results, not just more code.
+I build platforms that let engineers in regulated enterprises ship fast without cutting corners. Over 20 years, from Citrix and Deutsche Telekom's pan-European telco cloud to Takeda's GxP-regulated AWS estate, I have been architect, hands-on engineer, and mentor at once. Today that is an internal developer platform (Terraform, DevSecOps guardrails, Kubernetes) that some 300 product teams build on. My focus: compliance by design, where teams on our golden paths inherit GxP controls by default, and coding agents that work inside guardrails to deliver verified results, not just more code.
 
 ## Selected Case Studies
 
