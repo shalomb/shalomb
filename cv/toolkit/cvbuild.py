@@ -464,13 +464,13 @@ _DESK_SCRIPT = """<script data-cfasync="false">
   var tbtn = document.getElementById('theme-toggle');
   if (tbtn) {
     var modes = ['auto', 'light', 'dark'];
-    var labels = { auto: 'Theme: Auto', light: 'Theme: Light', dark: 'Theme: Dark' };
+    var themeLabels = { auto: 'Theme: Auto', light: 'Theme: Light', dark: 'Theme: Dark' };
     var saved = localStorage.getItem('cv-theme') || 'auto';
     var idx = Math.max(0, modes.indexOf(saved));
     function applyTheme(m) {
       if (m === 'auto') root.removeAttribute('data-theme');
       else root.setAttribute('data-theme', m);
-      tbtn.textContent = labels[m];
+      tbtn.textContent = themeLabels[m];
     }
     applyTheme(modes[idx]);
     tbtn.addEventListener('click', function () {
