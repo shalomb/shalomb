@@ -7,10 +7,11 @@ abstract: >
   without cutting corners. Over 20 years, from Citrix and Deutsche Telekom's
   pan-European telco cloud to Takeda's GxP-regulated AWS estate, I have been
   architect, hands-on engineer, and mentor at once. Today that is an internal
-  developer platform (Terraform, DevSecOps guardrails, Kubernetes) that some
-  300 product teams build on. My focus: compliance by design, where teams on
-  our golden paths inherit GxP controls by default, and coding agents that
-  work inside guardrails to deliver verified results, not just more code.
+  developer platform (AWS, Kubernetes, Serverless, Terraform, DevSecOps
+  guardrails) that some 300 product teams build on. My focus: compliance by
+  design, where teams on our golden paths inherit GxP controls by default, and
+  coding agents that work inside guardrails to deliver verified results, not
+  just more code.
 ---
 
 # Shalom Bhooshi
@@ -19,7 +20,7 @@ abstract: >
 
 Bratislava, Slovakia ◦ [shalomb.id/story](https://shalomb.id/story/) ◦ [github.com/shalomb](https://github.com/shalomb) ◦ [linkedin.com/in/shalombhooshi](https://www.linkedin.com/in/shalombhooshi) ◦ [s.bhooshi@gmail.com](mailto:s.bhooshi@gmail.com)
 
-I build platforms that let engineers in regulated enterprises ship fast without cutting corners. Over 20 years, from Citrix and Deutsche Telekom's pan-European telco cloud to Takeda's GxP-regulated AWS estate, I have been architect, hands-on engineer, and mentor at once. Today that is an internal developer platform (Terraform, DevSecOps guardrails, Kubernetes) that some 300 product teams build on. My focus: compliance by design, where teams on our golden paths inherit GxP controls by default, and coding agents that work inside guardrails to deliver verified results, not just more code.
+I build platforms that let engineers in regulated enterprises ship fast without cutting corners. Over 20 years, from Citrix and Deutsche Telekom's pan-European telco cloud to Takeda's GxP-regulated AWS estate, I have been architect, hands-on engineer, and mentor at once. Today that is an internal developer platform (AWS, Kubernetes, Serverless, Terraform, DevSecOps guardrails) that some 300 product teams build on. My focus: compliance by design, where teams on our golden paths inherit GxP controls by default, and coding agents that work inside guardrails to deliver verified results, not just more code.
 
 ## Selected Case Studies
 
