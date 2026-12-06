@@ -17,21 +17,24 @@ seo_description: >-
 
 abstract: >-
   I build the platforms that let engineers in large, regulated organisations ship
-  quickly without cutting corners. For two decades, from Citrix's private test cloud
-  to Deutsche Telekom's telco cloud and Takeda's GxP-regulated AWS estate, I have
-  worked as architect, hands-on engineer, and mentor at once: setting the direction,
-  writing the code that proves it, and growing the people who keep it running. My
-  current focus is making compliance a by-product of good engineering, and putting
-  coding agents to work inside guardrails so they deliver verified results, not just
-  more code.
+  quickly without cutting corners. Over 20 years, from Citrix's private test cloud
+  to Deutsche Telekom's pan-European telco cloud and Takeda's GxP-regulated AWS
+  estate, I have worked as architect, hands-on engineer, and mentor at once: setting
+  the direction, writing the code that proves it, and growing the people who keep it
+  running. Today that means an internal developer platform of Terraform
+  infrastructure-as-code, DevSecOps guardrails, and Kubernetes that some 300 product
+  teams build on. My current focus is making compliance a by-product of good
+  engineering, and putting coding agents to work inside guardrails so they deliver
+  verified results, not just more code.
 
 pillars_heading: Selected Case Studies
 pillars:
   - label: Regulated lead time (Takeda)
     text: >-
       New AWS infrastructure in a GxP-regulated estate took about three months to
-      approve and build. I standardised delivery on self-service build tooling with the
-      compliance checks built into the default path. Lead time fell to 19 days.
+      approve and build, for some 300 product teams across nine business units. I
+      standardised delivery on self-service build tooling with the compliance checks
+      built into the default path. Lead time fell to 19 days.
   - label: Agents inside guardrails (Takeda)
     text: >-
       Review was the bottleneck, and agent-written code raised the risk. I put coding
@@ -41,7 +44,7 @@ pillars:
   - label: Compliance without friction (Takeda)
     text: >-
       A CMDB-compliance mandate put credentials into every Terraform plan. I wrote a Go
-      Terraform provider, tested it against the application estate, then reshaped it into
+      Terraform provider, tested it against more than 1,000 applications, then reshaped it into
       a sharded control plane. Plans now stay compliant, run offline, and need no
       credentials.
 
@@ -67,8 +70,8 @@ roles:
   - id: accenture-architect
   - id: pannot-paas
   - id: pannot-nfvi-devops
+  - id: pannot-orchestration
   - id: boxdice-sre
-    bullet_ids: [boxdice-sre-saas, boxdice-aws-migration]
   - id: citrix-test-cloud
     bullet_ids: [citrix-test-aas, citrix-vizor-factory]
   - id: freelancer-it

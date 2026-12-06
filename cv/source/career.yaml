@@ -29,14 +29,14 @@ companies:
             cv: >-
               Built the self-service Terraform module catalogue that product squads use
               to provision their own regulated AWS environments in hours instead of
-              weeks, and that the squads now maintain themselves.
+              weeks; 160+ product repositories now build on it.
           - id: takeda-seed-mentor
             lead: Growing maintainers
             tags: [leadership, mentoring, culture, go, python, platform]
             cv: >-
               Mentored distributed engineers in cloud architecture, Go, and Python until
-              the shared platform repositories were owned and extended by the squads
-              that use them, not by a central team.
+              the shared platform repositories were owned by the squads that use them:
+              75+ engineers now maintain and extend them, not a central team.
           - id: takeda-architecture-governance
             lead: Audit-ready by default
             tags: [architecture, governance, compliance, adr, ci-cd]
@@ -55,9 +55,9 @@ companies:
             lead: Brownfield migration
             tags: [python, terraform, aws, migration, modernisation, bdd]
             cv: >-
-              Directed a distributed CloudFormation-to-Terraform migration of regulated
-              applications, with Python discovery and generation tooling that imported
-              744 live AWS resources without destroying one.
+              Directed a distributed CloudFormation-to-Terraform migration of 19
+              regulated applications, with Python discovery and generation tooling that
+              imported 744 live AWS resources without destroying one.
           - id: takeda-pr-gates
             lead: Fleet upkeep
             tags: [iac, platform, quality, ci-cd, governance, rds, aws]
@@ -77,7 +77,7 @@ companies:
             tags: [security, compliance, terraform, vault, harness, github-actions, eks, kubernetes]
             cv: >-
               Governed Sentinel policy-as-code and short-lived HashiCorp Vault
-              credentials across the Terraform Cloud estate, and partnered on Amazon EKS
+              credentials across 1,500+ Terraform Cloud workspaces, and partnered on Amazon EKS
               modules and Harness IDP vending.
         skills:
           - Solution Architecture
@@ -163,8 +163,8 @@ companies:
             tags: [iac, terraform, governance, ci-cd]
             cv: >-
               Wrote the foundational Terraform modules, release pipelines, and
-              governance baselines that became the default starting point for new
-              solution repositories.
+              governance baselines that became the default starting point for solution
+              repositories across nine business units.
           - id: takeda-python-quality
             lead: Quality gates
             tags: [python, quality, testing, ci-cd]
@@ -176,7 +176,7 @@ companies:
             tags: [leadership, hiring, mentoring, culture, onboarding]
             cv: >-
               Hired cloud engineers and rebuilt onboarding around peer review and
-              psychological safety; new engineers became productive in half the time.
+              psychological safety; ramp-up time halved, from 6-8 weeks to 3-4.
         skills:
           - AWS (EC2, EKS, RDS, Serverless)
           - Kubernetes
@@ -243,7 +243,7 @@ companies:
             tags: [aws, ai, ml, architecture, iac, devsecops, finops, leadership]
             cv: >-
               Designed the AWS and Kubeflow platform (EKS, SageMaker, Lambda, Terraform)
-              behind an anomaly-detection ML accelerator, inside a small
+              behind an anomaly-detection ML accelerator, inside an 11-person
               cross-functional product team.
           - id: accenture-product-committee
             lead: Product governance
@@ -358,8 +358,9 @@ companies:
             lead: VNF orchestration
             tags: [openstack, orchestration, python, ansible]
             cv: >-
-              Created a custom VNF lifecycle orchestrator automating instantiation, upgrades,
-              auto-healing, and scaling on OpenStack and OpenContrail (Python, Ansible, TOSCA).
+              Developed the orchestrator that deployed, upgraded, healed, and scaled
+              virtual network functions on OpenStack and OpenContrail (Python, Ansible,
+              TOSCA).
         skills:
           - OpenStack
           - OpenContrail
@@ -393,9 +394,9 @@ companies:
             lead: Cross-timezone SRE
             tags: [sre, aws, security, ci-cd, finops, leadership]
             cv: >-
-              Kept a CRM SaaS platform for Australian and New Zealand estate agencies
-              available and secure from Central Europe, across a nine-hour time
-              difference.
+              Kept a CRM SaaS platform for 250+ Australian and New Zealand estate
+              agencies available and secure from Central Europe, across a nine-hour
+              time difference.
           - id: boxdice-aws-migration
             lead: Datacenter to AWS
             tags: [aws, migration, terraform, ansible, security, finops]
@@ -406,8 +407,8 @@ companies:
             lead: Strategy & hiring
             tags: [leadership, hiring, mentoring, sre]
             cv: >-
-              Advised the executive committee on systems strategy and budgets while owning
-              hiring, mentoring, QA governance, and L2/L3 post-mortems.
+              Advised the executive committee on systems strategy and budget, and owned
+              hiring, mentoring, and blameless post-mortems for production incidents.
         skills:
           - SRE
           - AWS
@@ -452,14 +453,14 @@ companies:
             tags: [private-cloud, platform, devex, automation, quality, virtualization, architecture]
             cv: >-
               Ran `OneLab`, a self-service private cloud (Apache CloudStack, XenServer)
-              on which Citrix engineering teams tested desktop products continuously:
-              platform engineering before it had the name.
+              on which 65+ Citrix engineering teams tested desktop products
+              continuously: platform engineering before it had the name.
           - id: citrix-vizor-factory
             lead: OS image factory
             tags: [automation, virtualization, platform, powershell, linux]
             cv: >-
-              Created `vizor`, an image factory that produced hundreds of Windows and
-              Enterprise Linux test images on demand for XenServer, VMware, Hyper-V, and CloudStack.
+              Created `vizor`, an image factory that produced 800+ Windows and
+              Enterprise Linux OS combinations on demand for XenServer, VMware, Hyper-V, and CloudStack.
           - id: citrix-automation-lab
             lead: Automation & lab ops
             tags: [leadership, automation, networking, linux, perl]

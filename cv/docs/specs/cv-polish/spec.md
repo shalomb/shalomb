@@ -21,7 +21,8 @@ cannot see fit in 10 s.
 
 ## Rules
 
-- Proof points use consequence voice. Felt numbers only; max 1 per bullet; approx 1 bullet in 3 has a number. No raw repo/module/workflow counts.
+- Proof points use consequence voice. Felt numbers only; max 1 per bullet; approx 1 bullet in 3 has a number. No raw module/workflow/document counts.
+- Scope numbers are allowed as plain context, never as adjectives: people, teams, business units, applications, or workspaces served (e.g. "some 300 product teams"). They answer "how big?" for recruiters and ATS without boasting. Every one is sourced from earlier CV versions or employer records.
 - Total <= 3 pages; page 1 alone carries the case.
 - cv.md is master; LinkedIn syncs after.
 - Per-application change: summary's last line only, in `applications/`.
