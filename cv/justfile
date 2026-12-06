@@ -83,8 +83,9 @@ review: views html pdf copy-review
 # Copy built artefacts to ~/Downloads/cv-review (runs on every `just all`)
 copy-review:
     mkdir -p ~/Downloads/cv-review
-    cp cv.md cv.html cv.pdf style.css linkedin-raw.md ~/Downloads/cv-review/
-    @echo "Ready: ~/Downloads/cv-review/cv.{pdf,html,md}"
+    if command -v pandoc >/dev/null; then make -s docx odt rtf txt in_file=cv.md 2>/dev/null; fi
+    cp cv.md cv.html cv.pdf cv.docx cv.odt cv.rtf cv.txt style.css linkedin-raw.md SHA256SUMS ~/Downloads/cv-review/
+    @echo "Ready: ~/Downloads/cv-review/cv.{pdf,html,md,docx,odt,rtf,txt}"
 
 # Rebuild review copies whenever sources, views, templates or styles change
 # (polls every 2s: inotify does not fire on the Parallels shared folder)
