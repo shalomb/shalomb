@@ -103,7 +103,7 @@ companies:
           - HashiCorp Vault
 
       - id: takeda-devsecops
-        title: Cloud DevOps Lead Engineer, DevSecOps
+        title: Cloud DevOps Lead Engineer, Cloud and DevSecOps Platforms
         start: Apr 2025
         end: Jun 2025
         location: Bratislava, Slovakia
@@ -274,7 +274,7 @@ companies:
     location: Bratislava, Slovakia
     industry: Telco Cloud / NFVi
     summary: >-
-      [pan-net.cloud](https://pan-net.cloud/) is Deutsche Telekom's centralised
+      [pan-net.cloud](https://portal.pan-net.cloud/) is Deutsche Telekom's centralised
       private cloud, built on OpenStack to host virtualised telco network
       functions (NFVi/VNFs) and shared IT platforms for DT's national operators
       across Europe.
@@ -376,7 +376,7 @@ companies:
   - id: boxdice
     name: Box+Dice (BDSK)
     linkedin_name: Box+Dice
-    url: https://www.mrisoftware.com/au/products/box-and-dice-real-estate-crm/
+    url: https://www.mrisoftware.com/au/products/box-and-dice
     location: Bratislava, Slovakia
     industry: B2B SaaS / CRM
     summary: >-
@@ -430,7 +430,7 @@ companies:
   - id: citrix
     name: Citrix Systems UK Ltd
     linkedin_name: Citrix Systems
-    url: https://www.citrix.com/
+    url: https://www.citrix.com/solutions/hdx
     location: Cambridge, United Kingdom
     industry: Enterprise Software
     summary: >-
@@ -487,7 +487,7 @@ companies:
     location: Greater London, United Kingdom
     industry: SMB Infrastructure & Web
     summary: >-
-      Early-career independent consulting covering hands-on office infrastructure,
+      Early-career independent consulting covering office infrastructure,
       networking, and Linux web hosting for small and medium business clients.
     roles:
       - id: freelancer-it

@@ -38,7 +38,7 @@ Bratislava, Slovakia ◦ Regulated Enterprise / Biopharma
 
 [Takeda Innovation Capability Solutions and Services](https://www.takeda.com/sk-sk/who-we-are/icc/) is Takeda's Bratislava innovation centre, delivering data, digital, and GxP-regulated cloud platforms across the biopharma group's global manufacturing, quality, and R&D teams.
 
-#### Senior Platform Engineering Manager (Principal-level platform architect and engineer)
+#### Senior Platform Engineering Manager (Principal-level platform architect and engineer), Global Supply Chain AI and Data
 
 *Jun 2025 – Present*
 
@@ -49,7 +49,7 @@ Bratislava, Slovakia ◦ Regulated Enterprise / Biopharma
 - **Fleet upkeep:** Automated the routine care of the module fleet, from secret-free PR checks and native `terraform test` to nightly RDS engine upgrades, so platform engineers spend their time on design, not chores.
 - **Growing maintainers:** Mentored distributed engineers in cloud architecture, Go, and Python until the shared platform repositories were owned by the squads that use them: 75+ engineers now maintain and extend them, not a central team.
 
-#### Cloud DevOps Lead Engineer, DevSecOps
+#### Cloud DevOps Lead Engineer, Cloud and DevSecOps Platforms
 
 *Apr 2025 – Jun 2025*
 
@@ -88,7 +88,7 @@ The [Accenture Danubia Advanced Technology Center](https://www.accenture.com/ie-
 
 Bratislava, Slovakia ◦ Telco Cloud / NFVi
 
-[pan-net.cloud](https://pan-net.cloud/) is Deutsche Telekom's centralised private cloud, built on OpenStack to host virtualised telco network functions (NFVi/VNFs) and shared IT platforms for DT's national operators across Europe.
+[pan-net.cloud](https://portal.pan-net.cloud/) is Deutsche Telekom's centralised private cloud, built on OpenStack to host virtualised telco network functions (NFVi/VNFs) and shared IT platforms for DT's national operators across Europe.
 
 #### Technical Lead & Cloud Infrastructure Engineer, IT PaaS
 
@@ -109,7 +109,7 @@ Bratislava, Slovakia ◦ Telco Cloud / NFVi
 
 - **VNF orchestration:** Developed the orchestrator that deployed, upgraded, healed, and scaled virtual network functions on OpenStack and OpenContrail (Python, Ansible, TOSCA).
 
-### [Box+Dice (BDSK)](https://www.mrisoftware.com/au/products/box-and-dice-real-estate-crm/)
+### [Box+Dice (BDSK)](https://www.mrisoftware.com/au/products/box-and-dice)
 
 Bratislava, Slovakia ◦ B2B SaaS / CRM
 
@@ -123,7 +123,7 @@ European engineering office for Box+Dice, an Australian B2B real-estate CRM SaaS
 - **Datacenter to AWS:** Moved production from XenServer clusters to AWS with Terraform and Ansible, making releases more reliable and costs visible.
 - **Strategy & hiring:** Advised the executive committee on systems strategy and budget, and owned hiring, mentoring, and blameless post-mortems for production incidents.
 
-### [Citrix Systems UK Ltd](https://www.citrix.com/)
+### [Citrix Systems UK Ltd](https://www.citrix.com/solutions/hdx)
 
 Cambridge, United Kingdom ◦ Enterprise Software
 
@@ -140,7 +140,7 @@ Citrix's UK R&D centre, building enterprise virtualisation, virtual desktop, and
 
 Greater London, United Kingdom ◦ SMB Infrastructure & Web
 
-Early-career independent consulting covering hands-on office infrastructure, networking, and Linux web hosting for small and medium business clients.
+Early-career independent consulting covering office infrastructure, networking, and Linux web hosting for small and medium business clients.
 
 #### Independent IT & Network Consultant
 
@@ -156,6 +156,10 @@ Early-career independent consulting covering hands-on office infrastructure, net
 
 ## Technical Skills
 
+### Architecture, Compliance & AI
+
+Solution Architecture, Platform Engineering, Site Reliability Engineering (SRE), Internal Developer Platforms (IDP), Regulated Cloud Compliance (auditability, policy-as-code, GxP), FinOps, Generative AI / LLM Workflows, Model Context Protocol (MCP), ADRs, BDD / Gherkin, Technical Leadership, Hiring & Mentoring, SAFe, Scrum
+
 ### Cloud & Containers
 
 Amazon Web Services (AWS), Amazon EKS, Amazon RDS, Amazon Bedrock, EC2, Lambda, S3, KMS, Kubernetes, Docker, Podman, Microsoft Azure, OpenStack, Apache CloudStack, VMware
@@ -167,10 +171,6 @@ Infrastructure as Code (IaC), CI/CD, DevSecOps, Terraform, OpenTofu, Terraform C
 ### Software & Languages
 
 Go, Python, Bash, Custom Terraform Providers, Pydantic SDKs, HCL Code Generation, Jinja2, pytest, mypy, ruff, REST APIs, Istio Service Mesh, Linux
-
-### Architecture, Compliance & AI
-
-Solution Architecture, Platform Engineering, Site Reliability Engineering (SRE), Internal Developer Platforms (IDP), Regulated Cloud Compliance (auditability, policy-as-code, GxP), FinOps, Generative AI / LLM Workflows, Model Context Protocol (MCP), ADRs, BDD / Gherkin, Technical Leadership, Hiring & Mentoring, SAFe, Scrum
 
 ## Education
 

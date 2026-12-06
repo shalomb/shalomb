@@ -57,7 +57,7 @@ Principal engineer architecting self-service AWS platforms, compliance governanc
 
 LinkedIn role skills: Platform Engineering · Solution Architecture · Terraform · Amazon Web Services (AWS) · Go · Python · Kubernetes · DevSecOps · Harness · HashiCorp Vault
 
-#### Cloud DevOps Lead Engineer, DevSecOps
+#### Cloud DevOps Lead Engineer, Cloud and DevSecOps Platforms
 Apr 2025 – Jun 2025 · Bratislava, Slovakia
 
 • Stood up Harness IDP/CD on Amazon EKS with Terraform Cloud workspace vending and Vault JWT auth, so a new squad gets a governed, PR-validated workspace by asking for one.

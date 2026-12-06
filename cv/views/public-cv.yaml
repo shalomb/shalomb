@@ -51,7 +51,7 @@ pillars:
 # The three case studies above are not repeated as bullets below.
 roles:
   - id: takeda-principal
-    title: "Senior Platform Engineering Manager (Principal-level platform architect and engineer)"
+    title: "Senior Platform Engineering Manager (Principal-level platform architect and engineer), Global Supply Chain AI and Data"
     bullet_ids:
       - takeda-iac-catalogue
       - takeda-architecture-governance
