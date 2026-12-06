@@ -29,32 +29,37 @@ pillars_heading: Selected Case Studies
 pillars:
   - label: Regulated lead time (Takeda)
     text: >-
-      New AWS infrastructure in a GxP-regulated estate took about three months to
-      approve and build, for some 300 product teams across nine business units. I
-      standardised delivery on self-service build tooling with the compliance checks
-      built into the default path. Lead time fell to 19 days.
-  - label: Agents inside guardrails (Takeda)
+      In a GxP estate serving some 300 product teams across nine business units, new
+      AWS infrastructure took about three months to approve and build. I moved delivery
+      onto self-service build tooling with the compliance checks in the default path, so
+      approval arrives with the build. Lead time fell to 19 days.
+  - label: Golden paths that stay golden (Takeda)
     text: >-
-      Review was the bottleneck, and agent-written code raised the risk. I put coding
-      agents inside deterministic Terraform and Harness pipelines, fenced by ADR, BDD,
-      and TDD guardrails. Median PR merge time fell from 26 hours to 4.5, with no
-      control loosened.
+      84+ Terraform Building Blocks had drifted from their template over the years, so
+      every fix meant 84 fixes. I made the template the single statement of intent and
+      built an Issue-Ops engine that turns one reviewed change into pull requests across
+      the fleet, each gated by the same checks.
   - label: Compliance without friction (Takeda)
     text: >-
-      A CMDB-compliance mandate put credentials into every Terraform plan. I wrote a Go
-      Terraform provider, tested it against more than 1,000 applications, then reshaped it into
-      a sharded control plane. Plans now stay compliant, run offline, and need no
-      credentials.
+      A CMDB mandate meant every Terraform plan had to read ServiceNow and LeanIX, with
+      credentials spread across hundreds of workspaces. I wrote a Go Terraform provider,
+      proved it on 1,025 applications and a 75-application pilot, then designed a sharded
+      control plane that holds the credentials in one place and lets plans run offline.
+  - label: Agents inside guardrails (Takeda)
+    text: >-
+      Agents made code cheap and review the bottleneck. I put coding agents inside
+      deterministic Terraform and Harness pipelines, fenced by ADRs, BDD specs, and TDD,
+      so reviewers check intent rather than syntax. Median PR merge time fell from 26
+      hours to 4.5, with no control loosened.
 
-# The three case studies above are not repeated as bullets below.
+# The four case studies above are not repeated as bullets below.
 roles:
   - id: takeda-principal
     title: "Senior Platform Engineering Manager (Principal-level platform architect and engineer), Global Supply Chain AI and Data"
     bullet_ids:
-      # Arc: build it, keep every path on it governed, make it provable, bring legacy onto it,
+      # Arc: build it, make it provable, bring legacy onto it,
       # keep it cheap to run, hand it to the people who use it.
       - takeda-iac-catalogue
-      - takeda-golden-paths
       - takeda-architecture-governance
       - takeda-cfn-migration
       - takeda-pr-gates

@@ -24,9 +24,10 @@ I build platforms that let engineers in regulated enterprises ship fast without 
 
 ## Selected Case Studies
 
-- **Regulated lead time (Takeda):** New AWS infrastructure in a GxP-regulated estate took about three months to approve and build, for some 300 product teams across nine business units. I standardised delivery on self-service build tooling with the compliance checks built into the default path. Lead time fell to 19 days.
-- **Agents inside guardrails (Takeda):** Review was the bottleneck, and agent-written code raised the risk. I put coding agents inside deterministic Terraform and Harness pipelines, fenced by ADR, BDD, and TDD guardrails. Median PR merge time fell from 26 hours to 4.5, with no control loosened.
-- **Compliance without friction (Takeda):** A CMDB-compliance mandate put credentials into every Terraform plan. I wrote a Go Terraform provider, tested it against more than 1,000 applications, then reshaped it into a sharded control plane. Plans now stay compliant, run offline, and need no credentials.
+- **Regulated lead time (Takeda):** In a GxP estate serving some 300 product teams across nine business units, new AWS infrastructure took about three months to approve and build. I moved delivery onto self-service build tooling with the compliance checks in the default path, so approval arrives with the build. Lead time fell to 19 days.
+- **Golden paths that stay golden (Takeda):** 84+ Terraform Building Blocks had drifted from their template over the years, so every fix meant 84 fixes. I made the template the single statement of intent and built an Issue-Ops engine that turns one reviewed change into pull requests across the fleet, each gated by the same checks.
+- **Compliance without friction (Takeda):** A CMDB mandate meant every Terraform plan had to read ServiceNow and LeanIX, with credentials spread across hundreds of workspaces. I wrote a Go Terraform provider, proved it on 1,025 applications and a 75-application pilot, then designed a sharded control plane that holds the credentials in one place and lets plans run offline.
+- **Agents inside guardrails (Takeda):** Agents made code cheap and review the bottleneck. I put coding agents inside deterministic Terraform and Harness pipelines, fenced by ADRs, BDD specs, and TDD, so reviewers check intent rather than syntax. Median PR merge time fell from 26 hours to 4.5, with no control loosened.
 
 ## Professional Experience
 
@@ -34,16 +35,15 @@ I build platforms that let engineers in regulated enterprises ship fast without 
 
 Bratislava, Slovakia ◦ Regulated Enterprise / Biopharma
 
-[Takeda Innovation Capability Solutions and Services](https://www.takeda.com/sk-sk/who-we-are/icc/) is Takeda's Bratislava innovation centre, delivering data, digital, and GxP-regulated cloud platforms across the biopharma group's global manufacturing, quality, and R&D teams.
+Takeda's Bratislava [Innovation Capability Center](https://jobs.takeda.com/en/innovation-capability-centers), one of five global ICC hubs, delivering data, digital, and cloud platforms to the biopharma group, including its GxP-regulated estate.
 
 #### Senior Platform Engineering Manager (Principal-level platform architect and engineer), Global Supply Chain AI and Data
 
 *Jun 2025 – Present*
 
 - **Self-service Internal Developer Platform:** Built the self-service Terraform module catalogue that product squads use to provision their own regulated AWS environments in hours instead of weeks; 160+ product repositories now build on it.
-- **Golden paths that stay golden:** Authored the Building Block template behind 84+ Terraform modules, an Issue-Ops engine that rolls its changes out as reviewed PRs, and a Harness pipeline that vends workspaces governed from day one by LeanIX and ServiceNow.
 - **Audit-ready by default:** Made compliance evidence a by-product of normal engineering: decisions live as reviewed ADRs, documentation is checked in CI, and the release pipeline design attaches signed evidence instead of manual sign-off packs.
-- **Brownfield migration:** Directed a distributed CloudFormation-to-Terraform migration of 19 regulated applications, with Python discovery and generation tooling that imported 744 live AWS resources without destroying one.
+- **Brownfield migration:** Directing a distributed CloudFormation-to-Terraform migration of 20 regulated applications, with Python discovery and generation tooling that imports nothing until its plan shows zero destroys.
 - **Fleet upkeep:** Automated the routine care of the module fleet, from secret-free PR checks and native `terraform test` to nightly RDS engine upgrades, so platform engineers spend their time on design, not chores.
 - **Growing maintainers:** Mentored distributed engineers in cloud architecture, Go, and Python until the shared platform repositories were owned by the squads that use them: 75+ engineers now maintain and extend them, not a central team.
 
@@ -67,7 +67,7 @@ Bratislava, Slovakia ◦ Regulated Enterprise / Biopharma
 
 Bratislava, Slovakia ◦ Enterprise Consulting
 
-The [Accenture Danubia Advanced Technology Center](https://www.accenture.com/ie-en/services/technology/delivery-centers) is a regional engineering hub building cloud migrations and enterprise software for international clients across Europe.
+Accenture's Bratislava technology delivery centre, building cloud migrations and enterprise software for clients across Europe.
 
 #### DevOps Lead, Global Travel & Expenses Platform
 
@@ -82,11 +82,11 @@ The [Accenture Danubia Advanced Technology Center](https://www.accenture.com/ie-
 - **Cloud & ML architecture:** Designed the AWS and Kubeflow platform (EKS, SageMaker, Lambda, Terraform) behind an anomaly-detection ML accelerator, inside an 11-person cross-functional product team.
 - **Product governance:** Sat on the product steering committee, shaping cloud security, FinOps controls, backlog priorities, and client architecture proposals.
 
-### [Deutsche Telekom Pan-Net](https://www.telekom.com/en/media/details/the-pan-european-network-pan-net--442220)
+### [Deutsche Telekom Pan-Net](https://www.telekom.com/en/newsroom/latest-updates/news/2016/8/deutsche-telekoms-pan-european-network-takes-shape)
 
 Bratislava, Slovakia ◦ Telco Cloud / NFVi
 
-[pan-net.cloud](https://portal.pan-net.cloud/) is Deutsche Telekom's centralised private cloud, built on OpenStack to host virtualised telco network functions (NFVi/VNFs) and shared IT platforms for DT's national operators across Europe.
+Founded in Bratislava in 2015 to build Deutsche Telekom's [pan-European network](https://www.telekom.com/en/newsroom/latest-updates/news/2016/8/deutsche-telekoms-pan-european-network-takes-shape): an OpenStack cloud hosting virtualised network functions (NFVi/VNFs) and shared IT platforms for DT's European operators. Now Deutsche Telekom Cloud Services.
 
 #### Technical Lead & Cloud Infrastructure Engineer, IT PaaS
 
@@ -111,7 +111,7 @@ Bratislava, Slovakia ◦ Telco Cloud / NFVi
 
 Bratislava, Slovakia ◦ B2B SaaS / CRM
 
-European engineering office for Box+Dice, an Australian B2B real-estate CRM SaaS platform serving agencies across Australia and New Zealand (later acquired by MRI Software).
+Bratislava engineering office of Box+Dice, a Melbourne-based real-estate CRM SaaS used by Australian agencies; acquired by MRI Software in 2021.
 
 #### Lead Site Reliability Engineer / Senior Systems Engineer
 
@@ -125,7 +125,7 @@ European engineering office for Box+Dice, an Australian B2B real-estate CRM SaaS
 
 Cambridge, United Kingdom ◦ Enterprise Software
 
-Citrix's UK R&D centre, building enterprise virtualisation, virtual desktop, and application delivery products (XenDesktop, XenApp, XenServer).
+Citrix's Cambridge R&D centre, working on the XenApp and XenDesktop virtual application and desktop products and the XenServer hypervisor.
 
 #### Senior Software Test Engineer, Engineering Productivity
 

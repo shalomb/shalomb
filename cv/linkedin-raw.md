@@ -50,7 +50,7 @@ Principal engineer architecting self-service AWS platforms, compliance governanc
 • Mentored distributed engineers in cloud architecture, Go, and Python until the shared platform repositories were owned by the squads that use them: 75+ engineers now maintain and extend them, not a central team.
 • Made compliance evidence a by-product of normal engineering: decisions live as reviewed ADRs, documentation is checked in CI, and the release pipeline design attaches signed evidence instead of manual sign-off packs.
 • Made CMDB compliance invisible to developers: wrote a Go Terraform provider, tested it against the application estate, then reshaped it into a sharded control plane so plans run offline and credential-free.
-• Directed a distributed CloudFormation-to-Terraform migration of 19 regulated applications, with Python discovery and generation tooling that imported 744 live AWS resources without destroying one.
+• Directing a distributed CloudFormation-to-Terraform migration of 20 regulated applications, with Python discovery and generation tooling that imports nothing until its plan shows zero destroys.
 • Automated the routine care of the module fleet, from secret-free PR checks and native terraform test to nightly RDS engine upgrades, so platform engineers spend their time on design, not chores.
 • Put coding agents to work inside deterministic Terraform and Harness pipelines, fenced by ADR, BDD, and TDD guardrails and a shared knowledge base; median PR merge time fell from 26 hours to 4.5.
 • Governed Sentinel policy-as-code and short-lived HashiCorp Vault credentials across 1,500+ Terraform Cloud workspaces, and partnered on Amazon EKS modules and Harness IDP vending.
