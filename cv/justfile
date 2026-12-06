@@ -45,7 +45,7 @@ check:
     {{py}} toolkit/cvbuild.py check
 
 # Build all public views + fast HTML + Typst PDF + checksums + run verification gates
-all: views html pdf checksums check
+all: views html pdf checksums check copy-review
 
 # Build a bespoke application pack: cv-<req> + cover-note-<req> in md, html, and Typst PDF
 app req: ensure-typst
@@ -78,10 +78,13 @@ linkedin-sync: views
     @command -v xdg-open >/dev/null 2>&1 && xdg-open linkedin-sync.html || true
 
 # Build HTML + PDF and copy to ~/Downloads/cv-review for review
-review: views html pdf
+review: views html pdf copy-review
+
+# Copy built artefacts to ~/Downloads/cv-review (runs on every `just all`)
+copy-review:
     mkdir -p ~/Downloads/cv-review
-    cp cv.html cv.pdf style.css ~/Downloads/cv-review/
-    @echo "Ready: ~/Downloads/cv-review/cv.{html,pdf}"
+    cp cv.md cv.html cv.pdf style.css linkedin-raw.md ~/Downloads/cv-review/
+    @echo "Ready: ~/Downloads/cv-review/cv.{pdf,html,md}"
 
 # Rebuild review copies whenever sources, views, templates or styles change
 # (polls every 2s: inotify does not fire on the Parallels shared folder)
