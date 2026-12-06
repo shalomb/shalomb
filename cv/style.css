@@ -368,6 +368,35 @@ kbd {
 .path-sketch .yr { fill: var(--mute); font-variant-numeric: tabular-nums; }
 .path-sketch figcaption { margin: 4px 0 0 46px; font: italic 12px var(--serif); color: var(--mute); }
 
+/* ---- Verify-me one-liner ---------------------------------------------- */
+
+.verify-me { margin: 14px 0 0; padding-top: 10px; border-top: 1px dashed var(--rule); }
+.verify-label { font: italic 12px var(--serif); color: var(--mute); }
+.verify-copy {
+  float: right;
+  padding: 0 7px;
+  font: 11px/1.6 var(--sans);
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.verify-copy:hover { border-color: var(--accent); }
+.verify-me code {
+  display: block;
+  margin-top: 5px;
+  padding: 6px 8px;
+  font: 11px/1.45 var(--mono);
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  white-space: normal;
+  overflow-wrap: normal;
+  user-select: all;
+}
+.verify-me code .nw { white-space: nowrap; }
+
 /* ---- Journal headings: serif small caps, not Word-style uppercase sans ---- */
 
 section > h2,
@@ -421,7 +450,7 @@ section > h3,
   :root { color-scheme: light !important; }
   @page { size: A4; margin: 14mm 16mm; }
   html, body { background: #fff !important; color: #1A1D21 !important; padding: 0 !important; font-size: 9.8pt; line-height: 1.48; }
-  .desk-bar, #TOC, .stamp, #keys, #provenance, .path-sketch { display: none !important; }
+  .desk-bar, #TOC, .stamp, #keys, #provenance, .path-sketch, .verify-me { display: none !important; }
   .paper { max-width: none !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; }
   .masthead { grid-template-columns: minmax(0, 1fr) 58mm !important; gap: 16pt !important; }
   .rail-row { grid-template-columns: 31mm minmax(0, 1fr) !important; gap: 4pt 10pt !important; }

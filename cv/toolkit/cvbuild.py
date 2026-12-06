@@ -487,6 +487,27 @@ def path_sketch_svg(points: list[dict]) -> str:
         '<figcaption>the path so far</figcaption></figure>'
     )
 
+
+def verify_snippet_html(identity_url: str) -> str:
+    """Copyable one-liner that fetches id.json and shows the OpenPGP block, so a
+    reader can match the fingerprint in the footer. Works without JS (selectable)."""
+    if not identity_url:
+        return ""
+    cmd = f"curl -sL {identity_url} | jq .openpgp"
+    # Break only after '/' and before the pipe, never mid-word.
+    url_shown = "/<wbr>".join(html.escape(part) for part in identity_url.split("/"))
+    shown = (
+        f'<span class="nw">curl -sL</span> {url_shown} '
+        '<span class="nw">| jq .openpgp</span>'
+    )
+    return (
+        '<div class="verify-me">'
+        '<span class="verify-label">verify me</span>'
+        '<button class="verify-copy" type="button" data-copy="verify-cmd" hidden>Copy</button>'
+        f'<code id="verify-cmd" data-cmd="{html.escape(cmd, quote=True)}">{shown}</code>'
+        "</div>"
+    )
+
 _DESK_SCRIPT = """<script data-cfasync="false">
 // Optional extras. The page works without them: the rail is a plain list of links.
 (function () {
@@ -509,6 +530,18 @@ _DESK_SCRIPT = """<script data-cfasync="false">
       applyTheme(modes[idx]);
     });
   }
+
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    if (!navigator.clipboard) return;
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      var src = document.getElementById(b.getAttribute('data-copy'));
+      navigator.clipboard.writeText(src.getAttribute('data-cmd') || src.textContent).then(function () {
+        b.textContent = 'Copied';
+        setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      });
+    });
+  });
 
   var toc = document.getElementById('TOC');
   var keys = document.getElementById('keys');
@@ -818,6 +851,7 @@ def render_cv_html(
         f'<div class="contact-links">{aside_links}{phone_html}</div>\n'
         f"{facts_html}\n"
         f"{path_sketch_svg(view.get('path_sketch') or [])}\n"
+        f"{verify_snippet_html(profile.get('identity_url', ''))}\n"
         "</aside>\n"
         "</header>\n"
     )
