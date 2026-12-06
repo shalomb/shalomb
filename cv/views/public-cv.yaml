@@ -1,38 +1,80 @@
 # Public CV view recipe -> renders cv/cv.md, cv/index.html, and cv/cv.pdf.
-# Target: Lead / Principal / Staff Platform Engineer & Solutions Architect (DACH / CEE / Remote EU).
+# Target role: Principal / Staff Platform Engineer (DACH / CEE / Remote EU).
+# Design: docs/specs/cv-polish/spec.md (page 1 carries the case; felt numbers only).
 
 id: public-cv
 visibility: public
 bold_leads: true
 bold_budget: 35 # Calm cap: short 2-3 word topic leads on bullets only, zero mid-sentence bold spam.
+role_skills: false # One compact skills section; no per-role tool lists.
 
-tagline: Principal Platform Engineer & Solutions Architect
+tagline: "Principal Platform Engineer: architect, hands-on engineer, mentor"
 
 seo_description: >-
-  Shalom Bhooshi - Principal Platform Engineer & Solutions Architect (20+ years).
-  Regulated enterprise cloud, AWS, Terraform, Kubernetes/EKS, Go, Python, DevSecOps, and
-  bounded AI workflows across Europe.
-
-masthead_facts:
-  - label: Impact
-    value: "89% faster regulated delivery, 26h to 4.5h PR merges, 50% faster engineer ramp"
-  - label: Reach
-    value: "1,500+ workspaces, 160+ repos (86% squad-owned), ~300 teams, 75+ peer maintainers"
-  - label: Stack & Track
-    value: "20+ yrs, AWS, EKS, Terraform, Go, Python, Harness, Vault, Bedrock, BSc (1:1), CKA"
+  Shalom Bhooshi - Principal Platform Engineer (20+ years). Self-service, audit-ready
+  cloud platforms for regulated enterprises: AWS, Terraform, Kubernetes, Go, Python,
+  DevSecOps, and coding agents inside guardrails.
 
 abstract: >-
-  Most organisations treat speed, quality, and compliance as a trade-off. I have
-  spent two decades showing they arrive together when the foundations are clear,
-  well-tested, and hard to misuse. Whether aligning architecture with executives,
-  writing tooling alongside product squads, or mentoring engineers across Europe,
-  I focus on outcomes over output: building clear guardrails for collaborative
-  intelligence, where human intent and coding agents compound each other to ship
-  verified results, not just more code.
+  I build the platforms that let engineers in large, regulated organisations ship
+  quickly without cutting corners. For two decades, from Citrix's private test cloud
+  to Deutsche Telekom's telco cloud and Takeda's GxP-regulated AWS estate, I have
+  worked as architect, hands-on engineer, and mentor at once: setting the direction,
+  writing the code that proves it, and growing the people who keep it running. My
+  current focus is making compliance a by-product of good engineering, and putting
+  coding agents to work inside guardrails so they deliver verified results, not just
+  more code.
 
-# Experience-first ordering: eliminate repetitive preamble above current work;
-# Skills sit cleanly right after Experience for both ATS parsers and technical reviewers.
+pillars_heading: Selected Case Studies
+pillars:
+  - label: Regulated lead time (Takeda)
+    text: >-
+      New AWS infrastructure in a GxP-regulated estate took about three months to
+      approve and build. I standardised delivery on self-service build tooling with the
+      compliance checks built into the default path. Lead time fell to 19 days.
+  - label: Agents inside guardrails (Takeda)
+    text: >-
+      Review was the bottleneck, and agent-written code raised the risk. I put coding
+      agents inside deterministic Terraform and Harness pipelines, fenced by ADR, BDD,
+      and TDD guardrails. Median PR merge time fell from 26 hours to 4.5, with no
+      control loosened.
+  - label: Compliance without friction (Takeda)
+    text: >-
+      A CMDB-compliance mandate put credentials into every Terraform plan. I wrote a Go
+      Terraform provider, tested it against the application estate, then reshaped it into
+      a sharded control plane. Plans now stay compliant, run offline, and need no
+      credentials.
+
+# The three case studies above are not repeated as bullets below.
+roles:
+  - id: takeda-principal
+    title: "Senior Platform Engineering Manager (Principal-level platform architect and engineer)"
+    bullet_ids:
+      - takeda-iac-catalogue
+      - takeda-architecture-governance
+      - takeda-cfn-migration
+      - takeda-sentinel-vault
+      - takeda-pr-gates
+      - takeda-seed-mentor
+  - id: takeda-devsecops
+  - id: takeda-cse
+    bullet_ids:
+      - takeda-white-glove-team
+      - takeda-foundational-bbs
+      - takeda-python-quality
+      - takeda-chapter-culture
+  - id: accenture-lead
+  - id: accenture-architect
+  - id: pannot-paas
+  - id: pannot-nfvi-devops
+  - id: boxdice-sre
+    bullet_ids: [boxdice-sre-saas, boxdice-aws-migration]
+  - id: citrix-test-cloud
+    bullet_ids: [citrix-test-aas, citrix-vizor-factory]
+  - id: freelancer-it
+
 include_sections:
+  - pillars
   - experience
   - open_source
   - skills
@@ -40,6 +82,5 @@ include_sections:
   - languages
   - qualifications
   - recommendations
-  - profiles
   - hobbies
   - pgp_stamp

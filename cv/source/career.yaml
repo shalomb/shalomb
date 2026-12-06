@@ -10,7 +10,9 @@ companies:
     industry: Regulated Enterprise / Biopharma
     summary: >-
       [Takeda Innovation Capability Solutions and Services](https://www.takeda.com/sk-sk/who-we-are/icc/)
-      delivers enterprise data, digital, and regulated cloud platforms globally.
+      is Takeda's Bratislava innovation centre, delivering data, digital, and
+      GxP-regulated cloud platforms across the biopharma group's global
+      manufacturing, quality, and R&D teams.
     roles:
       - id: takeda-principal
         title: Cloud DevOps Principal Engineer, Global Manufacturing - Data and Digital
@@ -22,61 +24,61 @@ companies:
           and bounded AI workflows across regulated global enterprise operations.
         bullets:
           - id: takeda-iac-catalogue
-            lead: AWS platform foundations
+            lead: Self-service AWS platform
             tags: [iac, platform, aws, terraform, compliance, self-service, architecture]
             cv: >-
-              Architected self-service AWS Infrastructure as Code from 80+ Terraform modules
-              across 160+ product repositories (4,200+ references, 86% squad-owned), cutting
-              environment delivery from weeks to hours.
+              Built the self-service Terraform module catalogue that product squads use
+              to provision their own regulated AWS environments in hours instead of
+              weeks, and that the squads now maintain themselves.
           - id: takeda-seed-mentor
-            lead: Technical leadership
+            lead: Growing maintainers
             tags: [leadership, mentoring, culture, go, python, platform]
             cv: >-
-              Mentored distributed engineers on cloud architecture, Go, and Python (`uv`,
-              `mypy`, `ruff`, `pytest`), seeding 100+ reusable repositories now independently
-              maintained by 75+ engineers.
+              Mentored distributed engineers in cloud architecture, Go, and Python until
+              the shared platform repositories were owned and extended by the squads
+              that use them, not by a central team.
           - id: takeda-architecture-governance
-            lead: Compliance & release controls
+            lead: Audit-ready by default
             tags: [architecture, governance, compliance, adr, ci-cd]
             cv: >-
-              Established audit-ready governance via a 775-document CI-validated Docs-as-Code
-              control plane (drift checks, time-boxed ADRs) and a 9-gate release pipeline
-              design with signed evidence manifests.
+              Made compliance evidence a by-product of normal engineering: decisions
+              live as reviewed ADRs, documentation is checked in CI, and the release
+              pipeline design attaches signed evidence instead of manual sign-off packs.
           - id: takeda-go-provider
-            lead: Architectural pivot (Go)
+            lead: Compliance without friction
             tags: [go, terraform, platform, governance, cmdb, security, architecture]
             cv: >-
-              Engineered a Go Terraform provider for CMDB governance and pivoted it, after
-              testing 1,000+ apps, into a sharded control plane giving offline-resilient,
-              credential-free developer plans.
+              Made CMDB compliance invisible to developers: wrote a Go Terraform provider,
+              tested it against the application estate, then reshaped it into a sharded
+              control plane so plans run offline and credential-free.
           - id: takeda-cfn-migration
-            lead: Brownfield cloud migration
+            lead: Brownfield migration
             tags: [python, terraform, aws, migration, modernisation, bdd]
             cv: >-
-              Directed a distributed CloudFormation-to-Terraform migration across 19 regulated
-              applications (32 environments), shipping Python discovery/generation CLIs per
-              module and importing 744 live AWS resources with zero destroys.
+              Directed a distributed CloudFormation-to-Terraform migration of regulated
+              applications, with Python discovery and generation tooling that imported
+              744 live AWS resources without destroying one.
           - id: takeda-pr-gates
-            lead: IssueOps & RDS lifecycle
+            lead: Fleet upkeep
             tags: [iac, platform, quality, ci-cd, governance, rds, aws]
             cv: >-
-              Automated fleet maintenance and zero-secret PR gates across 80+ modules and 300+
-              workflows, migrating Terratest to native `terraform test` and automating nightly
-              OIDC AWS RDS upgrades.
+              Automated the routine care of the module fleet, from secret-free PR checks
+              and native `terraform test` to nightly RDS engine upgrades, so platform
+              engineers spend their time on design, not chores.
           - id: takeda-agentic-workflows
-            lead: Bounded AI workflows
+            lead: Bounded AI delivery
             tags: [agentic, ai, bedrock, mcp, platform, governance, devex, bdd]
             cv: >-
-              Designed Amazon Bedrock intake feeding deterministic Terraform/Harness pipelines,
-              25 internal agent skills, and a 95-article Git KB; ADR/BDD/TDD guardrails cut
-              median PR merge time 26h to 4.5h.
+              Put coding agents to work inside deterministic Terraform and Harness
+              pipelines, fenced by ADR, BDD, and TDD guardrails and a shared knowledge
+              base; median PR merge time fell from 26 hours to 4.5.
           - id: takeda-sentinel-vault
-            lead: Security & EKS vending
+            lead: Security guardrails
             tags: [security, compliance, terraform, vault, harness, github-actions, eks, kubernetes]
             cv: >-
-              Governed Sentinel policy-as-code and HashiCorp Vault credentials across 1,500+
-              Terraform Cloud workspaces, partnering on Amazon EKS modules and GitHub Actions /
-              Harness IDP vending.
+              Governed Sentinel policy-as-code and short-lived HashiCorp Vault
+              credentials across the Terraform Cloud estate, and partnered on Amazon EKS
+              modules and Harness IDP vending.
         skills:
           - Solution Architecture
           - Platform Engineering
@@ -107,18 +109,19 @@ companies:
         location: Bratislava, Slovakia
         bullets:
           - id: takeda-harness-pr
-            lead: Harness IDP & vending
+            lead: Paved road on request
             tags: [devsecops, harness, terraform, ci-cd, eks, vault]
             cv: >-
-              Delivered [Harness](https://www.harness.io/products/continuous-delivery) IDP/CD
-              on Amazon EKS and 12 Terraform Cloud workspace-vending pipelines with Vault JWT
-              auth, enforcing PR validation across 80+ shared modules.
+              Stood up [Harness](https://www.harness.io/products/continuous-delivery)
+              IDP/CD on Amazon EKS with Terraform Cloud workspace vending and Vault JWT
+              auth, so a new squad gets a governed, PR-validated workspace by asking for
+              one.
           - id: takeda-devsecops-advisory
             lead: DevSecOps advisory
             tags: [devsecops, consulting, platform, onboarding, leadership]
             cv: >-
-              Advised product squads on DevSecOps adoption, deployment architecture, and
-              regulated cloud onboarding sequencing.
+              Advised product squads on DevSecOps practice, deployment architecture, and
+              the order in which to onboard to the regulated cloud.
         skills:
           - DevSecOps
           - Harness IDP/CD
@@ -145,33 +148,35 @@ companies:
             lead: Delivery acceleration
             tags: [platform, build-systems, onboarding, aws, compliance]
             cv: >-
-              Standardised AWS delivery across 170+ solution repositories (9 business units)
-              with self-service build tooling, cutting regulated infrastructure lead time 89%
-              (3 months to 19 days) for ~300 teams.
+              Standardised regulated AWS delivery with self-service build tooling that
+              put compliance into the default path; infrastructure lead time fell from
+              about 3 months to 19 days.
           - id: takeda-white-glove-team
             lead: Team leadership
             tags: [leadership, aws, platform, delivery, architecture]
             cv: >-
-              Led the DevOps team delivering regulated AWS architectures (EC2, EKS, RDS,
-              Serverless) for enterprise platforms including Veeva Vault, Benchling, and BigID.
+              Led the DevOps team that designed and delivered regulated AWS
+              architectures for core enterprise platforms such as Veeva Vault,
+              Benchling, and BigID.
           - id: takeda-foundational-bbs
             lead: Reusable baselines
             tags: [iac, terraform, governance, ci-cd]
             cv: >-
-              Authored foundational Terraform modules, GitHub Actions release pipelines, and
-              governance baselines adopted across 170+ enterprise repositories.
+              Wrote the foundational Terraform modules, release pipelines, and
+              governance baselines that became the default starting point for new
+              solution repositories.
           - id: takeda-python-quality
-            lead: Automated quality gates
+            lead: Quality gates
             tags: [python, quality, testing, ci-cd]
             cv: >-
-              Introduced `pytest`, `ruff`, and `mypy` CI checks across Python repositories,
-              blocking schema and policy regressions before merge.
+              Brought `pytest`, `ruff`, and `mypy` into CI so schema and policy mistakes
+              fail before review, not in production.
           - id: takeda-chapter-culture
             lead: Hiring & onboarding
             tags: [leadership, hiring, mentoring, culture, onboarding]
             cv: >-
-              Recruited cloud engineers and redesigned onboarding, halving new-engineer ramp
-              time (6-8 weeks to 3-4 weeks) while embedding peer review and psychological safety.
+              Hired cloud engineers and rebuilt onboarding around peer review and
+              psychological safety; new engineers became productive in half the time.
         skills:
           - AWS (EC2, EKS, RDS, Serverless)
           - Kubernetes
@@ -196,8 +201,9 @@ companies:
     location: Bratislava, Slovakia
     industry: Enterprise Consulting
     summary: >-
-      The [Accenture Danubia ATC](https://www.accenture.com/ie-en/services/technology/delivery-centers)
-      serves international enterprise clients across Europe.
+      The [Accenture Danubia Advanced Technology Center](https://www.accenture.com/ie-en/services/technology/delivery-centers)
+      is a regional engineering hub building cloud migrations and enterprise
+      software for international clients across Europe.
     roles:
       - id: accenture-lead
         title: DevOps Lead, Global Travel & Expenses Platform
@@ -206,11 +212,12 @@ companies:
         location: Bratislava, Slovakia
         bullets:
           - id: accenture-azure-migration
-            lead: Azure migration lead
+            lead: Azure migration
             tags: [migration, azure, vmware, iac, ansible, ci-cd, leadership]
             cv: >-
-              Directed a 6-engineer DevOps team migrating a global travel and expenses platform
-              from VMware/RHEL to Azure, consolidating Ansible IaC, CI/CD, and reporting.
+              Headed a six-engineer team moving a global travel and expenses platform from
+              VMware/RHEL to Azure, folding scattered Ansible, CI/CD, and reporting into
+              one delivery path.
         skills:
           - Microsoft Azure
           - VMware
@@ -235,15 +242,15 @@ companies:
             lead: Cloud & ML architecture
             tags: [aws, ai, ml, architecture, iac, devsecops, finops, leadership]
             cv: >-
-              Architected AWS and Kubeflow infrastructure (EKS, Lambda, RDS, SageMaker,
-              Terraform, Azure DevOps) within an 11-person product team delivering an
-              anomaly-detection accelerator.
+              Designed the AWS and Kubeflow platform (EKS, SageMaker, Lambda, Terraform)
+              behind an anomaly-detection ML accelerator, inside a small
+              cross-functional product team.
           - id: accenture-product-committee
             lead: Product governance
             tags: [leadership, architecture, devsecops, finops, consulting]
             cv: >-
-              Shaped cloud security, FinOps controls, technical backlog priorities, and client
-              architecture proposals on the product steering committee.
+              Sat on the product steering committee, shaping cloud security, FinOps
+              controls, backlog priorities, and client architecture proposals.
         skills:
           - Solution Architecture
           - AWS (EKS, Lambda, RDS, SageMaker)
@@ -267,8 +274,10 @@ companies:
     location: Bratislava, Slovakia
     industry: Telco Cloud / NFVi
     summary: >-
-      [pan-net.cloud](https://pan-net.cloud/) is Deutsche Telekom's pan-European private cloud
-      for national telco operators.
+      [pan-net.cloud](https://pan-net.cloud/) is Deutsche Telekom's centralised
+      private cloud, built on OpenStack to host virtualised telco network
+      functions (NFVi/VNFs) and shared IT platforms for DT's national operators
+      across Europe.
     roles:
       - id: pannot-paas
         title: Technical Lead & Cloud Infrastructure Engineer, IT PaaS
@@ -278,18 +287,18 @@ companies:
         location: Bratislava, Slovakia
         bullets:
           - id: pannot-openstack-paas
-            lead: Multi-region PaaS lead
+            lead: Telco PaaS lead
             tags: [platform, openstack, kubernetes, go, python, leadership, architecture]
             cv: >-
-              Owned architecture and delivery across five managed OpenStack PaaS products
-              (DBaaS, LBaaS, Backup, File Archival, APM) serving European national telco
-              operators.
+              Owned architecture and delivery of five managed PaaS products (databases,
+              load balancing, backup, archival, monitoring) that Deutsche Telekom's
+              national operators consumed as a service.
           - id: pannot-paas-apis
             lead: APIs & Kubernetes
             tags: [go, python, kubernetes, istio, architecture, leadership]
             cv: >-
-              Developed Go and Python REST APIs while guiding Kubernetes/Istio adoption,
-              roadmaps, and cross-operator design reviews.
+              Wrote Go and Python service APIs and steered Kubernetes and Istio adoption
+              through cross-operator design reviews.
         skills:
           - OpenStack
           - Kubernetes / Istio
@@ -316,12 +325,11 @@ companies:
         location: Bratislava, Slovakia
         bullets:
           - id: pannot-vnf-cd
-            lead: CI/CD-as-a-Service
+            lead: CI/CD as a service
             tags: [ci-cd, gitops, gitlab, terraform, ansible, openstack, observability]
             cv: >-
-              Built HA GitLab CI/CD pipelines (Artifactory, Terraform, Ansible, Prometheus,
-              Grafana) onboarding telco VNFs across European clouds and advising teams on
-              GitOps.
+              Ran a highly available GitLab CI/CD service that onboarded telco network
+              functions across European clouds, and coached teams into GitOps.
         skills:
           - GitLab CI
           - GitOps
@@ -371,7 +379,9 @@ companies:
     location: Bratislava, Slovakia
     industry: B2B SaaS / CRM
     summary: >-
-      Australian real-estate CRM SaaS platform (acquired by MRI Software).
+      European engineering office for Box+Dice, an Australian B2B real-estate CRM
+      SaaS platform serving agencies across Australia and New Zealand (later
+      acquired by MRI Software).
     roles:
       - id: boxdice-sre
         title: Lead Site Reliability Engineer / Senior Systems Engineer
@@ -383,15 +393,15 @@ companies:
             lead: Cross-timezone SRE
             tags: [sre, aws, security, ci-cd, finops, leadership]
             cv: >-
-              Managed availability and security of a Ruby/PHP CRM SaaS platform serving 250+
-              ANZ businesses from Central Europe (GMT+1 / GMT+10).
+              Kept a CRM SaaS platform for Australian and New Zealand estate agencies
+              available and secure from Central Europe, across a nine-hour time
+              difference.
           - id: boxdice-aws-migration
             lead: Datacenter to AWS
             tags: [aws, migration, terraform, ansible, security, finops]
             cv: >-
-              Migrated production workloads from XenServer clusters to AWS (Terraform, Ansible,
-              Cloudflare, PostgreSQL, Elasticsearch), improving CI/CD reliability and cost
-              control.
+              Moved production from XenServer clusters to AWS with Terraform and
+              Ansible, making releases more reliable and costs visible.
           - id: boxdice-exec-committee
             lead: Strategy & hiring
             tags: [leadership, hiring, mentoring, sre]
@@ -423,7 +433,8 @@ companies:
     location: Cambridge, United Kingdom
     industry: Enterprise Software
     summary: >-
-      Enterprise virtual desktop and application delivery software (XenDesktop / XenApp).
+      Citrix's UK R&D centre, building enterprise virtualisation, virtual desktop,
+      and application delivery products (XenDesktop, XenApp, XenServer).
     roles:
       - id: citrix-test-cloud
         title: Senior Software Test Engineer, Engineering Productivity
@@ -440,15 +451,15 @@ companies:
             lead: Private test cloud
             tags: [private-cloud, platform, devex, automation, quality, virtualization, architecture]
             cv: >-
-              Operated `OneLab`, a self-service private IaaS cloud (Apache CloudStack,
-              XenServer) serving 65+ engineering teams for continuous Citrix VDI/DaaS QA.
+              Ran `OneLab`, a self-service private cloud (Apache CloudStack, XenServer)
+              on which Citrix engineering teams tested desktop products continuously:
+              platform engineering before it had the name.
           - id: citrix-vizor-factory
             lead: OS image factory
             tags: [automation, virtualization, platform, powershell, linux]
             cv: >-
-              Built an automated VM image factory (`vizor`) generating 800+ Windows and
-              Enterprise Linux OS combinations across XenServer, CloudStack, VMware, and
-              Hyper-V.
+              Created `vizor`, an image factory that produced hundreds of Windows and
+              Enterprise Linux test images on demand for XenServer, VMware, Hyper-V, and CloudStack.
           - id: citrix-automation-lab
             lead: Automation & lab ops
             tags: [leadership, automation, networking, linux, perl]
@@ -474,6 +485,9 @@ companies:
     linkedin_name: Self-employed
     location: Greater London, United Kingdom
     industry: SMB Infrastructure & Web
+    summary: >-
+      Early-career independent consulting covering hands-on office infrastructure,
+      networking, and Linux web hosting for small and medium business clients.
     roles:
       - id: freelancer-it
         title: Independent IT & Network Consultant
@@ -486,8 +500,8 @@ companies:
             lead: SMB infrastructure
             tags: [networking, linux, automation, web]
             cv: >-
-              Implemented office networking, firewalls, VPNs, LAMP hosting, and Perl/shell
-              automation for Greater London SMBs.
+              Designed and ran office networks, firewalls, VPNs, and Linux web hosting
+              for small London businesses.
             linkedin: >-
               Implemented SMB office networking, firewalls, VPNs, LAMP web hosting, and
               Perl/shell automation for small-to-medium clients (including reviewing physical
