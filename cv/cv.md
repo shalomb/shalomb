@@ -164,7 +164,7 @@ DevSecOps, Regulated Cloud Compliance (GxP), Policy as Code (Sentinel), Secrets 
 
 ### Leadership & Ownership
 
-Technical Leadership, Platform Product Ownership, Architecture Decision Records (ADRs), Mentoring, Hiring, Inner Source
+Technical Leadership, Platform Product Ownership, Architecture Decision Records (ADRs), Mentoring, Hiring, Inner Source, SAFe
 
 ### Engineering
 

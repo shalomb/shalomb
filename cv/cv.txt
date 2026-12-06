@@ -241,7 +241,7 @@ Terraform Cloud), CI/CD (GitHub Actions, Harness)
 Leadership & Ownership
 
 Technical Leadership, Platform Product Ownership, Architecture Decision
-Records (ADRs), Mentoring, Hiring, Inner Source
+Records (ADRs), Mentoring, Hiring, Inner Source, SAFe
 
 Engineering
 
