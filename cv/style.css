@@ -357,6 +357,17 @@ kbd {
 
 @media (max-width: 600px) { body { padding: 10px 8px 20px; } }
 
+/* ---- Golden-path sketch under the contact links ---------------------- */
+
+.path-sketch { margin: 18px 0 0; }
+.path-sketch svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.path-sketch .trail { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; opacity: .75; }
+.path-sketch .stop { fill: var(--paper); stroke: var(--accent); stroke-width: 1.4; }
+.path-sketch .now { fill: var(--accent); }
+.path-sketch text { font: 11.5px var(--sans); fill: var(--slate); }
+.path-sketch .yr { fill: var(--mute); font-variant-numeric: tabular-nums; }
+.path-sketch figcaption { margin: 4px 0 0 46px; font: italic 12px var(--serif); color: var(--mute); }
+
 /* ---- Journal headings: serif small caps, not Word-style uppercase sans ---- */
 
 section > h2,
@@ -410,7 +421,7 @@ section > h3,
   :root { color-scheme: light !important; }
   @page { size: A4; margin: 14mm 16mm; }
   html, body { background: #fff !important; color: #1A1D21 !important; padding: 0 !important; font-size: 9.8pt; line-height: 1.48; }
-  .desk-bar, #TOC, .stamp, #keys, #provenance { display: none !important; }
+  .desk-bar, #TOC, .stamp, #keys, #provenance, .path-sketch { display: none !important; }
   .paper { max-width: none !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; }
   .masthead { grid-template-columns: minmax(0, 1fr) 58mm !important; gap: 16pt !important; }
   .rail-row { grid-template-columns: 31mm minmax(0, 1fr) !important; gap: 4pt 10pt !important; }

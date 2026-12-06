@@ -25,6 +25,15 @@ abstract: >-
   controls by default, and outcome engineering (o16g): coding agents that work
   inside guardrails to ship clean code and verified outcomes.
 
+# Web-only sketch under the contact links: newest first, one stop per employer.
+path_sketch:
+  - {year: 2022, label: Takeda}
+  - {year: 2021, label: Accenture}
+  - {year: 2017, label: Deutsche Telekom}
+  - {year: 2015, label: Box+Dice}
+  - {year: 2010, label: Citrix}
+  - {year: 2002, label: Freelance}
+
 pillars_heading: Selected Case Studies
 pillars:
   - label: Regulated lead time (Takeda)

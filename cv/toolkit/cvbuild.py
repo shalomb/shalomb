@@ -457,6 +457,36 @@ def render_cv_markdown(store: dict[str, Any], view: dict[str, Any]) -> str:
 # Fast zero-Pandoc CV HTML emitter (matches cv/default.html5 + style.css)
 # ---------------------------------------------------------------------------
 
+
+def path_sketch_svg(points: list[dict]) -> str:
+    """Tiny inline SVG 'golden path': a winding dotted line with one milestone per
+    employer, newest at the top. Purely decorative on screen; text alternative given."""
+    if not points:
+        return ""
+    step, top, w = 30, 12, 196
+    h = top * 2 + step * (len(points) - 1)
+    xs = [16 if i % 2 == 0 else 30 for i in range(len(points))]
+    ys = [top + i * step for i in range(len(points))]
+    d = f"M{xs[0]},{ys[0]}"
+    for i in range(1, len(points)):
+        my = (ys[i - 1] + ys[i]) / 2
+        d += f" C{xs[i-1]},{my} {xs[i]},{my} {xs[i]},{ys[i]}"
+    marks = []
+    for i, (pt, x, y) in enumerate(zip(points, xs, ys)):
+        cls = "now" if i == 0 else "stop"
+        marks.append(
+            f'<circle class="{cls}" cx="{x}" cy="{y}" r="{4.5 if i == 0 else 3.5}"/>'
+            f'<text x="46" y="{y + 4}"><tspan class="yr">{html.escape(str(pt["year"]))}</tspan>'
+            f' {html.escape(pt["label"])}</text>'
+        )
+    label = "Career path: " + ", ".join(f'{p["label"]} ({p["year"]})' for p in points)
+    return (
+        f'<figure class="path-sketch"><svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+        f'role="img" aria-label="{html.escape(label, quote=True)}">'
+        f'<path class="trail" d="{d}"/>{"".join(marks)}</svg>'
+        '<figcaption>the path so far</figcaption></figure>'
+    )
+
 _DESK_SCRIPT = """<script data-cfasync="false">
 // Optional extras. The page works without them: the rail is a plain list of links.
 (function () {
@@ -787,6 +817,7 @@ def render_cv_html(
         f'<span class="loc">{html.escape(loc)}</span>\n'
         f'<div class="contact-links">{aside_links}{phone_html}</div>\n'
         f"{facts_html}\n"
+        f"{path_sketch_svg(view.get('path_sketch') or [])}\n"
         "</aside>\n"
         "</header>\n"
     )
