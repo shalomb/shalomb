@@ -51,9 +51,10 @@ Senior Platform Engineering Manager (Principal-level platform architect and engi
 
 Jun 2025 – Present
 
-- Self-service AWS platform: Built the self-service Terraform module catalogue
-  that product squads use to provision their own regulated AWS environments in
-  hours instead of weeks; 160+ product repositories now build on it.
+- Self-service Internal Developer Platform: Built the self-service Terraform
+  module catalogue that product squads use to provision their own regulated
+  AWS environments in hours instead of weeks; 160+ product repositories now
+  build on it.
 - Security guardrails: Governed Sentinel policy-as-code and short-lived
   HashiCorp Vault credentials across 1,500+ Terraform Cloud workspaces, and
   partnered on Amazon EKS modules and Harness IDP vending.

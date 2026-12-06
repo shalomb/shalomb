@@ -24,7 +24,7 @@ companies:
           and bounded AI workflows across regulated global enterprise operations.
         bullets:
           - id: takeda-iac-catalogue
-            lead: Self-service AWS platform
+            lead: Self-service Internal Developer Platform
             tags: [iac, platform, aws, terraform, compliance, self-service, architecture]
             cv: >-
               Built the self-service Terraform module catalogue that product squads use
