@@ -23,8 +23,9 @@ abstract: >-
   the direction, writing the code that proves it, and growing the people who keep it
   running. Today that means an internal developer platform of Terraform
   infrastructure-as-code, DevSecOps guardrails, and Kubernetes that some 300 product
-  teams build on. My current focus is making compliance a by-product of good
-  engineering, and putting coding agents to work inside guardrails so they deliver
+  teams build on. My current focus is compliance by design: product teams that build
+  on the platform's golden paths for cloud, DevOps, and infrastructure inherit
+  regulatory (GxP) controls by default. I am also putting coding agents to work inside guardrails so they deliver
   verified results, not just more code.
 
 pillars_heading: Selected Case Studies
